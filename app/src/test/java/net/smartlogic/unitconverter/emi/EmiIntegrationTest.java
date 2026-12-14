@@ -47,7 +47,7 @@ public class EmiIntegrationTest {
         assertEquals("JPY", PreferredCurrency.regionDefault(Locale.JAPAN, List.of("INR", "JPY")));
         assertEquals("INR", PreferredCurrency.regionDefault(Locale.ROOT, List.of("INR", "JPY")));
         assertEquals("INR", PreferredCurrency.regionDefault(new Locale("en", "AQ"), List.of("INR", "JPY")));
-        EmiFormatter f = new EmiFormatter(c); assertEquals("¥123", f.money(new BigDecimal("123"), "JPY"));
+        EmiFormatter f = new EmiFormatter(c); assertEquals("¥\u00a0123", f.money(new BigDecimal("123"), "JPY"));
         String value = f.money(new BigDecimal("123"), "INR"); assertTrue(value.startsWith("₹")); assertFalse(value.contains("INR")); assertTrue(value.endsWith(".00"));
     }
     @Test public void migrationAndUndoRetainStructuredPayloadAndLegacyRows() {
