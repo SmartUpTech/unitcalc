@@ -8,13 +8,13 @@ Catalog icons share a tintable 24dp vector style: EMI uses a payment statement/c
 
 All four tools have Calculate and Graphy tabs, the slider-first form, keypad quick picks and the Insights/Details dialog described in DESIGN_SYSTEM.md. Investment specifics:
 
-| Tool | Tiles | Card stats | Charts | Dialog columns |
+| Tool | Selectors | Result stats | Charts | Dialog columns |
 | --- | --- | --- | --- | --- |
 | FD | Interest, Compounding (Payout every when periodic) | Deposit, Interest, Yield | Breakdown, Yearly growth, Timeline | Period, Deposit, Interest, Balance (Payout when periodic) |
 | RD | Start date, Compounding (Quarterly) | Deposits, Interest, Yield | Breakdown, Yearly, Growth | Period, Deposit, Interest, Balance |
 | SIP | Annual step-up (switch, amount or %/currency button), Step-up every | Invested, Est. gains, Growth × | Growth, Breakdown, Yearly | Period, Invested, Gains, Value |
 
-Periodic FD states total receipts in the note below the card. SIP gains in the dialog are cumulative. A SIP loss is drawn as zero gains in charts while the labels keep the true negative figure.
+Periodic FD states total receipts in the note below the totals. SIP gains in the dialog are cumulative. A SIP loss is drawn as zero gains in charts while the labels keep the true negative figure.
 
 ## Authoritative calculations
 
@@ -44,6 +44,10 @@ Reference examples: SIP 500/month, 12%, 120 months → 116169.54; RD 200/month, 
 Debug build and lint passed (zero lint errors); 31 targeted tests passed, including shared history reuse. Native previews cover all 10 registered themes, all font choices at 1.3×, device-sized workspaces, and a wide workspace. Device evidence was captured on an Android 10 Mi A2 with 360×480dp available after tabs. The shared form adds a three-column numeric row and shorter accessible labels when the normal two-column arrangement cannot fit; inputs, results and the canonical keypad stay together. Full labels remain in accessibility descriptions.
 
 Review artifacts: `app/build/reports/investments/index.html` and `VALIDATION.md`. Actual device captures are in its `device/` subdirectory; native previews are separate. A 320×300 workspace at 2× font scaling remains unsupported and shows the shared space-limit message. TalkBack execution, RTL translation review and an exhaustive device-density matrix remain unverified.
+
+## Slider-first redesign review (2026-12-14)
+
+The finance, EMI and slider tests (53) pass, including all ten themes and short and large-text windows in Robolectric. On a Mi A2 (Android 10, 360dp wide, 1.0x text) SIP, EMI and FD fit on one screen idle, and SIP with the keypad open. The all-theme, font, display-size and landscape device pass is still open. Earlier review notes below describe the previous layout.
 
 ## Theme, spacing and primary-key refinement
 

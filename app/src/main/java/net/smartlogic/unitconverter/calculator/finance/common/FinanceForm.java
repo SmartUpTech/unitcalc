@@ -87,7 +87,7 @@ public final class FinanceForm {
         affix((TextView) parameter.box().getChildAt(2), field.suffix());
         ParameterSlider slider = parameter.slider();
         slider.setContentDescription(field.label());
-        slider.setScale(field.scale(), field.caption().apply(field.scale().min()), field.caption().apply(field.scale().max()));
+        slider.setScale(field.scale());
         sync(index);
     }
 
@@ -121,6 +121,8 @@ public final class FinanceForm {
         this.focus = focus;
         refreshActive();
         refreshChips();
+        // The active field's slider and the selectors shown depend on focus.
+        page.findViewById(R.id.emi_layout).requestLayout();
     }
 
     private void refreshActive() {
@@ -149,10 +151,8 @@ public final class FinanceForm {
             chip.setContentDescription(field.label() + " " + chip.getText());
             chip.setTextColor(selected ? theme.onAccentColor() : theme.primaryContentColor());
             android.graphics.drawable.GradientDrawable pill = ThemeApplier.roundedFill(
-                    selected ? theme.accentContentColor() : theme.background(),
+                    selected ? theme.accentContentColor() : android.graphics.Color.TRANSPARENT,
                     page.getResources().getDimension(R.dimen.finance_chip_radius));
-            pill.setStroke(page.getResources().getDimensionPixelSize(R.dimen.converter_divider_height),
-                    selected ? theme.accentContentColor() : theme.secondaryContentColor());
             chip.setBackground(new InsetDrawable(pill, 0, inset, 0, inset));
             int index = focus;
             chip.setOnClickListener(v -> {
@@ -177,13 +177,16 @@ public final class FinanceForm {
         return chip;
     }
 
-    /** A compact selector tile: 12sp caption over its 16sp value. */
+    /** A selector: a small caption over its value, with a chevron when it can be changed. */
     public static void tile(MaterialButton tile, CharSequence caption, CharSequence value) {
         CalculatorTheme theme = ThemeManager.get();
-        SpannableString text = new SpannableString(caption + "\n" + value);
+        String shown = tile.isClickable() ? value + "  \u203a" : value.toString();
+        SpannableString text = new SpannableString(caption + "\n" + shown);
         text.setSpan(new AbsoluteSizeSpan(tile.getResources().getDimensionPixelSize(R.dimen.graphy_label_text_size)),
                 0, caption.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         text.setSpan(new ForegroundColorSpan(theme.secondaryContentColor()), 0, caption.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new ForegroundColorSpan(theme.primaryContentColor()), caption.length(), text.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         tile.setText(text);
         tile.setContentDescription(caption + ": " + value);
@@ -238,6 +241,28 @@ public final class FinanceForm {
         InteractionFeedbackManager.configure(second);
         first.setOnClickListener(v -> insights.run());
         second.setOnClickListener(v -> share.run());
+    }
+
+    /** Icon-only actions that sit beside the result; the labels stay as their descriptions. */
+    public static void iconActions(View page) {
+        page.findViewById(R.id.emi_actions).setTag(R.id.emi_actions, Boolean.TRUE);
+        int size = page.getResources().getDimensionPixelSize(R.dimen.converter_touch_target);
+        for (int id : new int[]{R.id.emi_insights, R.id.emi_more}) {
+            MaterialButton button = page.findViewById(id);
+            button.setContentDescription(button.getText());
+            button.setText("");
+            button.setIconPadding(0);
+            button.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
+            button.setInsetTop(0);
+            button.setInsetBottom(0);
+            button.setMinWidth(0);
+            button.setMinimumWidth(0);
+            button.setPadding(0, 0, 0, 0);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+            params.setMarginStart(page.getResources().getDimensionPixelSize(R.dimen.converter_spacing));
+            button.setLayoutParams(params);
+        }
+        page.findViewById(R.id.emi_more).setTag("theme_tonal_action");
     }
 
     /** The shared converter keypad with Done in place of minus and Next in place of copy. */

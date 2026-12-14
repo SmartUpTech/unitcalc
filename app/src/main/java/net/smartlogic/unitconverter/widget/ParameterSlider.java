@@ -47,8 +47,9 @@ public final class ParameterSlider extends View {
     private final int touchSlop;
     private SliderScale scale = SliderScale.parse(new String[]{"0", "1:1"});
     private BigDecimal value;
-    private String valueText = "", minText = "", maxText = "";
-    private boolean captions = true, tracking;
+    private String valueText = "";
+    private boolean tracking;
+    private float grabTop;
     private float downX;
     private Listener listener;
     private Bubble bubble;
@@ -65,10 +66,8 @@ public final class ParameterSlider extends View {
     public BigDecimal value() { return value; }
     public boolean isTracking() { return tracking; }
 
-    public void setScale(SliderScale scale, String minText, String maxText) {
+    public void setScale(SliderScale scale) {
         this.scale = scale;
-        this.minText = minText;
-        this.maxText = maxText;
         invalidate();
     }
 
@@ -81,42 +80,25 @@ public final class ParameterSlider extends View {
         invalidate();
     }
 
-    /** Captions are the first thing reclaimed when vertical space is short. */
-    public void setCaptionsVisible(boolean visible) {
-        if (captions == visible) return;
-        captions = visible;
-        requestLayout();
-        invalidate();
-    }
+    /** Height at the top that the row's value shares; only a touch on the knob is taken there. */
+    void setGrabTop(float grabTop) { this.grabTop = grabTop; }
 
     private void setStateDescriptionCompat(String text) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) setStateDescription(text);
     }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
-        int height = dim(R.dimen.converter_touch_target);
-        if (captions) height = Math.max(height, Math.round(trackCenterWithCaptions()
-                + dim(R.dimen.finance_slider_thumb_size) / 2f + captionHeight()));
         setMeasuredDimension(resolveSize(dim(R.dimen.converter_touch_target) * 3, widthSpec),
-                resolveSize(height, heightSpec));
+                resolveSize(dim(R.dimen.converter_touch_target), heightSpec));
     }
 
-    private float trackCenterWithCaptions() { return dim(R.dimen.finance_slider_caption_track_center); }
-    private float captionHeight() {
-        captionPaint();
-        Paint.FontMetrics metrics = paint.getFontMetrics();
-        return metrics.descent - metrics.ascent;
-    }
-    private void captionPaint() {
-        paint.setStyle(Paint.Style.FILL);
-        paint.setTextSize(getResources().getDimension(R.dimen.graphy_label_text_size));
-        paint.setTypeface(AppearanceTypography.typeface(getContext()));
-    }
-
-    // Inset by the halo so it is never cut off at either end.
-    private float trackStart() { return dim(R.dimen.finance_slider_halo_radius); }
+    // Inset by half the knob so it is never cut off at either end.
+    private float trackStart() { return dim(R.dimen.finance_slider_thumb_width) / 2f + dim(R.dimen.converter_small_spacing); }
     private float trackEnd() { return getWidth() - trackStart(); }
-    private float trackY() { return captions ? trackCenterWithCaptions() : getHeight() / 2f; }
+    // Lower when the value line shares the top, so the track stays clear of the text.
+    private float trackY() {
+        return getHeight() / 2f + (grabTop > 0 ? dim(R.dimen.finance_slider_track_drop) : 0);
+    }
     private boolean rtl() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL; }
 
     private float thumbX() {
@@ -136,23 +118,20 @@ public final class ParameterSlider extends View {
         paint.setColor(theme.accentContentColor());
         if (rtl()) track.left = x; else track.right = x;
         canvas.drawRoundRect(track, half, half, paint);
-        float radius = dim(R.dimen.finance_slider_thumb_size) / 2f;
-        paint.setColor(ColorUtils.setAlphaComponent(theme.accentContentColor(), 0x2E));
-        canvas.drawCircle(x, y, dim(tracking ? R.dimen.finance_slider_halo_active_radius
-                : R.dimen.finance_slider_halo_radius), paint);
-        paint.setColor(theme.background());
-        canvas.drawCircle(x, y, radius, paint);
+        float wide = dim(R.dimen.finance_slider_thumb_width) / 2f, tall = dim(R.dimen.finance_slider_thumb_height) / 2f;
+        if (tracking) {
+            float grow = dim(R.dimen.converter_small_spacing);
+            paint.setColor(ColorUtils.setAlphaComponent(theme.accentContentColor(), 0x2E));
+            canvas.drawRoundRect(new RectF(x - wide - grow, y - tall - grow, x + wide + grow, y + tall + grow),
+                    tall + grow, tall + grow, paint);
+        }
         paint.setColor(theme.accentContentColor());
-        canvas.drawCircle(x, y, radius - dim(R.dimen.finance_slider_thumb_ring), paint);
-        if (captions) {
-            captionPaint();
-            paint.setColor(theme.secondaryContentColor());
-            float baseline = getHeight() - paint.getFontMetrics().descent;
-            paint.setTextAlign(Paint.Align.LEFT);
-            canvas.drawText(rtl() ? maxText : minText, 0, baseline, paint);
-            paint.setTextAlign(Paint.Align.RIGHT);
-            canvas.drawText(rtl() ? minText : maxText, getWidth(), baseline, paint);
-            paint.setTextAlign(Paint.Align.LEFT);
+        canvas.drawRoundRect(new RectF(x - wide, y - tall, x + wide, y + tall), tall, tall, paint);
+        // Grip lines.
+        paint.setColor(theme.onAccentColor());
+        float line = dim(R.dimen.finance_slider_grip_width) / 2f, spacing = dim(R.dimen.finance_slider_grip_spacing);
+        for (int i = -1; i <= 1; i++) {
+            canvas.drawRect(x + i * spacing - line, y - tall / 2, x + i * spacing + line, y + tall / 2, paint);
         }
     }
 
@@ -176,11 +155,14 @@ public final class ParameterSlider extends View {
         if (!isEnabled()) return false;
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN -> {
+                if (event.getY() < grabTop && Math.abs(event.getX() - thumbX()) > dim(R.dimen.converter_touch_target) / 2f) {
+                    return false;
+                }
                 downX = event.getX();
                 // Horizontal drags belong to the slider, never to the workspace pager.
                 if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
                 setTracking(true);
-                if (Math.abs(event.getX() - thumbX()) > dim(R.dimen.finance_slider_thumb_size)) {
+                if (Math.abs(event.getX() - thumbX()) > dim(R.dimen.finance_slider_thumb_width) / 2f) {
                     choose(scale.value(indexAt(event.getX())));
                 }
                 return true;
@@ -224,7 +206,7 @@ public final class ParameterSlider extends View {
         root.offsetDescendantRectToMyCoords(this, bounds);
         bubble.setBounds(0, 0, root.getWidth(), root.getHeight());
         bubble.anchorX = bounds.left + thumbX();
-        bubble.anchorY = bounds.top + trackY() - dim(R.dimen.finance_slider_thumb_size) / 2f;
+        bubble.anchorY = bounds.top + trackY() - dim(R.dimen.finance_slider_thumb_height) / 2f;
         bubble.invalidateSelf();
         root.invalidate();
     }

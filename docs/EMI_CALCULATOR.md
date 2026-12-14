@@ -14,7 +14,7 @@ Reference posting fixture: 1,000,000 at 8.5% over 240 months: regular EMI 8,678.
 
 ## UI and reuse
 
-Calculate and Graphy are the only workspace tabs. Calculate is slider-first and shared with FD/RD/SIP (see DESIGN_SYSTEM.md): loan amount, interest rate and tenure sliders with typed value boxes, First EMI date and Tenure unit tiles, and the result card with Principal, Interest and Total. The comparison loan editor uses the same form with Apply/More; the prepayment rule editor keeps the compact `EmiLayout` form.
+Calculate and Graphy are the only workspace tabs. Calculate is slider-first and shared with FD/RD/SIP (see DESIGN_SYSTEM.md): loan amount, interest rate and tenure sliders with typed value boxes, First EMI date and Tenure unit selectors, and the result with Details/Share icons and Principal, Interest and Total. The comparison loan editor uses the same form with Apply/More; the prepayment rule editor keeps the compact `EmiLayout` form.
 
 Graphy shows one chart at a time: Breakdown (donut with total, legend values and percentages, and the amount repaid per unit borrowed), Yearly (stacked principal including prepayments, and interest) and Balance (outstanding balance with a marker at the month half the principal is repaid, the payoff date and any prepayment savings). The download button saves the chart shown as PDF or PNG on a white-paper palette.
 

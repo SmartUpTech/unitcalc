@@ -203,7 +203,8 @@ public final class ThemeApplier {
             ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(theme.onAccentColor()));
         }
         if (("theme_outline_action".equals(view.getTag()) || "theme_outline_field".equals(view.getTag()) || "theme_text_action".equals(view.getTag())
-                || "theme_filled_action".equals(view.getTag())) && view instanceof com.google.android.material.button.MaterialButton button) {
+                || "theme_filled_action".equals(view.getTag()) || "theme_tonal_action".equals(view.getTag())) && view instanceof com.google.android.material.button.MaterialButton button) {
+            boolean tonal = "theme_tonal_action".equals(view.getTag());
             boolean filled = "theme_filled_action".equals(view.getTag());
             int ink = filled ? theme.onAccentColor() : "theme_outline_field".equals(view.getTag()) ? theme.primaryContentColor() : theme.accentContentColor();
             int disabledSurface = androidx.core.graphics.ColorUtils.compositeColors(withAlpha(theme.secondaryContentColor(), 0x18), theme.background());
@@ -211,7 +212,8 @@ public final class ThemeApplier {
                     new int[]{CalculatorTheme.readableColor(theme.secondaryContentColor(), filled ? disabledSurface : theme.background()), ink}));
             button.setIconTint(button.getTextColors());
             button.setBackgroundTintList(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
-                    new int[]{filled ? disabledSurface : theme.background(), filled ? theme.accentContentColor() : theme.background()}));
+                    new int[]{filled ? disabledSurface : theme.background(),
+                            filled ? theme.accentContentColor() : tonal ? disabledSurface : theme.background()}));
             button.setStrokeColor(ColorStateList.valueOf(theme.secondaryContentColor()));
             button.setStrokeWidth(("theme_outline_action".equals(view.getTag()) || "theme_outline_field".equals(view.getTag())) ? view.getResources().getDimensionPixelSize(R.dimen.theme_outline) : 0);
             button.setRippleColor(ColorStateList.valueOf(withAlpha(ink, 0x22)));

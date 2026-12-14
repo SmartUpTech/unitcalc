@@ -18,6 +18,9 @@
     <dimen name="historyResultSize">20sp</dimen>
     <dimen name="tool_result_detail_size">14sp</dimen>
     <dimen name="finance_schedule_text_size">13sp</dimen>
+    <!-- Slightly tighter than the platform bar, with tab labels lifted toward it. -->
+    <dimen name="app_bar_height">48dp</dimen>
+    <dimen name="workspace_tab_lift">8dp</dimen>
     <dimen name="workspace_tab_text_size">16sp</dimen>
     <dimen name="drawer_icon_size">22dp</dimen>
     <!-- Compact Material drawer group gaps while retaining 48dp item targets. -->

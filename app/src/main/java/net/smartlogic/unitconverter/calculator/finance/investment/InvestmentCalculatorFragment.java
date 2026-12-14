@@ -196,7 +196,7 @@ public final class InvestmentCalculatorFragment extends Fragment implements Fina
         TextView unit = (TextView) controls.parameter(2).box().getChildAt(2);
         unit.setMinWidth(getResources().getDimensionPixelSize(R.dimen.converter_touch_target));
         unit.setMinHeight(getResources().getDimensionPixelSize(R.dimen.converter_touch_target));
-        unit.setGravity(android.view.Gravity.CENTER);
+        unit.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.START);
         unit.setOnClickListener(v -> show(EmiDialogFragment.choices(R.string.emi_tenure, R.string.emi_years, R.string.emi_months)));
         form.findViewById(R.id.emi_date).setOnClickListener(v -> chooseStart());
         form.findViewById(R.id.investment_step_frequency).setOnClickListener(v -> show(EmiDialogFragment.choices(R.string.investment_step_frequency,
@@ -207,7 +207,9 @@ public final class InvestmentCalculatorFragment extends Fragment implements Fina
             choice(!checked ? R.string.finance_off
                     : draft.percent ? R.string.finance_step_percent : R.string.finance_step_amount);
         });
-        form.findViewById(R.id.investment_step_off).setOnClickListener(v -> stepUp.toggle());
+        form.findViewById(R.id.investment_step_tile).setOnClickListener(v -> {
+            if (draft.stepEnabled) editors[3].performClick(); else stepUp.toggle();
+        });
         form.findViewById(R.id.investment_step_unit).setOnClickListener(v -> choice(
                 draft.percent ? R.string.finance_step_amount : R.string.finance_step_percent));
         form.findViewById(R.id.investment_payout_mode).setOnClickListener(v -> show(EmiDialogFragment.choices(R.string.investment_payout_mode, R.string.investment_cumulative, R.string.investment_periodic)));
@@ -217,6 +219,7 @@ public final class InvestmentCalculatorFragment extends Fragment implements Fina
         else frequency.setOnClickListener(v -> show(EmiDialogFragment.choices(draft.periodic ? R.string.investment_payout_frequency : R.string.investment_compounding,
                 R.string.investment_monthly_frequency, R.string.investment_quarterly, R.string.investment_half_yearly, R.string.investment_yearly)));
         FinanceForm.actions(form, R.string.investment_details, this::openInsights, this::shareText);
+        FinanceForm.iconActions(form);
         FinanceForm.keypad(getLayoutInflater(), form.findViewById(R.id.emi_keys), this::keypad);
         binding = false; bindOptions(); setKeys(keysOpen); render(); ThemeApplier.apply(form);
     }
@@ -292,12 +295,11 @@ public final class InvestmentCalculatorFragment extends Fragment implements Fina
         // Kept in the layout when off so the tile keeps its height.
         editors[3].setVisibility(draft.stepEnabled ? View.VISIBLE : View.INVISIBLE);
         ((net.smartlogic.unitconverter.widget.AutoSizeEditText) editors[3]).setGrouped();
-        show(R.id.investment_step_off, !draft.stepEnabled);
         ((com.google.android.material.materialswitch.MaterialSwitch) form.findViewById(R.id.investment_step_switch))
                 .setChecked(draft.stepEnabled);
         TextView kindOfStep = form.findViewById(R.id.investment_step_unit);
         show(R.id.investment_step_unit, draft.stepEnabled);
-        kindOfStep.setText(mark);
+        kindOfStep.setText(getString(R.string.finance_choice_mark, mark));
         kindOfStep.setContentDescription(getString(R.string.finance_annual_step_up) + ": "
                 + getString(draft.percent ? R.string.finance_step_percent : R.string.finance_step_amount));
         binding = previous;

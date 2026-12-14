@@ -60,7 +60,9 @@ public class InvestmentLayoutTest extends InvestmentFragmentTest {
         for(int i=0;i<ids.length;i++) {
             View view=form(f).findViewById(ids[i]);android.graphics.Rect rect=new android.graphics.Rect();
             view.getDrawingRect(rect);((android.view.ViewGroup)form(f)).offsetDescendantRectToMyCoords(view,rect);
-            bounds[i*4]=rect.left;bounds[i*4+1]=rect.top;bounds[i*4+2]=rect.right;bounds[i*4+3]=rect.bottom;
+            // A value hugs its digits and stays right-aligned, so its leading edge may move.
+            boolean editor=ids[i]==R.id.emi_principal||ids[i]==R.id.emi_rate||ids[i]==R.id.emi_tenure;
+            bounds[i*4]=editor?0:rect.left;bounds[i*4+1]=rect.top;bounds[i*4+2]=rect.right;bounds[i*4+3]=rect.bottom;
         }
         return bounds;
     }
@@ -184,7 +186,7 @@ public class InvestmentLayoutTest extends InvestmentFragmentTest {
         }
         if(expected&&editing){View keys=form(f).findViewById(R.id.emi_keys),section=form(f).findViewById(R.id.emi_result_section),chips=form(f).findViewById(R.id.finance_chips);
             assertEquals(name,View.GONE,form(f).findViewById(R.id.emi_summary).getVisibility());
-            if(width<height&&section.getVisibility()==View.VISIBLE){
+            if(width<height&&section.getVisibility()==View.VISIBLE&&chips.getVisibility()==View.VISIBLE){
                 assertTrue(name+" preview below quick picks",section.getTop()>=chips.getBottom());
                 assertTrue(name+" preview above keys",keys.getTop()>=section.getBottom());
             }

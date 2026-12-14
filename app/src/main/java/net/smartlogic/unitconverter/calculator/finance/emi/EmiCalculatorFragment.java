@@ -236,7 +236,7 @@ public final class EmiCalculatorFragment extends Fragment implements FinanceInsi
             MaterialButton apply = page.findViewById(R.id.emi_insights), more = page.findViewById(R.id.emi_more);
             apply.setText(R.string.emi_apply); apply.setIcon(null);
             more.setText(R.string.emi_more); more.setIcon(null);
-        }
+        } else FinanceForm.iconActions(page);
         FinanceForm.keypad(getLayoutInflater(), page.findViewById(R.id.emi_keys), this::keypad);
         page.setTag(R.id.emi_layout, Boolean.TRUE); binding = false; bindOptions(); setKeys(keysOpen); ThemeApplier.apply(page);
     }

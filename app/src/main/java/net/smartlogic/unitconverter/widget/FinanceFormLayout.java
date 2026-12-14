@@ -14,26 +14,30 @@ import android.widget.TextView;
 import net.smartlogic.unitconverter.R;
 
 /**
- * Fixed finance calculator screen: parameters, selector tiles and either the result with actions or
- * quick picks, a one-line preview and the shared keypad. Space is reclaimed in fixed steps (slider
- * captions, spacing, the stat strip, then compact parameter rows); it never scrolls. Short windows
- * also leave out secondary content while the keypad is open: quick picks, then the selector tiles.
+ * Fixed finance calculator screen: parameters, selector rows and either the result with actions or
+ * quick picks, a one-line preview and the shared keypad. Space is reclaimed in fixed steps (spacing,
+ * smaller stats, then one-line parameters); it never scrolls. While the
+ * keypad is open only the field being typed keeps its slider, and short windows then drop the quick
+ * picks and that slider.
  */
 public final class FinanceFormLayout extends ViewGroup implements ViewportContent {
     /** Reclaim steps, applied cumulatively. */
-    private static final int NO_CAPTIONS = 1, COMPACT = 2, DENSE = 3, COMPACT_ROWS = 4, LAST = 5,
-            NO_CHIPS = 6, NO_SELECTORS = 7;
+    private static final int DENSE = 1, SMALL_STATS = 2, COMPACT_ROWS = 3;
 
-    private boolean fits, wide, editing, showCard;
+    private boolean fits, wide, showCard, measuring;
     private CharSequence reservedGuidance;
-    private int level, inset, gap, column;
-    private boolean hideChips, hideSelectors, hidePreview, stepFocused;
+    private int level, inset, gap, column, dividerColor;
+    private boolean hideChips, hideSelectors, iconActions;
 
-    public FinanceFormLayout(Context context, AttributeSet attributes) { super(context, attributes); }
+    public FinanceFormLayout(Context context, AttributeSet attributes) {
+        super(context, attributes);
+        setWillNotDraw(false);
+    }
+
+    private final android.graphics.Paint hairline = new android.graphics.Paint();
 
     /** The keypad replaces the result card; its status slot then carries the live preview. */
     public void setResultState(boolean showCard, boolean editing, CharSequence completedGuidance) {
-        this.editing = editing;
         this.showCard = showCard;
         reservedGuidance = completedGuidance;
         View card = findViewById(R.id.emi_summary), guidance = findViewById(R.id.emi_message);
@@ -46,10 +50,9 @@ public final class FinanceFormLayout extends ViewGroup implements ViewportConten
         requestLayout();
     }
 
-    /** Which secondary content fits depends on whether the step-up amount is being typed. */
-    @Override public void requestChildFocus(View child, View focused) {
-        super.requestChildFocus(child, focused);
-        if ((focused.getId() == R.id.investment_step_value) != stepFocused) requestLayout();
+    /** Trying the reclaim steps resizes children; those requests must not schedule another pass. */
+    @Override public void requestLayout() {
+        if (!measuring) super.requestLayout();
     }
 
     /** Number of reclaim steps in use; exposed for viewport verification. */
@@ -69,39 +72,31 @@ public final class FinanceFormLayout extends ViewGroup implements ViewportConten
         int width = MeasureSpec.getSize(widthSpec), height = MeasureSpec.getSize(heightSpec);
         wide = width >= dim(R.dimen.emi_wide_min_width) && width > height;
         boolean keysOpen = keys().getVisibility() != GONE;
-        // Choose the keypad arrangement first so opening the keypad does not move the inputs.
+        measuring = true;
         int chosen = -1;
-        for (int step = 0; step <= NO_SELECTORS && chosen < 0; step++) {
-            if (required(width, step, true) <= height) chosen = step;
+        for (int step = 0; step <= COMPACT_ROWS && chosen < 0; step++) {
+            if (required(width, step, keysOpen) <= height) chosen = step;
         }
-        fits = !keysOpen || chosen >= 0;
-        if (!keysOpen) {
-            int idle = -1;
-            for (int step = Math.max(0, chosen); step <= NO_SELECTORS && idle < 0; step++) {
-                if (required(width, step, false) <= height) idle = step;
-            }
-            fits = idle >= 0;
-            chosen = idle;
-        }
-        level = chosen < 0 ? NO_SELECTORS : chosen;
+        fits = chosen >= 0;
+        level = fits ? chosen : COMPACT_ROWS;
         required(width, level, keysOpen);
         // Left-out content must also be untouchable and hidden from accessibility services.
         selectors().setVisibility(hideSelectors ? INVISIBLE : VISIBLE);
-        section().setVisibility(hidePreview ? INVISIBLE : VISIBLE);
         if (chips().getVisibility() != GONE) chips().setVisibility(hideChips ? INVISIBLE : VISIBLE);
+        // Beside the result there is nothing to act on until there is a result.
+        if (iconActions && actions().getVisibility() != GONE) actions().setVisibility(showCard ? VISIBLE : INVISIBLE);
+        measuring = false;
         setMeasuredDimension(width, height | (fits ? 0 : MEASURED_STATE_TOO_SMALL));
     }
 
     /** Applies one reclaim step, measures every child and returns the height that state needs. */
     private int required(int width, int step, boolean keypad) {
-        boolean dense = step == DENSE || step >= LAST, compact = step >= COMPACT;
-        // The step-up amount lives in a selector tile, so while it is typed the preview goes instead.
+        boolean dense = step >= DENSE, compact = step >= DENSE;
+        // The step-up amount lives in a selector, so the selectors stay while it is typed.
         View stepAmount = findViewById(R.id.investment_step_value);
-        stepFocused = stepAmount != null && stepAmount.isFocused();
-        hideChips = keypad && step >= NO_CHIPS;
-        hideSelectors = keypad && step >= NO_SELECTORS && !stepFocused;
-        hidePreview = keypad && step >= NO_SELECTORS && stepFocused;
-        inset = dim(dense ? R.dimen.converter_compact_row_spacing : R.dimen.converter_spacing);
+        hideChips = keypad && step >= SMALL_STATS;
+        hideSelectors = keypad && (stepAmount == null || !stepAmount.isFocused());
+        inset = dim(R.dimen.finance_side_margin);
         gap = dim(dense ? R.dimen.converter_compact_row_spacing
                 : compact ? R.dimen.converter_small_spacing : R.dimen.converter_spacing);
         int content = Math.min(width - inset * 2, dim(R.dimen.emi_max_content_width) * (wide ? 2 : 1));
@@ -109,31 +104,24 @@ public final class FinanceFormLayout extends ViewGroup implements ViewportConten
         column = wide ? (content - gap) / 2 : content;
 
         LinearLayout parameters = (LinearLayout) parameters();
+        int overlap = dim(dense ? R.dimen.finance_row_overlap_dense : R.dimen.finance_row_overlap);
         for (int i = 0; i < parameters.getChildCount(); i++) {
             FinanceParameterView parameter = (FinanceParameterView) parameters.getChildAt(i);
-            parameter.setCompact(step >= COMPACT_ROWS);
-            parameter.slider().setCaptionsVisible(step < NO_CAPTIONS);
-            parameter.forceLayout();
+            boolean hidden = keypad && (!parameter.isActive() || step >= COMPACT_ROWS);
+            parameter.arrange(!keypad && step >= COMPACT_ROWS, hidden, overlap);
         }
         parameters.forceLayout();
-
-        // The step-up amount sits under its caption inside one touch-target tall tile.
-        TextView caption = findViewById(R.id.investment_step_caption), amount = findViewById(R.id.investment_step_value);
-        if (caption != null) {
-            amount.setPaddingRelative(amount.getPaddingStart(), caption.getLineHeight(), amount.getPaddingEnd(), 0);
-        }
+        arrangeSelectors();
 
         LinearLayout summary = findViewById(R.id.emi_summary);
-        int padding = dim(dense ? R.dimen.converter_compact_row_spacing
-                : compact ? R.dimen.converter_spacing : R.dimen.graphy_spacing_md);
-        summary.setPadding(padding, padding, padding, padding);
-        int rowGap = dim(dense ? R.dimen.converter_compact_row_spacing : R.dimen.converter_spacing);
+        summary.setPadding(0, 0, 0, 0);
+        int rowGap = dim(dense ? R.dimen.converter_spacing : R.dimen.finance_result_gap);
         for (int i = 1; i < summary.getChildCount(); i++) {
             ((LinearLayout.LayoutParams) summary.getChildAt(i).getLayoutParams()).topMargin = rowGap;
         }
         size(R.id.emi_value, compact ? R.dimen.emi_result_compact_size : R.dimen.emi_result_size);
         for (int id : new int[]{R.id.finance_stat1, R.id.emi_total_interest, R.id.emi_total_payment}) {
-            size(id, dense ? R.dimen.tool_result_detail_size : R.dimen.graphy_value_text_size);
+            size(id, step >= SMALL_STATS ? R.dimen.tool_result_detail_size : R.dimen.graphy_value_text_size);
         }
         TextView guidance = findViewById(R.id.emi_message);
         ((LinearLayout.LayoutParams) guidance.getLayoutParams()).topMargin = keypad ? 0 : rowGap;
@@ -158,12 +146,15 @@ public final class FinanceFormLayout extends ViewGroup implements ViewportConten
 
         int free = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
         int columnSpec = MeasureSpec.makeMeasureSpec(Math.max(0, column), MeasureSpec.EXACTLY);
+        iconActions = actions().getTag(R.id.emi_actions) != null;
+        arrangeHeading(column);
         parameters.measure(columnSpec, free);
+        selectors().forceLayout();
         selectors().measure(columnSpec, free);
         chips().measure(columnSpec, MeasureSpec.makeMeasureSpec(dim(R.dimen.converter_touch_target), MeasureSpec.EXACTLY));
         section().forceLayout();
         section().measure(columnSpec, free);
-        actions().measure(columnSpec, free);
+        actions().measure(iconActions ? free : columnSpec, free);
         View keys = keys();
         keys.measure(columnSpec, free);
         keys.measure(columnSpec, MeasureSpec.makeMeasureSpec(
@@ -174,17 +165,75 @@ public final class FinanceFormLayout extends ViewGroup implements ViewportConten
         int chipRow = hideChips ? 0 : gap + chips().getMeasuredHeight();
         int resultHeight;
         if (keypad) {
-            resultHeight = hidePreview ? 0 : slot;
+            resultHeight = slot;
         } else {
             resultHeight = section().getMeasuredHeight();
             View card = findViewById(R.id.emi_summary);
             if (showCard && card.getVisibility() == GONE) resultHeight += measureCard(card, columnSpec);
         }
-        int bottom = keypad ? keys.getMeasuredHeight() : actions().getMeasuredHeight();
+        int bottom = keypad ? keys.getMeasuredHeight() : iconActions ? 0 : actions().getMeasuredHeight();
         int result = wide
                 ? Math.max(inputs + (keypad ? chipRow : 0), resultHeight + gap + bottom)
                 : inputs + (keypad ? chipRow : 0) + gap + resultHeight + gap + bottom;
         return result + gap * 2;
+    }
+
+    /** Value on the leading side with room for the actions beside it, or centred above the keypad. */
+    private void arrangeHeading(int width) {
+        LinearLayout heading = findViewById(R.id.emi_result_heading);
+        int reserved = 0;
+        if (iconActions) {
+            int free = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+            actions().measure(free, free);
+            reserved = actions().getMeasuredWidth();
+        }
+        heading.setPaddingRelative(0, 0, reserved, 0);
+        for (int i = 0; i < heading.getChildCount(); i++) {
+            ((TextView) heading.getChildAt(i)).setGravity(iconActions
+                    ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL);
+            heading.getChildAt(i).forceLayout();
+        }
+        heading.forceLayout();
+        // A long result shrinks to stay on one line beside the actions.
+        TextView value = findViewById(R.id.emi_value);
+        float size = value.getTextSize(), minimum = getResources().getDimension(R.dimen.finance_value_size);
+        float needed = value.getPaint().measureText(String.valueOf(value.getText()));
+        if (needed > width - reserved && needed > 0) {
+            value.setTextSize(TypedValue.COMPLEX_UNIT_PX, Math.max(minimum, size * (width - reserved) / needed));
+        }
+    }
+
+    /** Two borderless selectors share one line between hairlines. */
+    private void arrangeSelectors() {
+        LinearLayout selectors = (LinearLayout) selectors();
+        int color = androidx.core.graphics.ColorUtils.setAlphaComponent(
+                net.smartlogic.unitconverter.theme.ThemeManager.get().secondaryContentColor(), 0x2E);
+        if (dividerColor != color) {
+            dividerColor = color;
+            hairline.setColor(color);
+            android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
+            line.setColor(color);
+            line.setSize(dim(R.dimen.converter_divider_height), dim(R.dimen.converter_divider_height));
+            selectors.setDividerDrawable(line);
+            selectors.setDividerPadding(dim(R.dimen.converter_spacing));
+            selectors.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
+        }
+        TextView caption = findViewById(R.id.investment_step_caption), amount = findViewById(R.id.investment_step_value);
+        if (caption != null && amount != null) {
+            // The amount and its unit sit under the caption inside one touch-target tall tile.
+            amount.setPaddingRelative(amount.getPaddingStart(),
+                    caption.getLineHeight() + caption.getPaddingTop(), amount.getPaddingEnd(), 0);
+            amount.forceLayout();
+        }
+    }
+
+    @Override protected void onDraw(android.graphics.Canvas canvas) {
+        super.onDraw(canvas);
+        View selectors = selectors();
+        if (selectors.getVisibility() != VISIBLE) return;
+        float line = dim(R.dimen.converter_divider_height), half = gap / 2f;
+        canvas.drawRect(selectors.getLeft(), selectors.getTop() - half, selectors.getRight(), selectors.getTop() - half + line, hairline);
+        canvas.drawRect(selectors.getLeft(), selectors.getBottom() + half, selectors.getRight(), selectors.getBottom() + half + line, hairline);
     }
 
     private int measureCard(View card, int columnSpec) {
@@ -209,23 +258,27 @@ public final class FinanceFormLayout extends ViewGroup implements ViewportConten
         View bottom = keypad ? keys() : actions();
         int y = gap;
         place(parameters, inset, y);
-        y += parameters.getMeasuredHeight() + gap;
-        if (hideSelectors) {
-            y -= gap;
-        } else {
-            place(selectors, inset, y);
-            y += selectors.getMeasuredHeight();
-        }
-        if (!hideChips && chips.getVisibility() != GONE) {
-            y += gap;
-            place(chips, inset, y);
-            y += chips.getMeasuredHeight();
-        }
+        y += parameters.getMeasuredHeight();
+        // Hidden children are still laid out, so their later layout requests keep reaching this view.
+        place(selectors, inset, hideSelectors ? 0 : y + gap);
+        if (!hideSelectors) y += gap + selectors.getMeasuredHeight();
+        place(chips, inset, hideChips ? 0 : y + gap);
+        if (!hideChips && chips.getVisibility() != GONE) y += gap + chips.getMeasuredHeight();
         int bottomTop = getMeasuredHeight() - gap - bottom.getMeasuredHeight();
-        place(bottom, wide ? inset + column + gap : inset, bottomTop);
+        if (keypad || !iconActions) place(bottom, wide ? inset + column + gap : inset, bottomTop);
+        boolean overlay = iconActions && !keypad;
         int sectionTop = wide ? gap : y + gap;
-        int free = bottomTop - gap - sectionTop - section.getMeasuredHeight();
-        if (!hidePreview) place(section, wide ? inset + column + gap : inset, sectionTop + Math.max(0, free / 2));
+        int end = overlay ? getMeasuredHeight() - gap : bottomTop - gap;
+        int free = end - sectionTop - section.getMeasuredHeight();
+        int sectionY = sectionTop + Math.max(0, free / 2);
+        int sectionX = wide ? inset + column + gap : inset;
+        place(section, sectionX, sectionY);
+        if (overlay) {
+            View card = findViewById(R.id.emi_summary), heading = findViewById(R.id.emi_result_heading);
+            int headingTop = sectionY + card.getTop() + heading.getTop();
+            place(bottom, sectionX + column - bottom.getMeasuredWidth(),
+                    headingTop + (heading.getMeasuredHeight() - bottom.getMeasuredHeight()) / 2);
+        }
     }
 
     private void place(View view, int x, int y) {

@@ -129,6 +129,20 @@ public final class AutoSizeEditText extends AppCompatEditText {
         }
     }
 
+    /** Width the current value takes at its largest size, for rows that hug their value. */
+    int preferredWidth() {
+        TextPaint probe = measurementPaint;
+        probe.set(getPaint());
+        probe.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, maximumSp,
+                getResources().getDisplayMetrics()));
+        String text = String.valueOf(getText());
+        if (text.isEmpty()) text = String.valueOf(getHint());
+        else if (grouping != null && text.matches("[+-]?[0-9]*(?:\\.[0-9]*)?")) text = grouping.displayCanonical(text);
+        // A little room for the caret.
+        return (int) Math.ceil(probe.measureText(text) + getResources().getDisplayMetrics().density * 4)
+                + getCompoundPaddingLeft() + getCompoundPaddingRight();
+    }
+
     @Override protected void onTextChanged(CharSequence text, int start, int before, int count) {
         super.onTextChanged(text, start, before, count);
         if (grouping != null) applyGrouping();

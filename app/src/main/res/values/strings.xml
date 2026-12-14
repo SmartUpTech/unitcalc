@@ -1456,7 +1456,7 @@
     <string name="emi_calculator">EMI Calculator</string>
     <string name="emi_preferred_currency">Preferred currency</string>
     <string name="emi_currency_choice" translatable="false">%1$s (%2$s)</string>
-    <string name="emi_money" translatable="false">%1$s%2$s</string>
+    <string name="emi_money" translatable="false">%1$s\u00a0%2$s</string>
     <string name="emi_schedule">Schedule</string>
     <string name="emi_loan_amount">Loan amount</string>
     <string name="emi_annual_rate">Annual interest (%)</string>

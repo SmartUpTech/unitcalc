@@ -32,6 +32,8 @@
         <item name="textAppearanceHeadline6">@style/TextAppearance.Graphy.Headline6</item>
         <item name="textAppearanceOverline">@style/TextAppearance.Graphy.Overline</item>
         <item name="actionBarStyle">@style/GraphyActionBar</item>
+        <item name="actionBarSize">@dimen/app_bar_height</item>
+        <item name="android:actionBarSize">@dimen/app_bar_height</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:actionBarWidgetTheme">@style/MyActionBarWidgetTheme</item>
     </style>
@@ -171,6 +173,7 @@
         <item name="tabMinWidth">0dp</item>
         <item name="tabPaddingStart">16dp</item>
         <item name="tabPaddingEnd">16dp</item>
+        <item name="tabPaddingBottom">@dimen/workspace_tab_lift</item>
         <item name="tabTextAppearance">@style/WorkspaceTabText</item>
     </style>
 
