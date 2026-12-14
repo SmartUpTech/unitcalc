@@ -52,7 +52,7 @@ android {
         // Robolectric runs every theme and screen size; the 512 MB default runs out of memory.
         unitTests.all {
             maxHeapSize = "3g"
-            forkEvery = 1
+            forkEvery = 10
         }
     }
 

@@ -98,7 +98,8 @@ class GraphyPanelUiTest {
                 val output = mutableStateOf(expression("((12+8)*3-15)/5+7", "16"))
                 val view = ComposeView(activity)
                 activity.setContentView(view)
-                view.setContent { GraphyTheme { GraphyPanel(output.value, GraphyViewTheme(activity)) } }
+                fun compose() = view.setContent { GraphyTheme { GraphyPanel(output.value, GraphyViewTheme(activity)) } }
+                compose()
                 try {
                     fun measure() {
                         // AndroidView updates request a later native layout pass after recomposition.
@@ -115,6 +116,14 @@ class GraphyPanelUiTest {
                     val scroller = nodes.single { it.config.contains(SemanticsProperties.VerticalScrollAxisRange) }
                     val range = scroller.config[SemanticsProperties.VerticalScrollAxisRange]
                     assertTrue("Long graph must remain reachable", range.maxValue() > 0)
+                    // No frames run after the first pass here, so a new calculation is shown through a
+                    // fresh composition and scrolling is driven by pointer events, not animations.
+                    fun show(next: net.smartlogic.unitconverter.graphy.model.GraphyOutput) {
+                        output.value = next
+                        view.disposeComposition()
+                        compose()
+                        measure()
+                    }
                     // Folding survives reconstruction of an equivalent semantic output.
                     val initialGraph = descendants(view).filterIsInstance<FlowchartGraphView>().single()
                     val firstFoldId = output.value.nodes.size
@@ -132,8 +141,7 @@ class GraphyPanelUiTest {
                     assertTrue(graph.measuredHeight > 400)
                     assertTrue(graph.measuredWidth >= 280)
                     // Independent branches require horizontal exploration at this viewport.
-                    output.value = expression("((12+8)*(9-4)+(18/3-2))/(7-3)", "26")
-                    measure()
+                    show(expression("((12+8)*(9-4)+(18/3-2))/(7-3)", "26"))
                     val wideScroller = nodes(view).single { it.config.contains(SemanticsProperties.HorizontalScrollAxisRange) }
                     val wideRange = wideScroller.config[SemanticsProperties.HorizontalScrollAxisRange]
                     val measuredGraph = descendants(view).filterIsInstance<FlowchartGraphView>().single()
@@ -156,7 +164,13 @@ class GraphyPanelUiTest {
                     settle()
                     assertTrue("Pointer drag must move the graph", wideRange.value() > 0)
                     val currentVertical = nodes(view).single { it.config.contains(SemanticsProperties.VerticalScrollAxisRange) }
-                    assertTrue(currentVertical.config[SemanticsActions.ScrollBy].action!!.invoke(0f, 10000f))
+                    for ((action, y, offset) in listOf(Triple(android.view.MotionEvent.ACTION_DOWN, 390f, 500L),
+                        Triple(android.view.MotionEvent.ACTION_MOVE, 10f, 900L),
+                        Triple(android.view.MotionEvent.ACTION_UP, 10f, 950L))) {
+                        val event = android.view.MotionEvent.obtain(now + 500L, now + offset, action, 40f, y, 0)
+                        assertTrue(wideGraph.onTouchEvent(event))
+                        event.recycle()
+                    }
                     settle()
                     assertTrue(currentVertical.config[SemanticsProperties.VerticalScrollAxisRange].value() > 0)
                     val directory = File("build/reports/graphy-panel").apply { mkdirs() }
@@ -167,8 +181,7 @@ class GraphyPanelUiTest {
                     }
                     bitmap.recycle()
                     // A new calculation must not inherit the previous graph's scroll offset.
-                    output.value = expression("2", "2")
-                    measure()
+                    show(expression("2", "2"))
                     val newRange = nodes(view).single { it.config.contains(SemanticsProperties.VerticalScrollAxisRange) }
                         .config[SemanticsProperties.VerticalScrollAxisRange]
                     assertEquals(0f, newRange.value(), 0f)

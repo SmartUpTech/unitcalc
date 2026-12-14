@@ -92,6 +92,13 @@ public class AgeThemeDialogTest {
 
     private void inspect(View view, String name, int background) {
         if (view.getVisibility() != View.VISIBLE) return;
+        // The chosen picker row draws its own tinted surface, so its text is judged against that.
+        if (view.getParent() instanceof android.widget.ListView && view.findViewById(R.id.converter_picker_check) != null
+                && view.findViewById(R.id.converter_picker_check).getVisibility() == View.VISIBLE) {
+            int alpha = view.getResources().getInteger(R.integer.converter_picker_selected_alpha);
+            background = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(
+                    ThemeManager.get().primaryContentColor(), alpha), background);
+        }
         if (view instanceof TextView text && text.getText().length() > 0) {
             assertTrue(name + " readable text: " + text.getText(),
                     ColorUtils.calculateContrast(text.getCurrentTextColor(), background) >= 4.5);
