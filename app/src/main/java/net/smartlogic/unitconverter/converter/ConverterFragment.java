@@ -328,10 +328,15 @@ public class ConverterFragment extends Fragment {
     }
 
     private void applyPendingUnitCategory() {
-        if (pendingUnitCategory >= 0 && unitFragment != null) {
+        // Wait for the unit view; at start-up the category is requested before it exists.
+        if (pendingUnitCategory >= 0 && unitFragment != null && unitFragment.getView() != null) {
             unitFragment.selectCategory(pendingUnitCategory);
             pendingUnitCategory = -1;
         }
+    }
+
+    public void onUnitViewReady() {
+        applyPendingUnitCategory();
     }
 
     public void updateConversionGraphy(@NonNull GraphyOutput output, @NonNull String contextLine) {

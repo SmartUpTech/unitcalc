@@ -36,7 +36,8 @@ public class ToolNavigationTest {
             var activity = controller.get();
             for (var entry : CalculatorCatalog.getStartupEntries()) {
                 if (entry.id.equals(CalculatorCatalog.ID_BASIC) || entry.id.equals(CalculatorCatalog.ID_UNIT)
-                        || entry.id.equals(CalculatorCatalog.ID_CURRENCY)) continue;
+                        || entry.id.equals(CalculatorCatalog.ID_CURRENCY)
+                        || entry.destination == CalculatorCatalog.Destination.UNIT_CATEGORY) continue;
                 open(activity, CalculatorCatalog.ID_UNIT); open(activity, entry.id);
                 if (entry.id.equals(CalculatorCatalog.ID_TIMER)) assertTrue(activity.isTimerScreenVisible());
                 else assertEquals(entry.id, AppConst.CURRENT_TAG);
@@ -81,6 +82,11 @@ public class ToolNavigationTest {
                 settle(); var activity = controller.get();
                 if (entry.id.equals(CalculatorCatalog.ID_TIMER)) assertTrue(activity.isTimerScreenVisible());
                 else assertEquals(entry.id, expectedTag(entry.id), AppConst.CURRENT_TAG);
+                if (entry.destination == CalculatorCatalog.Destination.UNIT_CATEGORY) {
+                    var converter = (net.smartlogic.unitconverter.converter.ConverterFragment)
+                            activity.getSupportFragmentManager().findFragmentByTag(AppConst.TAG_CONVERTER);
+                    assertEquals(entry.id, converter.getActiveCatalogId());
+                }
                 open(activity, CalculatorCatalog.ID_BMI);
                 prefs.setStartupScreen(CalculatorCatalog.ID_FD);
                 controller.recreate(); settle();
@@ -96,7 +102,8 @@ public class ToolNavigationTest {
     }
     private String expectedTag(String id) {
         if (id.equals(CalculatorCatalog.ID_BASIC)) return AppConst.TAG_CALC;
-        if (id.equals(CalculatorCatalog.ID_UNIT) || id.equals(CalculatorCatalog.ID_CURRENCY)) return AppConst.TAG_CONVERTER;
+        if (id.equals(CalculatorCatalog.ID_UNIT) || id.equals(CalculatorCatalog.ID_CURRENCY)
+                || id.startsWith("unit:")) return AppConst.TAG_CONVERTER;
         return id;
     }
 

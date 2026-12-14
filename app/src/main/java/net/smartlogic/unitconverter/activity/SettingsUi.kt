@@ -172,7 +172,7 @@ private fun SettingsScreen(
             SettingsSection(R.string.settings_section_general)
             val startupEntries = CalculatorCatalog.getStartupEntries()
             val lastUsed = stringResource(R.string.settings_startup_last_used)
-            val startupLabels = listOf(lastUsed) + startupEntries.map { stringResource(it.titleRes) }
+            val startupLabels = listOf(lastUsed) + startupEntries.map { CalculatorCatalog.displayTitle(context, it) }
             val startupIds = listOf(Preferences.STARTUP_LAST_USED) + startupEntries.map { it.id }
             SettingsRow(stringResource(R.string.prefs_startup_screen),
                 value = startupLabels[startupIds.indexOf(preferences.startupScreen)],
@@ -287,7 +287,7 @@ private fun SettingsScreen(
         val entries = CalculatorCatalog.getStartupEntries()
         val ids = listOf(Preferences.STARTUP_LAST_USED) + entries.map { it.id }
         val labels = (listOf(stringResource(R.string.settings_startup_last_used)) +
-            entries.map { stringResource(it.titleRes) }).toTypedArray()
+            entries.map { CalculatorCatalog.displayTitle(context, it) }).toTypedArray()
         SettingsSelectionDialog(
             title = stringResource(R.string.prefs_startup_screen), values = labels,
             selected = labels[ids.indexOf(preferences.startupScreen)],

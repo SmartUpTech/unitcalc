@@ -22,11 +22,12 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginTop="@dimen/spacing_12dp"
-        android:background="@color/transparent"
         android:fontFamily="@font/app_text"
         android:hint="@string/explore_search_hint"
         android:importantForAutofill="no"
         android:inputType="text"
+        android:paddingHorizontal="@dimen/spacing_12dp"
+        android:tag="theme_outlined_surface"
         android:textColor="@color/screen_result_text"
         android:textColorHint="@color/screen_expression_text"
         android:textSize="15sp" />

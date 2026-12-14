@@ -87,4 +87,18 @@ public class CalculatorCatalogTest {
         assertNotNull(entry);
         assertFalse(entry.isFavoriteEligible());
     }
+
+    @Test
+    public void everyToolCanStartTheAppAndEveryToolButTheUnitHostCanBeAFavourite() {
+        for (CalculatorCatalog.Section section : CalculatorCatalog.getSections()) {
+            for (CalculatorCatalog.Entry entry : section.entries) {
+                if (!entry.isTool()) continue;
+                assertTrue(entry.id, CalculatorCatalog.isStartupId(entry.id));
+                if (!CalculatorCatalog.ID_UNIT.equals(entry.id)) assertTrue(entry.id, entry.isFavoriteEligible());
+            }
+        }
+        for (CalculatorCatalog.Entry entry : CalculatorCatalog.getFavoriteEligibleEntries()) {
+            assertTrue(entry.id, CalculatorCatalog.isStartupId(entry.id));
+        }
+    }
 }

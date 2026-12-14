@@ -14,8 +14,7 @@
     <item
         android:id="@+id/explore"
         android:icon="@drawable/ic_explore"
-        android:title="@string/nav_explore"
-        android:visible="false" />
+        android:title="@string/nav_explore" />
 
     <item
         android:id="@+id/favorites"

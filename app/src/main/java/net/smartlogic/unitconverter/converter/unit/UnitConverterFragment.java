@@ -561,6 +561,7 @@ public class UnitConverterFragment extends Fragment implements OnClickListener, 
                     Spinner target = result.getBoolean(ConverterPickerDialogFragment.SOURCE) ? fromUnit : toUnit;
                     target.setSelection(index);
                 });
+        if (getParentFragment() instanceof ConverterFragment converter) converter.onUnitViewReady();
     }
 
     private void showUnitPicker(boolean source) {
@@ -621,6 +622,10 @@ public class UnitConverterFragment extends Fragment implements OnClickListener, 
                 if (!tab.isSelected()) tab.select();
                 // Selection from drawer/restoration must also reveal off-screen categories.
                 categorySelector.setScrollPosition(i, 0f, true);
+                // At start-up the strip has no width yet, so reveal it again after layout.
+                int position = i;
+                TabLayout strip = categorySelector;
+                strip.post(() -> strip.setScrollPosition(position, 0f, true));
                 break;
             }
         }

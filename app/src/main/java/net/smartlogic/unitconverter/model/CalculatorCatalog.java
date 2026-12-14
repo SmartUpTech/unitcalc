@@ -88,16 +88,9 @@ public final class CalculatorCatalog {
             this.menuId = menuId;
         }
 
+        /** Every tool can be a favourite; the Unit Converter is covered by its categories. */
         public boolean isFavoriteEligible() {
-            return destination == Destination.BASIC_CALCULATOR
-                    || destination == Destination.UNIT_CATEGORY
-                    || destination == Destination.CURRENCY
-                    || destination == Destination.TIMER
-                    || destination == Destination.EMI_CALCULATOR
-                    || destination == Destination.FD_CALCULATOR
-                    || destination == Destination.RD_CALCULATOR
-                    || destination == Destination.SIP_CALCULATOR
-                    || destination == Destination.MEASURE_TOOL;
+            return isTool() && destination != Destination.UNIT_CONVERTER;
         }
 
         public boolean isTool() {
@@ -263,14 +256,16 @@ public final class CalculatorCatalog {
     @NonNull public static List<Entry> getStartupEntries() {
         List<Entry> entries = new ArrayList<>();
         for (Section section : SECTIONS) for (Entry entry : section.entries) {
-            if (entry.isTool() && entry.destination != Destination.UNIT_CATEGORY) entries.add(entry);
+            if (entry.isTool()) entries.add(entry);
         }
+        // Unit categories sit outside the drawer sections.
+        for (Entry entry : BY_ID.values()) if (entry.destination == Destination.UNIT_CATEGORY) entries.add(entry);
         return Collections.unmodifiableList(entries);
     }
 
     public static boolean isStartupId(String id) {
         Entry entry = BY_ID.get(id);
-        return entry != null && entry.isTool() && entry.destination != Destination.UNIT_CATEGORY;
+        return entry != null && entry.isTool();
     }
 
     @NonNull
@@ -296,6 +291,15 @@ public final class CalculatorCatalog {
     public static boolean isMeasureId(String id) {
         Entry entry = BY_ID.get(id);
         return entry != null && entry.destination == Destination.MEASURE_TOOL;
+    }
+
+    /** List title that tells a unit category apart from a tool with the same name, such as Volume. */
+    @NonNull
+    public static String displayTitle(@NonNull android.content.Context context, @NonNull Entry entry) {
+        String title = context.getString(entry.titleRes);
+        return entry.destination == Destination.UNIT_CATEGORY
+                ? context.getString(R.string.history_metadata, title, context.getString(R.string.drawer_section_converter))
+                : title;
     }
 
     @NonNull

@@ -59,7 +59,8 @@ public class CalculatorCatalogAdapter extends RecyclerView.Adapter<CalculatorCat
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         CalculatorCatalog.Entry entry = entries.get(position);
-        holder.title.setText(entry.titleRes);
+        String title = CalculatorCatalog.displayTitle(holder.itemView.getContext(), entry);
+        holder.title.setText(title);
         holder.icon.setImageResource(entry.iconRes);
 
         CalculatorTheme theme = ThemeManager.get();
@@ -69,11 +70,16 @@ public class CalculatorCatalogAdapter extends RecyclerView.Adapter<CalculatorCat
             holder.favorite.setVisibility(View.VISIBLE);
             boolean isFavorite = favoritesRepository.isFavorite(entry.id);
             int tint = isFavorite ? theme.accentContentColor() : theme.secondaryContentColor();
+            holder.favorite.setImageResource(isFavorite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
             holder.favorite.setColorFilter(tint);
+            holder.favorite.setSelected(isFavorite);
+            holder.favorite.setContentDescription(holder.itemView.getContext().getString(R.string.history_metadata,
+                    holder.itemView.getContext().getString(R.string.toggle_favorite), title));
             holder.favorite.setOnClickListener(v -> {
                 boolean next = favoritesRepository.toggleFavorite(entry.id);
+                int row = holder.getBindingAdapterPosition();
+                if (row != RecyclerView.NO_POSITION) notifyItemChanged(row);
                 listener.onFavoriteToggled(entry, next);
-                notifyItemChanged(holder.getBindingAdapterPosition());
             });
         } else {
             holder.favorite.setVisibility(View.GONE);

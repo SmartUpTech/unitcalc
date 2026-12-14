@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">Скачать график</string>
     <string name="finance_close">Закрыть</string>
     <string name="finance_assumptions">Допущения</string>
+    <string name="explore_all_tools">Все инструменты</string>
 </resources>

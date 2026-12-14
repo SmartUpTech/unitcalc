@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">Unduh grafik</string>
     <string name="finance_close">Tutup</string>
     <string name="finance_assumptions">Asumsi</string>
+    <string name="explore_all_tools">Semua alat</string>
 </resources>

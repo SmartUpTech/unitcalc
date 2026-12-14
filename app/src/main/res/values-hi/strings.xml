@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">चार्ट डाउनलोड करें</string>
     <string name="finance_close">बंद करें</string>
     <string name="finance_assumptions">मान्यताएँ</string>
+    <string name="explore_all_tools">सभी टूल</string>
 </resources>

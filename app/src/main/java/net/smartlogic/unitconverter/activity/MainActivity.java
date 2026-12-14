@@ -170,7 +170,9 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         // Resolved before fragments restore, which records the last used tool.
         String startupScreen = Preferences.getInstance(this).getStartupTarget();
         if (savedInstanceState == null) {
-            AppConst.CURRENT_TAG = (CalculatorCatalog.ID_UNIT.equals(startupScreen) || CalculatorCatalog.ID_CURRENCY.equals(startupScreen))
+            CalculatorCatalog.Entry startup = CalculatorCatalog.getById(startupScreen);
+            AppConst.CURRENT_TAG = (CalculatorCatalog.ID_UNIT.equals(startupScreen) || CalculatorCatalog.ID_CURRENCY.equals(startupScreen)
+                    || startup != null && startup.destination == CalculatorCatalog.Destination.UNIT_CATEGORY)
                     ? AppConst.TAG_CONVERTER : AppConst.TAG_CALC;
             AppConst.CONVERTER_TAB = CalculatorCatalog.ID_CURRENCY.equals(startupScreen)
                     ? ConverterFragment.TAB_CURRENCY : ConverterFragment.TAB_UNIT;

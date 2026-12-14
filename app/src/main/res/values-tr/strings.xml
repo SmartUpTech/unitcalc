@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">Grafiği indir</string>
     <string name="finance_close">Kapat</string>
     <string name="finance_assumptions">Varsayımlar</string>
+    <string name="explore_all_tools">Tüm araçlar</string>
 </resources>

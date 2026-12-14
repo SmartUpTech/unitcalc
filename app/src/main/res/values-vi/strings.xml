@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">Tải biểu đồ</string>
     <string name="finance_close">Đóng</string>
     <string name="finance_assumptions">Giả định</string>
+    <string name="explore_all_tools">Tất cả công cụ</string>
 </resources>

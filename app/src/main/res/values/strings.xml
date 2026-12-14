@@ -39,6 +39,7 @@
     <string name="no_conversion_history">No conversion history yet</string>
     <string name="nav_converter">Convert</string>
     <string name="nav_explore">Explore</string>
+    <string name="explore_all_tools">All tools</string>
     <string name="nav_favorites">Favorites</string>
     <string name="nav_history">History</string>
     <string name="nav_play">Play</string>

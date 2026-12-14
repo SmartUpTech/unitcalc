@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">Diagramm herunterladen</string>
     <string name="finance_close">Schließen</string>
     <string name="finance_assumptions">Annahmen</string>
+    <string name="explore_all_tools">Alle Werkzeuge</string>
 </resources>

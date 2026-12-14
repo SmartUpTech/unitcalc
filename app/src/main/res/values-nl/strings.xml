@@ -1331,4 +1331,5 @@
     <string name="finance_download_chart">Grafiek downloaden</string>
     <string name="finance_close">Sluiten</string>
     <string name="finance_assumptions">Aannames</string>
+    <string name="explore_all_tools">Alle tools</string>
 </resources>
