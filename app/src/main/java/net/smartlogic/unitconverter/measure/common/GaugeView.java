@@ -39,6 +39,8 @@ public final class GaugeView extends View {
 
     /** first/second: tilts for vials, slope for SLOPE, angle for PLUMB/PROTRACTOR, heading for COMPASS. */
     public void set(Kind kind, double first, double second) {
+        // Sensor noise below a twentieth of a degree is not visible; skip the redraw.
+        if (kind == this.kind && Math.abs(first - this.first) < 0.05 && Math.abs(second - this.second) < 0.05) return;
         this.kind = kind;
         this.first = first;
         this.second = second;

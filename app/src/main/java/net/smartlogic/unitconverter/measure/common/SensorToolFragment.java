@@ -149,9 +149,10 @@ public abstract class SensorToolFragment extends MeasureFragment implements Moti
     }
 
     protected final void readout(CharSequence text, CharSequence sub) {
-        value.setText(text);
-        caption.setText(sub);
-        value.setContentDescription(getString(R.string.measure_readout_description, sub, text));
+        setTextIfChanged(caption, sub);
+        if (setTextIfChanged(value, text)) {
+            value.setContentDescription(getString(R.string.measure_readout_description, sub, text));
+        }
     }
 
     protected final void stat(int index, @StringRes int label, CharSequence text) {
@@ -161,14 +162,21 @@ public abstract class SensorToolFragment extends MeasureFragment implements Moti
         box.setVisibility(View.VISIBLE);
         ((TextView) box.findViewById(index == 0 ? R.id.measure_stat_a_label
                 : index == 1 ? R.id.measure_stat_b_label : R.id.measure_stat_c_label)).setText(label);
-        ((TextView) box.findViewById(index == 0 ? R.id.measure_stat_a_value
-                : index == 1 ? R.id.measure_stat_b_value : R.id.measure_stat_c_value)).setText(text);
+        setTextIfChanged(box.findViewById(index == 0 ? R.id.measure_stat_a_value
+                : index == 1 ? R.id.measure_stat_b_value : R.id.measure_stat_c_value), text);
     }
 
-    /** Hides stats from the given index on, keeping their space so the gauge does not jump. */
+    /** Sensors report many times a second; avoid relayout when nothing visible changed. */
+    private static boolean setTextIfChanged(TextView view, CharSequence text) {
+        if (text.toString().contentEquals(view.getText())) return false;
+        view.setText(text);
+        return true;
+    }
+
+    /** Hides stats from the given index on; the remaining ones share the row. */
     protected final void hideStats(int from) {
         int[] ids = {R.id.measure_stat_a, R.id.measure_stat_b, R.id.measure_stat_c};
-        for (int i = from; i < ids.length; i++) requireView().findViewById(ids[i]).setVisibility(View.INVISIBLE);
+        for (int i = from; i < ids.length; i++) requireView().findViewById(ids[i]).setVisibility(View.GONE);
     }
 
     protected final boolean calibrated() {
