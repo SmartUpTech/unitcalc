@@ -207,4 +207,11 @@ public class FinanceInteractionTest {
                     .number(host.get(), new java.math.BigDecimal("1234567.5")));
         } finally { host.pause().stop().destroy(); }
     }
+    @Test public void chartInksStayApartOnEveryTheme() {
+        for (var theme : net.smartlogic.unitconverter.theme.CalculatorThemes.all()) {
+            double first = androidx.core.graphics.ColorUtils.calculateLuminance(theme.accentContentColor()) + 0.05;
+            double second = androidx.core.graphics.ColorUtils.calculateLuminance(theme.secondSeriesColor()) + 0.05;
+            org.junit.Assert.assertTrue(theme.id(), Math.max(first, second) / Math.min(first, second) >= 1.5);
+        }
+    }
 }

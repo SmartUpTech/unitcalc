@@ -165,7 +165,7 @@ renderer by calculator id. `ValueChartData`, `ValueChartRenderer` and `ValueChar
 
 The finance Graphy tab shows one chart at a time through `FinanceChartPanel` (three-segment switch, never scrolling), and rebuilds it after every calculation and theme or font change. Three kinds were added to the existing renderer because flowchart nodes, proportion bars and line charts cannot express them:
 
-- `DONUT`: part of a whole with the total in the centre. The linear proportion bar has no place for a central total or a legend with value and share at chart size.
+- `DONUT`: part of a whole with the total in the centre; the ring is capped at 200dp and its legend follows it. The linear proportion bar has no place for a central total or a legend with value and share at chart size.
 - `STACKED_BARS`: two additive amounts per year. A line chart would imply continuity between annual totals and hides their sum.
 - `AREA`: one balance or value over time, filled to zero, with a marker and caption for a milestone.
 

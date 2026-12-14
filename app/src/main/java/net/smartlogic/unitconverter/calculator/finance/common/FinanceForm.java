@@ -201,7 +201,7 @@ public final class FinanceForm {
             TextView caption = page.findViewById(captionIds[i]), value = page.findViewById(valueIds[i]);
             if (i < 2) {
                 SpannableString dotted = new SpannableString(page.getResources().getString(R.string.finance_dot_label, captions[i]));
-                dotted.setSpan(new ForegroundColorSpan(i == 0 ? theme.accentContentColor() : theme.secondaryContentColor()),
+                dotted.setSpan(new ForegroundColorSpan(i == 0 ? theme.accentContentColor() : theme.secondSeriesColor()),
                         0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 caption.setText(dotted);
                 caption.setContentDescription(captions[i]);

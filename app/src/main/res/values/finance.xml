@@ -24,9 +24,13 @@
     <dimen name="finance_value_size">@dimen/h2</dimen>
     <dimen name="finance_dialog_table_rows">288dp</dimen>
     <dimen name="finance_dialog_max_width">420dp</dimen>
-    <dimen name="finance_dialog_margin">12dp</dimen>
+    <dimen name="finance_dialog_margin">16dp</dimen>
+    <dimen name="finance_dialog_padding">16dp</dimen>
+    <dimen name="finance_dialog_gap">8dp</dimen>
+    <item name="finance_disabled_alpha" format="float" type="dimen">0.38</item>
     <dimen name="finance_chart_axis_gap">4dp</dimen>
     <dimen name="finance_donut_width">24dp</dimen>
+    <dimen name="finance_donut_max_size">200dp</dimen>
     <dimen name="finance_chart_marker_radius">5dp</dimen>
     <integer name="finance_chart_export_width">720</integer>
     <integer name="finance_chart_export_height">960</integer>

@@ -69,7 +69,7 @@ Each tool has two workspace tabs, **Calculate** and **Graphy**, and never scroll
 
 **Short windows.** `FinanceFormLayout` reclaims space in this order: compact and dense spacing, a smaller stat strip, then one-line parameter rows (label, slider, value). With the keypad open it also drops the quick picks and then the edited row's slider. If that still does not fit, the shared space-limit response is shown. There is no scrolling fallback.
 
-**Insights dialog.** `FinanceInsightsDialog` is a centred, outlined 16dp dialog: title and close, one-line summary, Monthly/Yearly pill switch, a measured page of 48dp rows, range label with Previous/Next, Jump to period and More. It never scrolls. Rows open the period detail; More holds the tool's other actions (EMI prepayments, comparison, reports, share and Reset; investment assumptions, FD start date and Reset). The Monthly/Yearly choice and page survive rotation and theme changes.
+**Insights dialog.** `FinanceInsightsDialog` is a centred, outlined 16dp dialog: title and close, one-line summary, Monthly/Yearly pill switch, a measured page of 48dp rows, range label between Previous and Next arrow icons, Jump to period and More. Content sits 16dp inside the outline. It never scrolls. Rows open the period detail; More holds the tool's other actions (EMI prepayments, comparison, reports, share and Reset; investment assumptions, FD start date and Reset). The Monthly/Yearly choice and page survive rotation and theme changes.
 
 ## EMI Calculator
 

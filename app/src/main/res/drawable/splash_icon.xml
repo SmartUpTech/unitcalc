@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector copy of the launcher mark, so it stays sharp at every density. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/splash_icon_size"
+    android:height="@dimen/splash_icon_size"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/splash_icon_mark"
+        android:pathData="M50.8,41.2C50.8,39.43 52.23,38 54,38C55.77,38 57.2,39.43 57.2,41.2V49.3Q57.2,50.8 58.7,50.8H66.8C68.57,50.8 70,52.23 70,54C70,55.77 68.57,57.2 66.8,57.2H58.7Q57.2,57.2 57.2,58.7V66.8C57.2,68.57 55.77,70 54,70C52.23,70 50.8,68.57 50.8,66.8V58.7Q50.8,57.2 49.3,57.2H41.2C39.43,57.2 38,55.77 38,54C38,52.23 39.43,50.8 41.2,50.8H49.3Q50.8,50.8 50.8,49.3Z" />
+</vector>

@@ -75,7 +75,7 @@ public final class ValueChartRenderer {
             CalculatorTheme theme, Paint p) {
         float gap = context.getResources().getDimension(R.dimen.finance_chart_axis_gap), textSize = p.getTextSize();
         int width = Math.max(1, (int) bounds.width());
-        int[] inks = {theme.accentContentColor(), theme.secondaryContentColor()};
+        int[] inks = {theme.accentContentColor(), theme.secondSeriesColor()};
         android.text.TextPaint text = new android.text.TextPaint(p);
         text.setColor(theme.secondaryContentColor());
         java.util.List<android.text.StaticLayout> legend = new java.util.ArrayList<>();
@@ -94,6 +94,14 @@ public final class ValueChartRenderer {
         float top = bounds.top, bottom = bounds.bottom - legendHeight - gap;
         if (bottom - top <= textSize * 2) return;
 
+        if (data.kind() == ValueChartData.Kind.DONUT) {
+            float spare = bottom - top - Math.min(bounds.width(),
+                    context.getResources().getDimension(R.dimen.finance_donut_max_size));
+            if (spare > 0) {
+                top += spare / 2;
+                bottom -= spare / 2;
+            }
+        }
         if (data.kind() == ValueChartData.Kind.DONUT) drawDonut(context, canvas, bounds, top, bottom, data, theme, p, inks);
         else drawPlot(context, canvas, bounds, top, bottom, data, theme, p, inks);
 

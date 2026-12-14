@@ -37,7 +37,9 @@ public final class InvestmentCharts {
                 new ValueChartData.Series(c.getString(earnings(r)), java.util.Collections.singletonList(new ValueChartData.Point(
                         gain, c.getString(R.string.emi_chart_point, f.money(r.interest(), code),
                         FinanceAmounts.percent(c, gain, whole)))))),
-                "", "", "", "", c.getString(R.string.emi_total) + "\n" + f.money(total, code), "", -1);
+                "", "", "", "", c.getString(r.inputs().kind() == InvestmentInputs.Kind.SIP ? R.string.investment_future
+                        : r.inputs().periodic() ? R.string.investment_receipts : R.string.investment_maturity)
+                        + "\n" + f.money(total, code), "", -1);
     }
 
     /** Running position at each year end (FD yearly growth, SIP growth). */

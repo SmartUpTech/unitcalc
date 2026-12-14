@@ -14,6 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDialog;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
@@ -138,13 +139,13 @@ public final class FinanceInsightsDialog extends DialogFragment {
         table = null;
         Table data = source.insightsTable(yearly);
         TextView range = content.findViewById(R.id.finance_dialog_range);
-        MaterialButton previous = content.findViewById(R.id.finance_dialog_previous);
-        MaterialButton next = content.findViewById(R.id.finance_dialog_next);
+        View previous = content.findViewById(R.id.finance_dialog_previous);
+        View next = content.findViewById(R.id.finance_dialog_next);
         content.findViewById(R.id.finance_dialog_jump).setEnabled(data != null);
         if (data == null) {
             range.setText(R.string.emi_loading);
-            previous.setEnabled(false);
-            next.setEnabled(false);
+            available(previous, false);
+            available(next, false);
         } else {
             FixedTableView current = new FixedTableView(requireContext());
             current.setCompact(true);
@@ -153,13 +154,19 @@ public final class FinanceInsightsDialog extends DialogFragment {
                 if (table != current || !isAdded()) return;
                 source.setInsightsPage(current.start());
                 range.setText(getString(R.string.emi_page_range, current.start() + 1, current.end(), current.count()));
-                previous.setEnabled(current.start() > 0);
-                next.setEnabled(current.end() < current.count());
+                available(previous, current.start() > 0);
+                available(next, current.end() < current.count());
             });
             body.addView(current, new FrameLayout.LayoutParams(-1, -1));
         }
         applyTheme();
         size();
+    }
+
+    /** An icon button has no disabled colour of its own, so it fades. */
+    private void available(View arrow, boolean enabled) {
+        arrow.setEnabled(enabled);
+        arrow.setAlpha(enabled ? 1f : ResourcesCompat.getFloat(getResources(), R.dimen.finance_disabled_alpha));
     }
 
     private void applyTheme() {

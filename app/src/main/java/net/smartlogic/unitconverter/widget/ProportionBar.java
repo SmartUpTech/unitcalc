@@ -45,7 +45,7 @@ public final class ProportionBar extends View {
         canvas.clipPath(rounded);
         paint.setColor(ThemeManager.get().accentContentColor());
         canvas.drawRect(0, 0, split, height, paint);
-        paint.setColor(ThemeManager.get().secondaryContentColor());
+        paint.setColor(ThemeManager.get().secondSeriesColor());
         canvas.drawRect(split + gap, 0, width, height, paint);
     }
 }

@@ -46,6 +46,15 @@ public record CalculatorTheme(@NonNull String id, @StringRes int nameRes, int un
     /** Foreground accent for equals, selected tabs, navigation and action text. */
     @ColorInt public int accentContentColor() { return readableColor(equal, background); }
 
+    /** Second ink of a two-part chart. Falls back to a paler accent where both roles look alike. */
+    @ColorInt public int secondSeriesColor() {
+        int accent = accentContentColor(), second = secondaryContentColor();
+        double apart = (androidx.core.graphics.ColorUtils.calculateLuminance(accent) + 0.05)
+                / (androidx.core.graphics.ColorUtils.calculateLuminance(second) + 0.05);
+        if (Math.max(apart, 1 / apart) >= 1.5) return second;
+        return androidx.core.graphics.ColorUtils.blendARGB(background | 0xFF000000, accent, 0.55f);
+    }
+
     /** Content on an accent-filled segment, button or result. */
     @ColorInt public int onAccentColor() { return readableColor(background, accentContentColor()); }
 
