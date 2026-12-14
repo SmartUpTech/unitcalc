@@ -14,10 +14,10 @@ import net.smartlogic.unitconverter.widget.ViewportContent;
 /**
  * Fixed one-screen form: controls on top, shared keypad below. When the height is short it first
  * hides the diagram, then shrinks fields and keys, then puts labels beside their fields, then drops
- * secondary results.
+ * secondary results, and finally the result caption.
  */
 public final class MeasureFormLayout extends ViewGroup implements ViewportContent {
-    private static final int LAST_LEVEL = 3;
+    private static final int LAST_LEVEL = 4;
     private static final int[] FIELD_IDS = {R.id.measure_field_0, R.id.measure_field_1, R.id.measure_field_2};
     private int viewport;
     private boolean fits = true;
@@ -95,7 +95,9 @@ public final class MeasureFormLayout extends ViewGroup implements ViewportConten
             input.setMinHeight(minimum);
             input.setCompactValue(level >= 1);
         }
-        findViewById(R.id.measure_details).setVisibility(details && level < LAST_LEVEL ? VISIBLE : GONE);
+        findViewById(R.id.measure_details).setVisibility(details && level < 3 ? VISIBLE : GONE);
+        android.widget.TextView caption = findViewById(R.id.measure_caption);
+        caption.setVisibility(caption.length() > 0 && level < LAST_LEVEL ? VISIBLE : GONE);
     }
 
     private static void forceLayoutTree(View view) {

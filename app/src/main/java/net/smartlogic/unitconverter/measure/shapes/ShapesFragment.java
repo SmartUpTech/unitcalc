@@ -17,15 +17,17 @@ public final class ShapesFragment extends SoftwareMeasureFragment {
         return primary() == 0;
     }
 
+    // One row covers both triangle methods, so three side fields still fit a short screen.
     @Override protected String[] primaryOptions() {
-        return new String[]{getString(R.string.shapes_circle), getString(R.string.shapes_triangle)};
+        return new String[]{getString(R.string.shapes_circle), getString(R.string.shapes_three_sides),
+                getString(R.string.shapes_base_height)};
     }
 
     @Override protected String[] secondaryOptions() {
         return circle()
                 ? new String[]{getString(R.string.shapes_radius), getString(R.string.shapes_diameter),
                         getString(R.string.shapes_circumference_short)}
-                : new String[]{getString(R.string.shapes_three_sides), getString(R.string.shapes_base_height)};
+                : new String[0];
     }
 
     @Override protected Field[] fields() {
@@ -34,7 +36,7 @@ public final class ShapesFragment extends SoftwareMeasureFragment {
                     : secondary() == 1 ? R.string.shapes_diameter : R.string.shapes_circumference;
             return new Field[]{new Field(label, Input.LENGTH)};
         }
-        return secondary() == 0
+        return primary() == 1
                 ? new Field[]{new Field(R.string.shapes_side_a, Input.LENGTH),
                         new Field(R.string.shapes_side_b, Input.LENGTH),
                         new Field(R.string.shapes_side_c, Input.LENGTH)}

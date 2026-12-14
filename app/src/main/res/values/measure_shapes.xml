@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="shapes_help">Circle: type a radius, diameter or circumference. Triangle: type three sides, or a base and its height.</string>
+    <string name="shapes_help">Circle: type a radius, diameter or circumference. 3 sides: type the sides of a triangle. Base, height: type both.</string>
     <string name="shapes_circle">Circle</string>
-    <string name="shapes_triangle">Triangle</string>
     <string name="shapes_radius">Radius</string>
     <string name="shapes_diameter">Diameter</string>
     <string name="shapes_circumference">Circumference</string>

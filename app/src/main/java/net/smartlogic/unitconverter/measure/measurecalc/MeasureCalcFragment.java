@@ -228,6 +228,7 @@ public final class MeasureCalcFragment extends MeasureFragment {
         }
         if (page == null) return;
         ThemeApplier.apply(page);
+        page.setBackgroundColor(net.smartlogic.unitconverter.theme.ThemeManager.get().background());
         ((TextView) page.findViewById(R.id.measure_calc_expression))
                 .setText(expression.isEmpty() ? getString(R.string.zero) : expression);
         ((TextView) page.findViewById(R.id.measure_calc_result))

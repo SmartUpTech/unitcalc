@@ -144,6 +144,7 @@ public final class RulerFragment extends MeasureFragment {
         View view = getView();
         if (view == null || ruler == null) return;
         ThemeApplier.apply(view);
+        view.setBackgroundColor(net.smartlogic.unitconverter.theme.ThemeManager.get().background());
         String[] labels = getResources().getStringArray(R.array.ruler_scales);
         ((MaterialButton) view.findViewById(R.id.ruler_mode_scale))
                 .setText(getString(R.string.ruler_scale_value, labels[ratio]));

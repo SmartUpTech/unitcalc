@@ -32,6 +32,7 @@ public final class RulerView extends View {
         super(context, attrs);
         paint.setTextSize(getResources().getDimension(R.dimen.converter_label_text_size));
         handleRadius = getResources().getDimension(R.dimen.measure_ruler_handle);
+        paint.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.app_text));
     }
 
     public void setListener(Listener listener) { this.listener = listener; }

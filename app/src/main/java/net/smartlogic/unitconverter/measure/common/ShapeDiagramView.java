@@ -24,6 +24,7 @@ public final class ShapeDiagramView extends View {
         paint.setTextSize(getResources().getDimension(R.dimen.converter_label_text_size));
         paint.setStrokeWidth(getResources().getDimension(R.dimen.measure_diagram_stroke));
         paint.setTextAlign(Paint.Align.CENTER);
+        paint.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.app_text));
     }
 
     /** Triangle labels: a, b, c. Circle labels: r. */
