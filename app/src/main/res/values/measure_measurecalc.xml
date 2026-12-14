@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="measure_tool_calc">Measure calculator</string>
+    <string name="measurecalc_help">Add, subtract, multiply or divide feet and inches. Use ′ after feet and ″ after inches. For 6½ inches type 6, space, 1, /, 2, then ″.</string>
+    <string name="measurecalc_plus" translatable="false">+</string>
+    <string name="measurecalc_minus" translatable="false">−</string>
+    <string name="measurecalc_times" translatable="false">×</string>
+    <string name="measurecalc_divide" translatable="false">÷</string>
+    <string name="measurecalc_equals" translatable="false">=</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Fraction bar</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Result: %1$s</string>
+    <string name="measurecalc_fraction">Fraction 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Value %1$d</string>
+    <string name="measurecalc_incomplete">Finish the expression</string>
+    <string name="measurecalc_units">Add ′ or ″ to each length before adding</string>
+    <string name="measurecalc_zero">Cannot divide by zero</string>
+    <string name="measurecalc_dimension">These units cannot be combined</string>
+
+    <style name="MeasureKeyRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="MeasureOperatorKey" parent="ConverterOperatorKey">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+    <style name="MeasureChip" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/converter_touch_target</item>
+        <item name="android:insetTop">@dimen/spacing_0dp</item>
+        <item name="android:insetBottom">@dimen/spacing_0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/app_text</item>
+        <item name="android:textSize">@dimen/converter_label_text_size</item>
+        <item name="android:tag">theme_outline_action</item>
+    </style>
+</resources>

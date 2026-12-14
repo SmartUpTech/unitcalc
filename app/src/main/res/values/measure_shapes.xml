@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shapes_help">Circle: type a radius, diameter or circumference. Triangle: type three sides, or a base and its height.</string>
+    <string name="shapes_circle">Circle</string>
+    <string name="shapes_triangle">Triangle</string>
+    <string name="shapes_radius">Radius</string>
+    <string name="shapes_diameter">Diameter</string>
+    <string name="shapes_circumference">Circumference</string>
+    <string name="shapes_circumference_short">Circumf.</string>
+    <string name="shapes_three_sides">3 sides</string>
+    <string name="shapes_base_height">Base, height</string>
+    <string name="shapes_side_a">Side a</string>
+    <string name="shapes_side_b">Side b</string>
+    <string name="shapes_side_c">Side c</string>
+    <string name="shapes_base">Base</string>
+    <string name="shapes_height">Height</string>
+    <string name="shapes_area">Area</string>
+    <string name="shapes_perimeter">Perimeter</string>
+    <string name="shapes_angles">Angles</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">These sides cannot make a triangle</string>
+    <string name="shapes_formula_circle">area = π × radius²</string>
+    <string name="shapes_formula_heron">area = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">area = base × height ÷ 2</string>
+</resources>

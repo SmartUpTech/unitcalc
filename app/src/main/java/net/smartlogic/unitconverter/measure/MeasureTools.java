@@ -6,6 +6,12 @@ import androidx.annotation.NonNull;
 import net.smartlogic.unitconverter.R;
 import net.smartlogic.unitconverter.measure.common.ComingSoonFragment;
 import net.smartlogic.unitconverter.measure.common.MeasureFragment;
+import net.smartlogic.unitconverter.measure.fraction.FractionFragment;
+import net.smartlogic.unitconverter.measure.measurecalc.MeasureCalcFragment;
+import net.smartlogic.unitconverter.measure.pythagoras.PythagorasFragment;
+import net.smartlogic.unitconverter.measure.ruler.RulerFragment;
+import net.smartlogic.unitconverter.measure.shapes.ShapesFragment;
+import net.smartlogic.unitconverter.measure.volume.VolumeFragment;
 import net.smartlogic.unitconverter.model.CalculatorCatalog;
 
 /** Single registry of measure tools: catalog id, host view id and fragment factory. */
@@ -13,10 +19,12 @@ public final class MeasureTools {
     private static final String[] IDS = {
             CalculatorCatalog.ID_LEVEL, CalculatorCatalog.ID_INCLINOMETER, CalculatorCatalog.ID_PROTRACTOR,
             CalculatorCatalog.ID_COMPASS, CalculatorCatalog.ID_MEASURE_VOLUME, CalculatorCatalog.ID_PYTHAGORAS,
-            CalculatorCatalog.ID_SHAPES, CalculatorCatalog.ID_FRACTIONS};
+            CalculatorCatalog.ID_SHAPES, CalculatorCatalog.ID_FRACTIONS,
+            CalculatorCatalog.ID_RULER, CalculatorCatalog.ID_MEASURE_CALC};
     private static final int[] VIEW_IDS = {
             R.id.measure_level, R.id.measure_inclinometer, R.id.measure_protractor, R.id.measure_compass,
-            R.id.measure_volume, R.id.measure_pythagoras, R.id.measure_shapes, R.id.measure_fractions};
+            R.id.measure_volume, R.id.measure_pythagoras, R.id.measure_shapes, R.id.measure_fractions,
+            R.id.measure_ruler, R.id.measure_calc};
 
     private MeasureTools() {
     }
@@ -42,6 +50,12 @@ public final class MeasureTools {
 
     /** Add one case per tool here; MainActivity needs no other change. */
     @NonNull public static MeasureFragment create(int viewId) {
+        if (viewId == R.id.measure_volume) return new VolumeFragment();
+        if (viewId == R.id.measure_pythagoras) return new PythagorasFragment();
+        if (viewId == R.id.measure_shapes) return new ShapesFragment();
+        if (viewId == R.id.measure_fractions) return new FractionFragment();
+        if (viewId == R.id.measure_ruler) return new RulerFragment();
+        if (viewId == R.id.measure_calc) return new MeasureCalcFragment();
         return ComingSoonFragment.create(idFor(viewId));
     }
 }

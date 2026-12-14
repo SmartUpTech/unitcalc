@@ -58,6 +58,16 @@ public class Preferences {
         mPrefs.edit().putString(key, unit).apply();
     }
 
+    /** Millimetres per screen pixel from the bank-card calibration, or 0 if never calibrated. */
+    public float getRulerMmPerPixel() { return mPrefs.getFloat("calib_ruler_mm_per_px", 0f); }
+
+    public int getRulerDensity() { return mPrefs.getInt("calib_ruler_density", 0); }
+
+    public void setRulerCalibration(float mmPerPixel, int densityDpi) {
+        mPrefs.edit().putFloat("calib_ruler_mm_per_px", mmPerPixel)
+                .putInt("calib_ruler_density", densityDpi).apply();
+    }
+
     public boolean isMeasureKeepScreenOn() {
         return mPrefs.getBoolean(PREFS_MEASURE_KEEP_SCREEN_ON, true);
     }

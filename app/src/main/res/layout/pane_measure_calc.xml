@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/converter_small_spacing">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/measure_calc_expression"
+            style="@style/ToolResultDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="start"
+            android:gravity="end"
+            android:maxLines="2"
+            android:tag="content_secondary" />
+
+        <TextView
+            android:id="@+id/measure_calc_result"
+            style="@style/ToolResultValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="end"
+            android:maxLines="2"
+            android:tag="content_primary" />
+
+        <TextView
+            android:id="@+id/measure_calc_detail"
+            style="@style/ConverterLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:tag="content_secondary" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/measure_calc_unit"
+            style="@style/MeasureChip" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/measure_calc_precision"
+            style="@style/MeasureChip"
+            android:layout_marginStart="@dimen/converter_small_spacing" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/keypad"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2.4"
+        android:orientation="vertical">
+
+        <net.smartlogic.unitconverter.widget.KeypadRowLayout style="@style/MeasureKeyRow">
+            <Button android:id="@+id/seven" style="@style/ConverterNumberKey" android:text="@string/seven" />
+            <Button android:id="@+id/eight" style="@style/ConverterNumberKey" android:text="@string/eight" />
+            <Button android:id="@+id/nine" style="@style/ConverterNumberKey" android:text="@string/nine" />
+            <Button android:id="@+id/divide" style="@style/MeasureOperatorKey" android:text="@string/measurecalc_divide" />
+        </net.smartlogic.unitconverter.widget.KeypadRowLayout>
+
+        <net.smartlogic.unitconverter.widget.KeypadRowLayout style="@style/MeasureKeyRow">
+            <Button android:id="@+id/four" style="@style/ConverterNumberKey" android:text="@string/four" />
+            <Button android:id="@+id/five" style="@style/ConverterNumberKey" android:text="@string/five" />
+            <Button android:id="@+id/six" style="@style/ConverterNumberKey" android:text="@string/six" />
+            <Button android:id="@+id/multiply" style="@style/MeasureOperatorKey" android:text="@string/measurecalc_times" />
+        </net.smartlogic.unitconverter.widget.KeypadRowLayout>
+
+        <net.smartlogic.unitconverter.widget.KeypadRowLayout style="@style/MeasureKeyRow">
+            <Button android:id="@+id/one" style="@style/ConverterNumberKey" android:text="@string/one" />
+            <Button android:id="@+id/two" style="@style/ConverterNumberKey" android:text="@string/two" />
+            <Button android:id="@+id/three" style="@style/ConverterNumberKey" android:text="@string/three" />
+            <Button android:id="@+id/minus" style="@style/MeasureOperatorKey" android:text="@string/measurecalc_minus" />
+        </net.smartlogic.unitconverter.widget.KeypadRowLayout>
+
+        <net.smartlogic.unitconverter.widget.KeypadRowLayout style="@style/MeasureKeyRow">
+            <Button android:id="@+id/zero" style="@style/ConverterNumberKey" android:text="@string/zero" />
+            <Button android:id="@+id/dot" style="@style/ConverterNumberKey" android:text="@string/dot" />
+            <Button android:id="@+id/measure_key_fraction" style="@style/ConverterNumberKey" android:tag="content_primary" android:text="@string/measure_slash_key" android:contentDescription="@string/measurecalc_fraction_bar" />
+            <Button android:id="@+id/plus" style="@style/MeasureOperatorKey" android:text="@string/measurecalc_plus" />
+        </net.smartlogic.unitconverter.widget.KeypadRowLayout>
+
+        <net.smartlogic.unitconverter.widget.KeypadRowLayout style="@style/MeasureKeyRow">
+            <Button android:id="@+id/measure_key_feet" style="@style/ConverterNumberKey" android:tag="content_primary" android:text="@string/measurecalc_feet_key" />
+            <Button android:id="@+id/measure_key_inches" style="@style/ConverterNumberKey" android:tag="content_primary" android:text="@string/measurecalc_inches_key" />
+            <Button android:id="@+id/measure_key_space" style="@style/ConverterNumberKey" android:tag="content_primary" android:text="@string/measure_space_key" android:contentDescription="@string/measure_space" />
+            <ImageButton android:id="@+id/backspace" style="@style/ConverterKeyIcon" android:src="@drawable/backspace" android:contentDescription="@string/converter_backspace" />
+        </net.smartlogic.unitconverter.widget.KeypadRowLayout>
+
+        <net.smartlogic.unitconverter.widget.KeypadRowLayout style="@style/MeasureKeyRow">
+            <Button android:id="@+id/ac" style="@style/ConverterActionKey" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="@string/converter_clear_key" android:contentDescription="@string/converter_clear_input" />
+            <Button android:id="@+id/equal" style="@style/CalculatorKey.Equals" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="@string/measurecalc_equals" />
+        </net.smartlogic.unitconverter.widget.KeypadRowLayout>
+    </LinearLayout>
+</LinearLayout>

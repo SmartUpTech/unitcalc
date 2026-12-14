@@ -8,6 +8,8 @@
     <item name="measure_pythagoras" type="id" />
     <item name="measure_shapes" type="id" />
     <item name="measure_fractions" type="id" />
+    <item name="measure_ruler" type="id" />
+    <item name="measure_calc" type="id" />
 
     <string name="drawer_section_measure">Measure</string>
     <string name="measure_tool_level">Bubble level</string>

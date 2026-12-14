@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pythagoras_help">Choose which side to find, then type the other two. The angles, area and perimeter follow.</string>
+    <string name="pythagoras_find_c">Find c</string>
+    <string name="pythagoras_find_a">Find a</string>
+    <string name="pythagoras_find_b">Find b</string>
+    <string name="pythagoras_side_a">Side a</string>
+    <string name="pythagoras_side_b">Side b</string>
+    <string name="pythagoras_side_c">Hypotenuse c</string>
+    <string name="pythagoras_longest">Hypotenuse must be the longest side</string>
+    <string name="pythagoras_area">Area</string>
+    <string name="pythagoras_perimeter">Perimeter</string>
+    <string name="pythagoras_angles">Angles α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+</resources>

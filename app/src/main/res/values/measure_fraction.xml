@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fraction_help">Type a decimal to get the nearest inch fraction, or type a fraction to get the decimal. The space key separates whole inches from the fraction.</string>
+    <string name="fraction_decimal">Decimal</string>
+    <string name="fraction_fraction">Fraction</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Exact · no rounding error</string>
+    <string name="fraction_error">● Rounding error %1$s in</string>
+    <string name="fraction_invalid">Enter a fraction such as 3 5/16</string>
+    <string name="fraction_zero">The denominator cannot be zero</string>
+    <string name="fraction_mm">Millimetres</string>
+    <string name="fraction_cm">Centimetres</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">inches = numerator ÷ denominator</string>
+</resources>
