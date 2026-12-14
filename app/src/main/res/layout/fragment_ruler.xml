@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/converter_small_spacing">
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/ruler_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ruler_mode_actual"
+            style="@style/PercentageModeButton"
+            android:text="@string/ruler_actual" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ruler_mode_scale"
+            style="@style/PercentageModeButton" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <net.smartlogic.unitconverter.measure.ruler.RulerView
+        android:id="@+id/ruler_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/ruler_badge"
+        style="@style/ConverterLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:tag="content_secondary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ruler_lock"
+            style="@style/MeasureChip" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ruler_calibrate"
+            style="@style/MeasureChip"
+            android:layout_marginStart="@dimen/converter_small_spacing" />
+    </LinearLayout>
+</LinearLayout>

@@ -38,6 +38,8 @@ public final class CalculatorCatalog {
     public static final String ID_SHAPES = "shapes";
     public static final String ID_FRACTIONS = "fractions";
     public static final String ID_SOUND = "sound_meter";
+    public static final String ID_RULER = "ruler";
+    public static final String ID_MEASURE_CALC = "measure-calc";
     private static final String UNIT_PREFIX = "unit:";
 
     public enum Destination {
@@ -222,6 +224,10 @@ public final class CalculatorCatalog {
         measure.add(register(entry(ID_FRACTIONS, R.string.measure_tool_fractions, R.drawable.ic_measure_fractions,
                 Destination.MEASURE_TOOL, -1)));
         measure.add(register(entry(ID_SOUND, R.string.measure_tool_sound, R.drawable.ic_measure_sound,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_RULER, R.string.measure_tool_ruler, R.drawable.ic_measure_ruler,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_MEASURE_CALC, R.string.measure_tool_calc, R.drawable.ic_measure_calc,
                 Destination.MEASURE_TOOL, -1)));
         SECTIONS.add(SECTIONS.size() - 1, new Section(R.string.drawer_section_measure, measure));
     }
