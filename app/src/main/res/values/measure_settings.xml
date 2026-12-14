@@ -6,6 +6,8 @@
     <string name="settings_measure_units_note">Used as the default in measure tools. A tool can still switch units on screen.</string>
     <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
     <string name="settings_keep_screen_on">Keep screen on in tools</string>
+    <string name="settings_level_calibration">Level calibration</string>
+    <string name="settings_level_calibration_summary">Opens the bubble level to calibrate it</string>
     <string name="settings_guide_summary">Step-by-step help for every tool</string>
     <string name="settings_startup_last_used">Last used tool</string>
     <string name="unit_group_length">Length</string>
