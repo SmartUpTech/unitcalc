@@ -184,8 +184,6 @@ private fun SettingsScreen(
             SettingsSwitchRow(stringResource(R.string.prefs_key_vibration_title),
                 preferences.isKeyVibrationEnabled(), preferences::setKeyVibrationEnabled)
             SettingsDivider()
-            MeasureSettingsSection(preferences) { showUnits = true }
-            SettingsDivider()
             SettingsSection(R.string.settings_section_appearance)
             Text(stringResource(R.string.prefs_title_theme),
                 modifier = Modifier.padding(horizontal = spacing.lg, vertical = spacing.sm),
@@ -206,6 +204,8 @@ private fun SettingsScreen(
                 onClick = { activeChoiceKey = Appearance.FONT })
             SettingsRow(stringResource(R.string.appearance_reset),
                 onClick = { activeChoiceKey = "appearance_reset" })
+
+            MeasureSettingsSection(preferences) { showUnits = true }
 
             RegionalSettings(preferences, activity as androidx.fragment.app.FragmentActivity)
 
