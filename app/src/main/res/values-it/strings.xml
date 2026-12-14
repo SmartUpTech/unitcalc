@@ -1331,5 +1331,6 @@
     <string name="finance_download_chart">Scarica grafico</string>
     <string name="finance_close">Chiudi</string>
     <string name="finance_assumptions">Ipotesi</string>
-    <string name="explore_all_tools">Tutti gli strumenti</string>
+    <string name="explore_favorites_hint">Cerca uno strumento e tocca il cuore per aggiungerlo qui.</string>
+    <string name="explore_favorites_full">Puoi avere fino a %1$d preferiti. Rimuovine uno prima.</string>
 </resources>

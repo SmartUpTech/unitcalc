@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- measure.xml -->
+    <string name="drawer_section_measure">Đo lường</string>
+    <string name="measure_tool_level">Thước thủy</string>
+    <string name="measure_tool_inclinometer">Đo độ nghiêng</string>
+    <string name="measure_tool_protractor">Thước đo góc</string>
+    <string name="measure_tool_compass">La bàn</string>
+    <string name="measure_tool_volume">Thể tích</string>
+    <string name="measure_tool_pythagoras">Pythagore</string>
+    <string name="measure_tool_shapes">Hình học</string>
+    <string name="measure_tool_fractions">Phân số</string>
+    <string name="measure_tool_sound">Đo âm thanh</string>
+    <string name="measure_help">Cách dùng</string>
+    <string name="measure_reset">Đặt lại</string>
+    <string name="measure_saved">Đã lưu vào lịch sử</string>
+    <!-- measure_fraction.xml -->
+    <string name="fraction_help">Nhập số thập phân để có phân số inch gần nhất, hoặc nhập phân số để có số thập phân. Phím cách tách phần inch nguyên khỏi phân số.</string>
+    <string name="fraction_decimal">Thập phân</string>
+    <string name="fraction_fraction">Phân số</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Chính xác · không sai số làm tròn</string>
+    <string name="fraction_error">● Sai số làm tròn %1$s in</string>
+    <string name="fraction_invalid">Nhập phân số, ví dụ 3 5/16</string>
+    <string name="fraction_zero">Mẫu số không được bằng 0</string>
+    <string name="fraction_mm">Milimét</string>
+    <string name="fraction_cm">Xentimét</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">inch = tử số ÷ mẫu số</string>
+    <!-- measure_guide.xml -->
+    <string name="guide_title">Hướng dẫn</string>
+    <string name="guide_open">Mở %1$s</string>
+    <string name="guide_open_all">Mở mọi hướng dẫn</string>
+    <string name="guide_tips">Mẹo để đo chính xác</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>Đặt điện thoại nằm phẳng trên bề mặt</item>
+        <item>Chờ một lát cho bọt khí đứng yên</item>
+        <item>Đọc độ nghiêng, hoặc chuyển sang Ống thủy hay Dây dọi</item>
+        <item>Nhấn Giữ để giữ số đo</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Hiệu chuẩn trước những việc quan trọng</item>
+        <item>Xoay điện thoại 180° để kiểm tra độ lệch</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Áp điện thoại dọc theo mặt dốc</item>
+        <item>Chọn độ, phần trăm hoặc độ dốc mái</item>
+        <item>Nhấn Đặt mốc 0 để đo từ một bề mặt khác</item>
+        <item>Nhấn Giữ để giữ số đo</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Tháo ốp dày làm máy bị nghiêng</item>
+        <item>Giữ yên điện thoại khi đọc số</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Giữ điện thoại thẳng đứng, một cạnh áp vào vật</item>
+        <item>Nhấn Mốc 0 để đặt góc tham chiếu</item>
+        <item>Xoay đến góc cần đo</item>
+        <item>Nhấn Giữ để giữ số đo</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Tháo ốp dày làm máy bị nghiêng</item>
+        <item>Xoay điện thoại mà không rời khỏi cạnh vật</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Giữ điện thoại nằm ngang</item>
+        <item>Nếu được yêu cầu, di chuyển máy theo hình số 8</item>
+        <item>Chọn bắc từ hoặc bắc thực</item>
+        <item>Nhấn Giữ để giữ hướng</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Tránh xa nam châm và vật kim loại lớn</item>
+        <item>Bắc thực cần vị trí gần đúng của bạn</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Chọn một hình</item>
+        <item>Nhập kích thước</item>
+        <item>Nhấn vào đơn vị để đổi</item>
+        <item>Mở Graphy để xem thể tích thay đổi thế nào</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Đo bên trong để tính dung tích</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Chọn cạnh cần tìm</item>
+        <item>Nhập hai cạnh còn lại</item>
+        <item>Đọc cạnh, góc, diện tích và chu vi</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>Cạnh huyền phải là cạnh dài nhất</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Chọn hình tròn hoặc tam giác</item>
+        <item>Nhập các giá trị đã biết</item>
+        <item>Đọc diện tích và chu vi</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Ba cạnh phải tạo được thành tam giác</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>Nhập số thập phân để có phân số inch gần nhất</item>
+        <item>Hoặc nhập phân số để có số thập phân</item>
+        <item>Dùng phím cách giữa phần inch và phân số</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Kiểm tra sai số làm tròn trước khi cắt</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Cho phép dùng micrô khi được hỏi</item>
+        <item>Chọn dB(A), dB(C) hoặc dB(Z)</item>
+        <item>Đọc mức, nhỏ nhất, trung bình và lớn nhất</item>
+        <item>Nhấn Giữ để giữ số đo</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>Đây là ước tính, không phải máy đo được chứng nhận</item>
+        <item>Không che micrô</item>
+        <item>Âm thanh không bao giờ được lưu hay gửi đi</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Hiệu chuẩn một lần bằng thẻ ngân hàng</item>
+        <item>Đặt vật dọc theo thước</item>
+        <item>Kéo hai núm đến hai đầu vật</item>
+        <item>Nhấn Khóa để giữ độ dài</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Không hiệu chuẩn thì giá trị chỉ gần đúng</item>
+        <item>Dùng tỷ lệ bản vẽ để đọc bản vẽ</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Nhập độ dài bằng phím feet và inch</item>
+        <item>Chọn cộng, trừ, nhân hoặc chia</item>
+        <item>Nhập giá trị thứ hai</item>
+        <item>Nhấn dấu bằng và chọn đơn vị kết quả</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Thêm đơn vị cho mỗi độ dài trước khi cộng</item>
+        <item>Chọn độ chia phân số cho inch</item>
+    </string-array>
+    <!-- measure_measurecalc.xml -->
+    <string name="measure_tool_calc">Máy tính số đo</string>
+    <string name="measurecalc_help">Cộng, trừ, nhân hoặc chia feet và inch. Dùng ′ sau feet và ″ sau inch. Với 6½ inch, nhập 6, dấu cách, 1, /, 2 rồi ″.</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Vạch phân số</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Kết quả: %1$s</string>
+    <string name="measurecalc_fraction">Phân số 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Giá trị %1$d</string>
+    <string name="measurecalc_incomplete">Hãy nhập đủ biểu thức</string>
+    <string name="measurecalc_units">Thêm ′ hoặc ″ cho mỗi độ dài trước khi cộng</string>
+    <string name="measurecalc_zero">Không thể chia cho 0</string>
+    <string name="measurecalc_dimension">Không thể kết hợp các đơn vị này</string>
+    <!-- measure_projects.xml -->
+    <string name="projects_title">Dự án</string>
+    <string name="projects_new">Dự án mới</string>
+    <string name="projects_name">Tên dự án</string>
+    <string name="projects_search_hint">Tìm dự án</string>
+    <string name="projects_empty">Chưa có dự án. Hãy tạo mới hoặc dùng Lưu vào dự án trong công cụ đo.</string>
+    <string name="projects_no_match">Không có dự án phù hợp</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="other">%d số đo</item>
+    </plurals>
+    <string name="project_rename">Đổi tên dự án</string>
+    <string name="project_delete">Xóa dự án</string>
+    <string name="project_deleted">Đã xóa dự án</string>
+    <string name="project_item_delete">Xóa %1$s</string>
+    <string name="project_item_deleted">Đã xóa số đo</string>
+    <string name="project_note">Ghi chú</string>
+    <string name="project_note_hint">Nhấn để thêm ghi chú</string>
+    <string name="project_measurements">Số đo</string>
+    <string name="project_no_measurements">Chưa có số đo. Hãy dùng Lưu vào dự án trong công cụ đo.</string>
+    <string name="project_item_detail">Độ tin cậy: %1$s · %2$s</string>
+    <string name="project_tier_calibrated">đã hiệu chuẩn</string>
+    <string name="project_tier_uncalibrated">chưa hiệu chuẩn</string>
+    <string name="project_tier_exact">chính xác</string>
+    <string name="project_tier_estimate">ước tính</string>
+    <string name="project_save">Lưu vào dự án</string>
+    <string name="project_save_title">Lưu %1$s vào</string>
+    <string name="project_saved">Đã lưu vào %1$s</string>
+    <string name="project_nothing_to_save">Hãy giữ một số đo hoặc tính xong trước</string>
+    <string name="project_error">Không thành công. Hãy thử lại.</string>
+    <string name="export_title">Xuất và chia sẻ</string>
+    <string name="export_pdf">Lưu PDF</string>
+    <string name="export_image">Lưu ảnh</string>
+    <string name="export_share">Chia sẻ PDF</string>
+    <string name="export_notes">Kèm ghi chú</string>
+    <string name="export_accuracy">Kèm thông tin độ chính xác</string>
+    <string name="export_saved">Đã xuất</string>
+    <string name="export_date">Xuất ngày %1$s</string>
+    <!-- measure_pythagoras.xml -->
+    <string name="pythagoras_help">Chọn cạnh cần tìm rồi nhập hai cạnh còn lại. Các góc, diện tích và chu vi sẽ được tính theo.</string>
+    <string name="pythagoras_find_c">Tìm c</string>
+    <string name="pythagoras_find_a">Tìm a</string>
+    <string name="pythagoras_find_b">Tìm b</string>
+    <string name="pythagoras_side_a">Cạnh a</string>
+    <string name="pythagoras_side_b">Cạnh b</string>
+    <string name="pythagoras_side_c">Cạnh huyền c</string>
+    <string name="pythagoras_longest">Cạnh huyền phải là cạnh dài nhất</string>
+    <string name="pythagoras_area">Diện tích</string>
+    <string name="pythagoras_perimeter">Chu vi</string>
+    <string name="pythagoras_angles">Góc α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <!-- measure_ruler.xml -->
+    <string name="measure_tool_ruler">Thước kẻ</string>
+    <string name="ruler_help">Kéo hai núm đến hai đầu vật. Hiệu chuẩn một lần bằng thẻ ngân hàng: đặt cạnh dài của thẻ dọc theo thước, đưa hai núm đến mép thẻ rồi lưu.</string>
+    <string name="ruler_actual">Thước</string>
+    <string name="ruler_scale">Tỷ lệ bản vẽ</string>
+    <string name="ruler_scale_value">Tỷ lệ %1$s</string>
+    <string name="ruler_lock">Khóa</string>
+    <string name="ruler_unlock">Mở khóa</string>
+    <string name="ruler_calibrate">Hiệu chuẩn</string>
+    <string name="ruler_save_card">Lưu cỡ thẻ</string>
+    <string name="ruler_card_steps">Đặt hai núm vào hai cạnh ngắn của thẻ ngân hàng</string>
+    <string name="ruler_card_rejected">Khoảng này không khớp thẻ ngân hàng. Chưa lưu.</string>
+    <string name="ruler_calibrated">● Đã hiệu chuẩn cho màn hình này · 1:1</string>
+    <string name="ruler_uncalibrated">Chưa hiệu chuẩn · giá trị gần đúng</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <!-- measure_sensor.xml -->
+    <string name="measure_hold">Giữ</string>
+    <string name="measure_resume">Tiếp tục</string>
+    <string name="measure_held">Số đo đang giữ</string>
+    <string name="measure_calibrate">Hiệu chuẩn</string>
+    <string name="measure_record">Ghi 3 giây</string>
+    <string name="measure_save">Lưu</string>
+    <string name="measure_cancel">Hủy</string>
+    <string name="measure_set_zero">Đặt mốc 0</string>
+    <string name="measure_zero">Mốc 0</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Đã hiệu chuẩn</string>
+    <string name="measure_uncalibrated">Chưa hiệu chuẩn</string>
+    <string name="measure_no_sensor">Điện thoại không có cảm biến cho công cụ này</string>
+    <string name="measure_hold_still">Giữ yên</string>
+    <string name="measure_hold_upright">Giữ điện thoại thẳng đứng</string>
+    <string name="measure_less_stable">Nghiêng so với phương ngang (kém ổn định vì không có con quay)</string>
+    <string name="measure_tilt_from_level">Nghiêng so với phương ngang</string>
+    <string name="measure_mode_bubble">Bọt khí</string>
+    <string name="measure_mode_spirit">Ống thủy</string>
+    <string name="measure_mode_plumb">Dây dọi</string>
+    <string name="measure_x_axis">Trục X</string>
+    <string name="measure_y_axis">Trục Y</string>
+    <string name="measure_x_offset">Độ lệch X</string>
+    <string name="measure_y_offset">Độ lệch Y</string>
+    <string name="measure_surface_tilt">Độ nghiêng bề mặt</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Hiệu chuẩn thước thủy</string>
+    <string name="measure_calibration_first">Đặt nằm phẳng</string>
+    <string name="measure_calibration_second">Xoay 180°</string>
+    <string name="measure_calibration_result">Đã xong phép thử xoay</string>
+    <string name="measure_calibration_first_hint">Để ngửa màn hình trên mặt phẳng rồi nhấn Ghi</string>
+    <string name="measure_calibration_second_hint">Cùng vị trí, xoay nửa vòng rồi nhấn Ghi</string>
+    <string name="measure_calibration_recording">Đang ghi. Giữ yên điện thoại.</string>
+    <string name="measure_calibration_honest">Đo trên điện thoại này. Không cam kết độ chính xác cố định.</string>
+    <string name="measure_mode_degrees">Độ</string>
+    <string name="measure_mode_percent">Phần trăm</string>
+    <string name="measure_mode_pitch">Độ dốc mái</string>
+    <string name="measure_slope_angle">Góc dốc</string>
+    <string name="measure_relative_slope">Độ dốc từ mốc 0</string>
+    <string name="measure_rise_run">Cao : ngang</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Độ dốc mái</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">cao</string>
+    <string name="measure_run">ngang</string>
+    <string name="measure_mode_absolute">Tuyệt đối</string>
+    <string name="measure_mode_relative">Tương đối</string>
+    <string name="measure_from_gravity">Góc so với phương đứng</string>
+    <string name="measure_from_zero">Góc từ mốc 0</string>
+    <string name="measure_reference">Mốc</string>
+    <string name="measure_mode_magnetic">Từ</string>
+    <string name="measure_mode_true">Thực</string>
+    <string name="measure_heading">Hướng</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Hiệu chuẩn: di chuyển máy theo hình số 8</string>
+    <string name="measure_field">Từ trường</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Độ chính xác</string>
+    <string name="measure_accuracy_high">Cao</string>
+    <string name="measure_accuracy_medium">Trung bình</string>
+    <string name="measure_accuracy_poor">Thấp</string>
+    <string name="measure_accuracy_poor_badge">Độ chính xác thấp</string>
+    <string name="measure_declination">Độ từ thiên</string>
+    <string name="measure_no_location">Không có vị trí. Đang hiển thị bắc từ.</string>
+    <string name="measure_help_level">Đặt điện thoại nằm phẳng hoặc dựng áp vào bề mặt. Bọt khí trôi về phía cao. Giữ sẽ cố định và lưu số đo. Hiệu chuẩn chạy phép thử xoay để loại độ lệch của cảm biến.</string>
+    <string name="measure_help_inclinometer">Đặt điện thoại lên mặt dốc, hoặc dựng đứng và canh một cạnh theo độ dốc (tối đa 45°). Đặt mốc 0 để đo từ một mốc tham chiếu. Giữ sẽ cố định và lưu.</string>
+    <string name="measure_help_protractor">Giữ điện thoại thẳng đứng và xoay. Tuyệt đối đo từ phương đứng. Mốc 0 đặt mốc để đo góc tương đối. Giữ sẽ cố định và lưu.</string>
+    <string name="measure_help_compass">Giữ điện thoại nằm ngang. Tránh xa kim loại và nam châm. Bắc thực cần vị trí gần đúng của bạn.</string>
+    <string name="measure_sound_fast">Nhanh</string>
+    <string name="measure_sound_slow">Chậm</string>
+    <string name="measure_sound_min">Nhỏ nhất</string>
+    <string name="measure_sound_average">TB (Leq)</string>
+    <string name="measure_sound_max">Lớn nhất</string>
+    <string name="measure_sound_graph">60 giây qua</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">rất yên tĩnh</string>
+    <string name="measure_sound_calm">phòng yên tĩnh</string>
+    <string name="measure_sound_conversation">trò chuyện bình thường</string>
+    <string name="measure_sound_loud">ồn</string>
+    <string name="measure_sound_very_loud">rất ồn</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Lớn nhất %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Ước tính · không phải máy đo được chứng nhận</string>
+    <string name="measure_listening">Đang nghe…</string>
+    <string name="measure_microphone_needed">Cần quyền dùng micrô. Âm thanh không bao giờ được ghi, lưu hay gửi đi.</string>
+    <string name="measure_microphone_blocked">Quyền micrô đang tắt. Hãy bật trong cài đặt ứng dụng.</string>
+    <string name="measure_microphone_busy">Micrô đang bận hoặc không dùng được</string>
+    <string name="measure_allow_microphone">Cho phép micrô</string>
+    <string name="measure_open_settings">Mở cài đặt</string>
+    <string name="measure_not_now">Để sau</string>
+    <string name="measure_help_sound">Hiển thị mức âm thanh ước tính. Micrô điện thoại không phải máy đo mức âm được chứng nhận. A, C và Z là các trọng số tần số; Nhanh và Chậm đặt tốc độ phản hồi. Micrô chỉ dùng khi màn hình này đang mở; âm thanh không bao giờ được lưu hay gửi đi.</string>
+    <!-- measure_settings.xml -->
+    <string name="settings_section_measure">Đo lường</string>
+    <string name="settings_measure_units">Đơn vị đo</string>
+    <string name="settings_measure_units_summary">Độ dài, khoảng cách, diện tích, thể tích, góc, âm thanh</string>
+    <string name="settings_measure_units_note">Dùng làm mặc định trong công cụ đo. Vẫn có thể đổi đơn vị ngay trên màn hình.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Giữ màn hình sáng khi đo</string>
+    <string name="settings_level_calibration">Hiệu chuẩn thước thủy</string>
+    <string name="settings_level_calibration_summary">Mở thước thủy để hiệu chuẩn</string>
+    <string name="settings_guide_summary">Trợ giúp từng bước cho mọi công cụ</string>
+    <string name="settings_startup_last_used">Công cụ dùng gần nhất</string>
+    <string name="unit_group_length">Độ dài</string>
+    <string name="unit_group_distance">Khoảng cách xa</string>
+    <string name="unit_group_area">Diện tích</string>
+    <string name="unit_group_volume">Thể tích</string>
+    <string name="unit_group_angle">Góc</string>
+    <string name="unit_group_sound">Âm thanh</string>
+    <!-- measure_shapes.xml -->
+    <string name="shapes_help">Hình tròn: nhập bán kính, đường kính hoặc chu vi. 3 cạnh: nhập các cạnh tam giác. Đáy, cao: nhập cả hai.</string>
+    <string name="shapes_circle">Hình tròn</string>
+    <string name="shapes_radius">Bán kính</string>
+    <string name="shapes_diameter">Đường kính</string>
+    <string name="shapes_circumference">Chu vi đường tròn</string>
+    <string name="shapes_circumference_short">Chu vi</string>
+    <string name="shapes_three_sides">3 cạnh</string>
+    <string name="shapes_base_height">Đáy, chiều cao</string>
+    <string name="shapes_side_a">Cạnh a</string>
+    <string name="shapes_side_b">Cạnh b</string>
+    <string name="shapes_side_c">Cạnh c</string>
+    <string name="shapes_base">Đáy</string>
+    <string name="shapes_height">Chiều cao</string>
+    <string name="shapes_area">Diện tích</string>
+    <string name="shapes_perimeter">Chu vi</string>
+    <string name="shapes_angles">Góc</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">Các cạnh này không tạo thành tam giác</string>
+    <string name="shapes_formula_circle">diện tích = π × bán kính²</string>
+    <string name="shapes_formula_heron">diện tích = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">diện tích = đáy × cao ÷ 2</string>
+    <!-- measure_software.xml -->
+    <string name="measure_result">Kết quả</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Nhập giá trị lớn hơn 0</string>
+    <string name="measure_copied">Đã sao chép kết quả</string>
+    <string name="measure_unit">Đơn vị</string>
+    <string name="measure_unit_of">Đơn vị của %1$s, %2$s</string>
+    <string name="measure_formula">Công thức</string>
+    <string name="measure_space">Dấu cách</string>
+    <!-- measure_volume.xml -->
+    <string name="volume_help">Chọn hình rồi nhập kích thước. Nhấn vào đơn vị để đổi. Graphy cho thấy thể tích thay đổi theo kích thước đầu tiên.</string>
+    <string name="volume_box">Hình hộp</string>
+    <string name="volume_cylinder">Hình trụ</string>
+    <string name="volume_sphere">Hình cầu</string>
+    <string name="volume_cone">Hình nón</string>
+    <string name="volume_length">Chiều dài</string>
+    <string name="volume_width">Chiều rộng</string>
+    <string name="volume_height">Chiều cao</string>
+    <string name="volume_radius">Bán kính</string>
+    <string name="volume_caption">Thể tích</string>
+    <string name="volume_floor_area">Diện tích sàn</string>
+    <string name="volume_wall_area">Diện tích tường</string>
+    <string name="volume_litres">Lít</string>
+    <string name="volume_cubic_feet">Feet khối</string>
+    <string name="volume_cubic_metres">Mét khối</string>
+    <string name="volume_formula_box">dài × rộng × cao</string>
+    <string name="volume_formula_cylinder">π × bán kính² × cao</string>
+    <string name="volume_formula_sphere">4/3 × π × bán kính³</string>
+    <string name="volume_formula_cone">π × bán kính² × cao ÷ 3</string>
+</resources>

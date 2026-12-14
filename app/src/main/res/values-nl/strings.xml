@@ -1331,5 +1331,6 @@
     <string name="finance_download_chart">Grafiek downloaden</string>
     <string name="finance_close">Sluiten</string>
     <string name="finance_assumptions">Aannames</string>
-    <string name="explore_all_tools">Alle tools</string>
+    <string name="explore_favorites_hint">Zoek een tool en tik op het hart om die hier toe te voegen.</string>
+    <string name="explore_favorites_full">Maximaal %1$d favorieten. Verwijder er eerst een.</string>
 </resources>

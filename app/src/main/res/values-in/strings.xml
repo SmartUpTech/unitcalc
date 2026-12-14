@@ -1331,5 +1331,6 @@
     <string name="finance_download_chart">Unduh grafik</string>
     <string name="finance_close">Tutup</string>
     <string name="finance_assumptions">Asumsi</string>
-    <string name="explore_all_tools">Semua alat</string>
+    <string name="explore_favorites_hint">Cari alat lalu ketuk hati untuk menambahkannya di sini.</string>
+    <string name="explore_favorites_full">Maksimal %1$d favorit. Hapus satu dulu.</string>
 </resources>

@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- measure.xml -->
+    <string name="drawer_section_measure">Ölçüm</string>
+    <string name="measure_tool_level">Su terazisi</string>
+    <string name="measure_tool_inclinometer">Eğimölçer</string>
+    <string name="measure_tool_protractor">Açıölçer</string>
+    <string name="measure_tool_compass">Pusula</string>
+    <string name="measure_tool_volume">Hacim</string>
+    <string name="measure_tool_pythagoras">Pisagor</string>
+    <string name="measure_tool_shapes">Şekiller</string>
+    <string name="measure_tool_fractions">Kesirler</string>
+    <string name="measure_tool_sound">Ses ölçer</string>
+    <string name="measure_help">Nasıl kullanılır</string>
+    <string name="measure_reset">Sıfırla</string>
+    <string name="measure_saved">Geçmişe kaydedildi</string>
+    <!-- measure_fraction.xml -->
+    <string name="fraction_help">En yakın inç kesri için ondalık sayı, ondalık değer için kesir yazın. Boşluk tuşu tam inçi kesirden ayırır.</string>
+    <string name="fraction_decimal">Ondalık</string>
+    <string name="fraction_fraction">Kesir</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Tam değer · yuvarlama hatası yok</string>
+    <string name="fraction_error">● Yuvarlama hatası %1$s in</string>
+    <string name="fraction_invalid">3 5/16 gibi bir kesir girin</string>
+    <string name="fraction_zero">Payda sıfır olamaz</string>
+    <string name="fraction_mm">Milimetre</string>
+    <string name="fraction_cm">Santimetre</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">inç = pay ÷ payda</string>
+    <!-- measure_guide.xml -->
+    <string name="guide_title">Kılavuz</string>
+    <string name="guide_open">%1$s aracını aç</string>
+    <string name="guide_open_all">Tüm kılavuzları aç</string>
+    <string name="guide_tips">Doğruluk ipuçları</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>Telefonu yüzeye düz koyun</item>
+        <item>Kabarcığın durmasını bekleyin</item>
+        <item>Eğimi okuyun veya Terazi ya da Şakül\'e geçin</item>
+        <item>Değeri tutmak için Sabitle\'ye dokunun</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Önemli işlerden önce kalibre edin</item>
+        <item>Sapmayı kontrol etmek için telefonu 180° döndürün</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Telefonu eğim boyunca yaslayın</item>
+        <item>Derece, yüzde veya hatve seçin</item>
+        <item>Başka bir yüzeyden ölçmek için Sıfır ayarla\'ya dokunun</item>
+        <item>Değeri tutmak için Sabitle\'ye dokunun</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Telefonu yamultan kalın kılıfları çıkarın</item>
+        <item>Okurken telefonu sabit tutun</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Telefonu dik tutup bir kenarını nesneye dayayın</item>
+        <item>Referans açı için Sıfır\'a dokunun</item>
+        <item>Hedef açıya döndürün</item>
+        <item>Değeri tutmak için Sabitle\'ye dokunun</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Telefonu yamultan kalın kılıfları çıkarın</item>
+        <item>Telefonu kenardan ayırmadan döndürün</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Telefonu yatay tutun</item>
+        <item>İstenirse telefonla 8 çizin</item>
+        <item>Manyetik veya gerçek kuzeyi seçin</item>
+        <item>Yönü tutmak için Sabitle\'ye dokunun</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Mıknatıslardan ve büyük metal nesnelerden uzak durun</item>
+        <item>Gerçek kuzey için yaklaşık konumunuz gerekir</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Bir şekil seçin</item>
+        <item>Boyutlarını yazın</item>
+        <item>Değiştirmek için birime dokunun</item>
+        <item>Hacmin değişimini görmek için Graphy\'yi açın</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Kapasite için iç ölçüleri alın</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Bulunacak kenarı seçin</item>
+        <item>Diğer iki kenarı yazın</item>
+        <item>Kenarı, açıları, alanı ve çevreyi okuyun</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>Hipotenüs en uzun kenar olmalıdır</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Daire veya üçgen seçin</item>
+        <item>Bilinen değerleri yazın</item>
+        <item>Alanı ve çevreyi okuyun</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Üç kenar bir üçgen oluşturabilmelidir</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>En yakın inç kesri için ondalık sayı yazın</item>
+        <item>Ya da ondalık değer için kesir yazın</item>
+        <item>İnç ile kesir arasında boşluk tuşunu kullanın</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Kesmeden önce yuvarlama hatasını kontrol edin</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>İstendiğinde mikrofona izin verin</item>
+        <item>dB(A), dB(C) veya dB(Z) seçin</item>
+        <item>Seviye, minimum, ortalama ve maksimumu okuyun</item>
+        <item>Değeri tutmak için Sabitle\'ye dokunun</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>Bu bir tahmindir, sertifikalı ses ölçer değildir</item>
+        <item>Mikrofonu kapatmayın</item>
+        <item>Ses asla saklanmaz veya gönderilmez</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Banka kartıyla bir kez kalibre edin</item>
+        <item>Nesneyi cetvel boyunca yerleştirin</item>
+        <item>İki tutamacı uçlarına sürükleyin</item>
+        <item>Uzunluğu tutmak için Kilitle\'ye dokunun</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Kalibrasyon yapılmazsa değerler yaklaşıktır</item>
+        <item>Planları okumak için çizim ölçeği kullanın</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Fit ve inç tuşlarıyla bir uzunluk yazın</item>
+        <item>Toplama, çıkarma, çarpma veya bölme seçin</item>
+        <item>İkinci değeri yazın</item>
+        <item>Eşittir\'e dokunup sonuç birimini seçin</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Toplamadan önce her uzunluğa birim ekleyin</item>
+        <item>İnç için kesir hassasiyetini seçin</item>
+    </string-array>
+    <!-- measure_measurecalc.xml -->
+    <string name="measure_tool_calc">Ölçü hesaplayıcı</string>
+    <string name="measurecalc_help">Fit ve inç toplayın, çıkarın, çarpın veya bölün. Fitten sonra ′, inçten sonra ″ kullanın. 6½ inç için 6, boşluk, 1, /, 2, ardından ″ yazın.</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Kesir çizgisi</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Sonuç: %1$s</string>
+    <string name="measurecalc_fraction">Kesir 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Değer %1$d</string>
+    <string name="measurecalc_incomplete">İfadeyi tamamlayın</string>
+    <string name="measurecalc_units">Toplamadan önce her uzunluğa ′ veya ″ ekleyin</string>
+    <string name="measurecalc_zero">Sıfıra bölünemez</string>
+    <string name="measurecalc_dimension">Bu birimler birleştirilemez</string>
+    <!-- measure_projects.xml -->
+    <string name="projects_title">Projeler</string>
+    <string name="projects_new">Yeni proje</string>
+    <string name="projects_name">Proje adı</string>
+    <string name="projects_search_hint">Projelerde ara</string>
+    <string name="projects_empty">Henüz proje yok. Bir proje oluşturun veya ölçüm araçlarında Projeye kaydet seçeneğini kullanın.</string>
+    <string name="projects_no_match">Eşleşen proje yok</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="one">%d ölçüm</item>
+        <item quantity="other">%d ölçüm</item>
+    </plurals>
+    <string name="project_rename">Projeyi yeniden adlandır</string>
+    <string name="project_delete">Projeyi sil</string>
+    <string name="project_deleted">Proje silindi</string>
+    <string name="project_item_delete">%1$s öğesini sil</string>
+    <string name="project_item_deleted">Ölçüm silindi</string>
+    <string name="project_note">Not</string>
+    <string name="project_note_hint">Not eklemek için dokunun</string>
+    <string name="project_measurements">Ölçümler</string>
+    <string name="project_no_measurements">Henüz ölçüm yok. Ölçüm araçlarında Projeye kaydet seçeneğini kullanın.</string>
+    <string name="project_item_detail">Güven: %1$s · %2$s</string>
+    <string name="project_tier_calibrated">kalibre edilmiş</string>
+    <string name="project_tier_uncalibrated">kalibre edilmemiş</string>
+    <string name="project_tier_exact">kesin</string>
+    <string name="project_tier_estimate">tahmini</string>
+    <string name="project_save">Projeye kaydet</string>
+    <string name="project_save_title">%1$s için proje seçin</string>
+    <string name="project_saved">Kaydedildi: %1$s</string>
+    <string name="project_nothing_to_save">Önce bir okumayı sabitleyin veya hesabı tamamlayın</string>
+    <string name="project_error">İşlem başarısız. Tekrar deneyin.</string>
+    <string name="export_title">Dışa aktar ve paylaş</string>
+    <string name="export_pdf">PDF kaydet</string>
+    <string name="export_image">Görsel kaydet</string>
+    <string name="export_share">PDF paylaş</string>
+    <string name="export_notes">Notları ekle</string>
+    <string name="export_accuracy">Doğruluk bilgilerini ekle</string>
+    <string name="export_saved">Dışa aktarıldı</string>
+    <string name="export_date">Dışa aktarma: %1$s</string>
+    <!-- measure_pythagoras.xml -->
+    <string name="pythagoras_help">Bulunacak kenarı seçin, diğer ikisini yazın. Açılar, alan ve çevre de hesaplanır.</string>
+    <string name="pythagoras_find_c">c\'yi bul</string>
+    <string name="pythagoras_find_a">a\'yı bul</string>
+    <string name="pythagoras_find_b">b\'yi bul</string>
+    <string name="pythagoras_side_a">a kenarı</string>
+    <string name="pythagoras_side_b">b kenarı</string>
+    <string name="pythagoras_side_c">Hipotenüs c</string>
+    <string name="pythagoras_longest">Hipotenüs en uzun kenar olmalı</string>
+    <string name="pythagoras_area">Alan</string>
+    <string name="pythagoras_perimeter">Çevre</string>
+    <string name="pythagoras_angles">Açılar α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <!-- measure_ruler.xml -->
+    <string name="measure_tool_ruler">Cetvel</string>
+    <string name="ruler_help">İki tutamacı nesnenin uçlarına sürükleyin. Bir banka kartıyla bir kez kalibre edin: kartı uzun kenarı cetvel boyunca yerleştirin, tutamaçları kenarlarına getirip kaydedin.</string>
+    <string name="ruler_actual">Cetvel</string>
+    <string name="ruler_scale">Çizim ölçeği</string>
+    <string name="ruler_scale_value">Ölçek %1$s</string>
+    <string name="ruler_lock">Kilitle</string>
+    <string name="ruler_unlock">Kilidi aç</string>
+    <string name="ruler_calibrate">Kalibre et</string>
+    <string name="ruler_save_card">Kart boyutunu kaydet</string>
+    <string name="ruler_card_steps">Tutamaçları banka kartının iki kısa kenarına getirin</string>
+    <string name="ruler_card_rejected">Bu aralık banka kartına uymuyor. Kaydedilmedi.</string>
+    <string name="ruler_calibrated">● Bu ekrana kalibre edildi · 1:1</string>
+    <string name="ruler_uncalibrated">Kalibre edilmedi · değerler yaklaşıktır</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <!-- measure_sensor.xml -->
+    <string name="measure_hold">Sabitle</string>
+    <string name="measure_resume">Sürdür</string>
+    <string name="measure_held">Sabitlenen değer</string>
+    <string name="measure_calibrate">Kalibre et</string>
+    <string name="measure_record">3 sn kaydet</string>
+    <string name="measure_save">Kaydet</string>
+    <string name="measure_cancel">İptal</string>
+    <string name="measure_set_zero">Sıfır ayarla</string>
+    <string name="measure_zero">Sıfır</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Kalibre edildi</string>
+    <string name="measure_uncalibrated">Kalibre edilmedi</string>
+    <string name="measure_no_sensor">Bu telefonda bu araç için sensör yok</string>
+    <string name="measure_hold_still">Sabit tutun</string>
+    <string name="measure_hold_upright">Telefonu dik tutun</string>
+    <string name="measure_less_stable">Düzeye göre eğim (jiroskopsuz daha az kararlı)</string>
+    <string name="measure_tilt_from_level">Düzeye göre eğim</string>
+    <string name="measure_mode_bubble">Kabarcık</string>
+    <string name="measure_mode_spirit">Terazi</string>
+    <string name="measure_mode_plumb">Şakül</string>
+    <string name="measure_x_axis">X ekseni</string>
+    <string name="measure_y_axis">Y ekseni</string>
+    <string name="measure_x_offset">X sapması</string>
+    <string name="measure_y_offset">Y sapması</string>
+    <string name="measure_surface_tilt">Yüzey eğimi</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Terazi kalibrasyonu</string>
+    <string name="measure_calibration_first">Düz koyun</string>
+    <string name="measure_calibration_second">180° döndürün</string>
+    <string name="measure_calibration_result">Çevirme testi tamam</string>
+    <string name="measure_calibration_first_hint">Ekran yukarıda, düz bir yüzeye koyup Kaydet\'e dokunun</string>
+    <string name="measure_calibration_second_hint">Aynı yerde yarım tur döndürüp Kaydet\'e dokunun</string>
+    <string name="measure_calibration_recording">Kaydediliyor. Telefonu sabit tutun.</string>
+    <string name="measure_calibration_honest">Bu telefonda ölçüldü. Sabit bir doğruluk vaat edilmez.</string>
+    <string name="measure_mode_degrees">Derece</string>
+    <string name="measure_mode_percent">Yüzde</string>
+    <string name="measure_mode_pitch">Hatve</string>
+    <string name="measure_slope_angle">Eğim açısı</string>
+    <string name="measure_relative_slope">Sıfıra göre eğim</string>
+    <string name="measure_rise_run">Yükseliş : yatay</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Çatı eğimi</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">yükseliş</string>
+    <string name="measure_run">yatay</string>
+    <string name="measure_mode_absolute">Mutlak</string>
+    <string name="measure_mode_relative">Göreli</string>
+    <string name="measure_from_gravity">Dikeye göre açı</string>
+    <string name="measure_from_zero">Sıfıra göre açı</string>
+    <string name="measure_reference">Referans</string>
+    <string name="measure_mode_magnetic">Manyetik</string>
+    <string name="measure_mode_true">Gerçek</string>
+    <string name="measure_heading">Yön</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Kalibrasyon: telefonla 8 çizin</string>
+    <string name="measure_field">Alan</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Doğruluk</string>
+    <string name="measure_accuracy_high">Yüksek</string>
+    <string name="measure_accuracy_medium">Orta</string>
+    <string name="measure_accuracy_poor">Düşük</string>
+    <string name="measure_accuracy_poor_badge">Düşük doğruluk</string>
+    <string name="measure_declination">Sapma</string>
+    <string name="measure_no_location">Konum alınamıyor. Manyetik kuzey gösteriliyor.</string>
+    <string name="measure_help_level">Telefonu düz yatırın veya bir yüzeye dik tutun. Kabarcık yüksek tarafa kayar. Sabitle, değeri dondurup kaydeder. Kalibre et, sensör sapmasını gideren çevirme testini başlatır.</string>
+    <string name="measure_help_inclinometer">Telefonu eğime yatırın veya dik tutup bir kenarını eğimle hizalayın (45°\'ye kadar). Sıfır ayarla, bir referansa göre ölçer. Sabitle, dondurup kaydeder.</string>
+    <string name="measure_help_protractor">Telefonu dik tutup döndürün. Mutlak, dikeye göre ölçer. Sıfır, göreli açı için referans belirler. Sabitle, dondurup kaydeder.</string>
+    <string name="measure_help_compass">Telefonu yatay tutun. Metal ve mıknatıslardan uzak durun. Gerçek kuzey için yaklaşık konumunuz gerekir.</string>
+    <string name="measure_sound_fast">Hızlı</string>
+    <string name="measure_sound_slow">Yavaş</string>
+    <string name="measure_sound_min">Min</string>
+    <string name="measure_sound_average">Ort. (Leq)</string>
+    <string name="measure_sound_max">Maks</string>
+    <string name="measure_sound_graph">Son 60 saniye</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">çok sessiz</string>
+    <string name="measure_sound_calm">sessiz oda</string>
+    <string name="measure_sound_conversation">normal konuşma</string>
+    <string name="measure_sound_loud">gürültülü</string>
+    <string name="measure_sound_very_loud">çok gürültülü</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Maks %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Tahmini · sertifikalı ses ölçer değildir</string>
+    <string name="measure_listening">Dinleniyor…</string>
+    <string name="measure_microphone_needed">Mikrofon erişimi gerekli. Ses asla kaydedilmez, saklanmaz veya gönderilmez.</string>
+    <string name="measure_microphone_blocked">Mikrofon erişimi kapalı. Uygulama ayarlarından açın.</string>
+    <string name="measure_microphone_busy">Mikrofon meşgul veya kullanılamıyor</string>
+    <string name="measure_allow_microphone">Mikrofona izin ver</string>
+    <string name="measure_open_settings">Ayarları aç</string>
+    <string name="measure_not_now">Şimdi değil</string>
+    <string name="measure_help_sound">Ses seviyesinin tahminini gösterir. Telefon mikrofonları sertifikalı ses seviyesi ölçerler değildir. A, C ve Z frekans ağırlıklandırmalarıdır; Hızlı ve Yavaş tepki süresini belirler. Mikrofon yalnızca bu ekran açıkken kullanılır; ses asla saklanmaz veya gönderilmez.</string>
+    <!-- measure_settings.xml -->
+    <string name="settings_section_measure">Ölçüm</string>
+    <string name="settings_measure_units">Ölçü birimleri</string>
+    <string name="settings_measure_units_summary">Uzunluk, mesafe, alan, hacim, açı, ses</string>
+    <string name="settings_measure_units_note">Ölçüm araçlarında varsayılan olarak kullanılır. Araç ekranında birim yine değiştirilebilir.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Araçlarda ekranı açık tut</string>
+    <string name="settings_level_calibration">Terazi kalibrasyonu</string>
+    <string name="settings_level_calibration_summary">Kalibrasyon için su terazisini açar</string>
+    <string name="settings_guide_summary">Her araç için adım adım yardım</string>
+    <string name="settings_startup_last_used">Son kullanılan araç</string>
+    <string name="unit_group_length">Uzunluk</string>
+    <string name="unit_group_distance">Uzun mesafe</string>
+    <string name="unit_group_area">Alan</string>
+    <string name="unit_group_volume">Hacim</string>
+    <string name="unit_group_angle">Açı</string>
+    <string name="unit_group_sound">Ses</string>
+    <!-- measure_shapes.xml -->
+    <string name="shapes_help">Daire: yarıçap, çap veya çevre yazın. 3 kenar: üçgenin kenarlarını yazın. Taban, yükseklik: ikisini de yazın.</string>
+    <string name="shapes_circle">Daire</string>
+    <string name="shapes_radius">Yarıçap</string>
+    <string name="shapes_diameter">Çap</string>
+    <string name="shapes_circumference">Daire çevresi</string>
+    <string name="shapes_circumference_short">Çevre</string>
+    <string name="shapes_three_sides">3 kenar</string>
+    <string name="shapes_base_height">Taban, yükseklik</string>
+    <string name="shapes_side_a">a kenarı</string>
+    <string name="shapes_side_b">b kenarı</string>
+    <string name="shapes_side_c">c kenarı</string>
+    <string name="shapes_base">Taban</string>
+    <string name="shapes_height">Yükseklik</string>
+    <string name="shapes_area">Alan</string>
+    <string name="shapes_perimeter">Çevre</string>
+    <string name="shapes_angles">Açılar</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">Bu kenarlarla üçgen oluşturulamaz</string>
+    <string name="shapes_formula_circle">alan = π × yarıçap²</string>
+    <string name="shapes_formula_heron">alan = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">alan = taban × yükseklik ÷ 2</string>
+    <!-- measure_software.xml -->
+    <string name="measure_result">Sonuç</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Sıfırdan büyük değerler girin</string>
+    <string name="measure_copied">Sonuç kopyalandı</string>
+    <string name="measure_unit">Birim</string>
+    <string name="measure_unit_of">%1$s birimi, %2$s</string>
+    <string name="measure_formula">Formül</string>
+    <string name="measure_space">Boşluk</string>
+    <!-- measure_volume.xml -->
+    <string name="volume_help">Bir şekil seçip boyutlarını yazın. Değiştirmek için birime dokunun. Graphy, hacmin ilk boyuta göre değişimini gösterir.</string>
+    <string name="volume_box">Kutu</string>
+    <string name="volume_cylinder">Silindir</string>
+    <string name="volume_sphere">Küre</string>
+    <string name="volume_cone">Koni</string>
+    <string name="volume_length">Uzunluk</string>
+    <string name="volume_width">Genişlik</string>
+    <string name="volume_height">Yükseklik</string>
+    <string name="volume_radius">Yarıçap</string>
+    <string name="volume_caption">Hacim</string>
+    <string name="volume_floor_area">Taban alanı</string>
+    <string name="volume_wall_area">Duvar alanı</string>
+    <string name="volume_litres">Litre</string>
+    <string name="volume_cubic_feet">Fit küp</string>
+    <string name="volume_cubic_metres">Metreküp</string>
+    <string name="volume_formula_box">uzunluk × genişlik × yükseklik</string>
+    <string name="volume_formula_cylinder">π × yarıçap² × yükseklik</string>
+    <string name="volume_formula_sphere">4/3 × π × yarıçap³</string>
+    <string name="volume_formula_cone">π × yarıçap² × yükseklik ÷ 3</string>
+</resources>

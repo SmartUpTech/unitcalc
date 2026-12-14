@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_section_measure">Ukur</string>
+    <string name="measure_tool_level">Waterpas</string>
+    <string name="measure_tool_inclinometer">Inklinometer</string>
+    <string name="measure_tool_protractor">Busur derajat</string>
+    <string name="measure_tool_compass">Kompas</string>
+    <string name="measure_tool_volume">Volume</string>
+    <string name="measure_tool_pythagoras">Pythagoras</string>
+    <string name="measure_tool_shapes">Bangun</string>
+    <string name="measure_tool_fractions">Pecahan</string>
+    <string name="measure_tool_sound">Pengukur suara</string>
+    <string name="measure_help">Cara pakai</string>
+    <string name="measure_reset">Reset</string>
+    <string name="measure_saved">Disimpan ke riwayat</string>
+    <string name="fraction_help">Ketik desimal untuk mendapat pecahan inci terdekat, atau ketik pecahan untuk mendapat desimalnya. Tombol spasi memisahkan inci bulat dari pecahan.</string>
+    <string name="fraction_decimal">Desimal</string>
+    <string name="fraction_fraction">Pecahan</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Tepat · tanpa galat pembulatan</string>
+    <string name="fraction_error">● Galat pembulatan %1$s in</string>
+    <string name="fraction_invalid">Masukkan pecahan, misalnya 3 5/16</string>
+    <string name="fraction_zero">Penyebut tidak boleh nol</string>
+    <string name="fraction_mm">Milimeter</string>
+    <string name="fraction_cm">Sentimeter</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">inci = pembilang ÷ penyebut</string>
+    <string name="guide_title">Panduan</string>
+    <string name="guide_open">Buka %1$s</string>
+    <string name="guide_open_all">Buka semua panduan</string>
+    <string name="guide_tips">Tips agar akurat</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>Letakkan ponsel rata di permukaan</item>
+        <item>Tunggu sebentar sampai gelembung stabil</item>
+        <item>Baca kemiringan, atau ganti ke Spirit atau Vertikal</item>
+        <item>Ketuk Tahan untuk menyimpan bacaan</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Kalibrasi sebelum pekerjaan penting</item>
+        <item>Putar ponsel 180° untuk cek penyimpangan</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Letakkan ponsel mengikuti lereng</item>
+        <item>Pilih derajat, persen, atau pitch</item>
+        <item>Ketuk Atur nol untuk mengukur dari permukaan lain</item>
+        <item>Ketuk Tahan untuk menyimpan bacaan</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Lepas casing tebal yang membuat ponsel miring</item>
+        <item>Jaga ponsel tetap diam saat membaca</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Pegang ponsel tegak dengan satu tepi pada benda</item>
+        <item>Ketuk Nol untuk menetapkan sudut acuan</item>
+        <item>Putar ke sudut tujuan</item>
+        <item>Ketuk Tahan untuk menyimpan bacaan</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Lepas casing tebal yang membuat ponsel miring</item>
+        <item>Putar ponsel tanpa menjauhkannya dari tepi</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Pegang ponsel mendatar</item>
+        <item>Jika diminta, gerakkan membentuk angka delapan</item>
+        <item>Pilih utara magnetik atau sebenarnya</item>
+        <item>Ketuk Tahan untuk menyimpan arah</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Jauhkan dari magnet dan benda logam besar</item>
+        <item>Utara sebenarnya memerlukan lokasi perkiraan Anda</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Pilih bentuk</item>
+        <item>Ketik ukurannya</item>
+        <item>Ketuk satuan untuk mengubahnya</item>
+        <item>Buka Graphy untuk melihat perubahan volume</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Ukur bagian dalam untuk kapasitas</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Pilih sisi yang dicari</item>
+        <item>Ketik dua sisi lainnya</item>
+        <item>Baca sisi, sudut, luas, dan keliling</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>Sisi miring harus menjadi sisi terpanjang</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Pilih lingkaran atau segitiga</item>
+        <item>Ketik nilai yang diketahui</item>
+        <item>Baca luas dan keliling</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Ketiga sisi harus bisa membentuk segitiga</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>Ketik desimal untuk mendapat pecahan inci terdekat</item>
+        <item>Atau ketik pecahan untuk mendapat desimalnya</item>
+        <item>Gunakan tombol spasi antara inci dan pecahan</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Cek galat pembulatan sebelum memotong</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Izinkan mikrofon saat diminta</item>
+        <item>Pilih dB(A), dB(C), atau dB(Z)</item>
+        <item>Baca level, minimum, rata-rata, dan maksimum</item>
+        <item>Ketuk Tahan untuk menyimpan bacaan</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>Ini perkiraan, bukan pengukur suara bersertifikat</item>
+        <item>Jangan tutupi mikrofon</item>
+        <item>Audio tidak pernah disimpan atau dikirim</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Kalibrasi sekali dengan kartu bank</item>
+        <item>Letakkan benda sepanjang penggaris</item>
+        <item>Seret kedua pegangan ke ujung benda</item>
+        <item>Ketuk Kunci untuk menyimpan panjang</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Tanpa kalibrasi, nilainya perkiraan</item>
+        <item>Gunakan skala gambar untuk membaca denah</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Ketik panjang dengan tombol kaki dan inci</item>
+        <item>Pilih tambah, kurang, kali, atau bagi</item>
+        <item>Ketik nilai kedua</item>
+        <item>Ketuk sama dengan dan pilih satuan hasil</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Beri satuan pada tiap panjang sebelum menambah</item>
+        <item>Pilih ketelitian pecahan untuk inci</item>
+    </string-array>
+    <string name="measure_tool_calc">Kalkulator ukuran</string>
+    <string name="measurecalc_help">Tambah, kurang, kali, atau bagi kaki dan inci. Gunakan ′ setelah kaki dan ″ setelah inci. Untuk 6½ inci ketik 6, spasi, 1, /, 2, lalu ″.</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Garis pecahan</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Hasil: %1$s</string>
+    <string name="measurecalc_fraction">Pecahan 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Nilai %1$d</string>
+    <string name="measurecalc_incomplete">Selesaikan ekspresi</string>
+    <string name="measurecalc_units">Beri ′ atau ″ pada tiap panjang sebelum menambah</string>
+    <string name="measurecalc_zero">Tidak bisa dibagi nol</string>
+    <string name="measurecalc_dimension">Satuan ini tidak bisa digabung</string>
+    <string name="projects_title">Proyek</string>
+    <string name="projects_new">Proyek baru</string>
+    <string name="projects_name">Nama proyek</string>
+    <string name="projects_search_hint">Cari proyek</string>
+    <string name="projects_empty">Belum ada proyek. Buat satu, atau gunakan Simpan ke proyek di alat ukur.</string>
+    <string name="projects_no_match">Tidak ada proyek yang cocok</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="other">%d pengukuran</item>
+    </plurals>
+    <string name="project_rename">Ganti nama proyek</string>
+    <string name="project_delete">Hapus proyek</string>
+    <string name="project_deleted">Proyek dihapus</string>
+    <string name="project_item_delete">Hapus %1$s</string>
+    <string name="project_item_deleted">Pengukuran dihapus</string>
+    <string name="project_note">Catatan</string>
+    <string name="project_note_hint">Ketuk untuk menambah catatan</string>
+    <string name="project_measurements">Pengukuran</string>
+    <string name="project_no_measurements">Belum ada pengukuran. Gunakan Simpan ke proyek di alat ukur.</string>
+    <string name="project_item_detail">Keyakinan %1$s · %2$s</string>
+    <string name="project_tier_calibrated">terkalibrasi</string>
+    <string name="project_tier_uncalibrated">belum dikalibrasi</string>
+    <string name="project_tier_exact">tepat</string>
+    <string name="project_tier_estimate">perkiraan</string>
+    <string name="project_save">Simpan ke proyek</string>
+    <string name="project_save_title">Simpan %1$s ke</string>
+    <string name="project_saved">Disimpan ke %1$s</string>
+    <string name="project_nothing_to_save">Tahan bacaan atau selesaikan perhitungan dulu</string>
+    <string name="project_error">Gagal. Coba lagi.</string>
+    <string name="export_title">Ekspor dan bagikan</string>
+    <string name="export_pdf">Simpan PDF</string>
+    <string name="export_image">Simpan gambar</string>
+    <string name="export_share">Bagikan PDF</string>
+    <string name="export_notes">Sertakan catatan</string>
+    <string name="export_accuracy">Sertakan detail akurasi</string>
+    <string name="export_saved">Diekspor</string>
+    <string name="export_date">Diekspor %1$s</string>
+    <string name="pythagoras_help">Pilih sisi yang dicari, lalu ketik dua lainnya. Sudut, luas, dan keliling akan muncul.</string>
+    <string name="pythagoras_find_c">Cari c</string>
+    <string name="pythagoras_find_a">Cari a</string>
+    <string name="pythagoras_find_b">Cari b</string>
+    <string name="pythagoras_side_a">Sisi a</string>
+    <string name="pythagoras_side_b">Sisi b</string>
+    <string name="pythagoras_side_c">Sisi miring c</string>
+    <string name="pythagoras_longest">Sisi miring harus menjadi sisi terpanjang</string>
+    <string name="pythagoras_area">Luas</string>
+    <string name="pythagoras_perimeter">Keliling</string>
+    <string name="pythagoras_angles">Sudut α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <string name="measure_tool_ruler">Penggaris</string>
+    <string name="ruler_help">Seret kedua pegangan ke ujung benda. Kalibrasi sekali dengan kartu bank: letakkan sisi panjangnya sepanjang penggaris, atur pegangan ke tepinya, lalu simpan.</string>
+    <string name="ruler_actual">Penggaris</string>
+    <string name="ruler_scale">Skala gambar</string>
+    <string name="ruler_scale_value">Skala %1$s</string>
+    <string name="ruler_lock">Kunci</string>
+    <string name="ruler_unlock">Buka kunci</string>
+    <string name="ruler_calibrate">Kalibrasi</string>
+    <string name="ruler_save_card">Simpan ukuran kartu</string>
+    <string name="ruler_card_steps">Atur pegangan ke dua tepi pendek kartu bank</string>
+    <string name="ruler_card_rejected">Jarak ini tidak cocok dengan kartu bank. Tidak disimpan.</string>
+    <string name="ruler_calibrated">● Terkalibrasi untuk layar ini · 1:1</string>
+    <string name="ruler_uncalibrated">Belum dikalibrasi · nilai perkiraan</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <string name="measure_hold">Tahan</string>
+    <string name="measure_resume">Lanjutkan</string>
+    <string name="measure_held">Bacaan ditahan</string>
+    <string name="measure_calibrate">Kalibrasi</string>
+    <string name="measure_record">Rekam 3 dtk</string>
+    <string name="measure_save">Simpan</string>
+    <string name="measure_cancel">Batal</string>
+    <string name="measure_set_zero">Atur nol</string>
+    <string name="measure_zero">Nol</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Terkalibrasi</string>
+    <string name="measure_uncalibrated">Belum dikalibrasi</string>
+    <string name="measure_no_sensor">Ponsel ini tidak punya sensor untuk alat ini</string>
+    <string name="measure_hold_still">Jangan bergerak</string>
+    <string name="measure_hold_upright">Pegang ponsel tegak</string>
+    <string name="measure_less_stable">Kemiringan dari datar (kurang stabil tanpa giroskop)</string>
+    <string name="measure_tilt_from_level">Kemiringan dari datar</string>
+    <string name="measure_mode_bubble">Gelembung</string>
+    <string name="measure_mode_spirit">Spirit</string>
+    <string name="measure_mode_plumb">Vertikal</string>
+    <string name="measure_x_axis">Sumbu X</string>
+    <string name="measure_y_axis">Sumbu Y</string>
+    <string name="measure_x_offset">Offset X</string>
+    <string name="measure_y_offset">Offset Y</string>
+    <string name="measure_surface_tilt">Kemiringan permukaan</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Kalibrasi waterpas</string>
+    <string name="measure_calibration_first">Letakkan datar</string>
+    <string name="measure_calibration_second">Putar 180°</string>
+    <string name="measure_calibration_result">Uji balik selesai</string>
+    <string name="measure_calibration_first_hint">Layar menghadap atas di permukaan datar, lalu ketuk Rekam</string>
+    <string name="measure_calibration_second_hint">Tempat sama, putar setengah lingkaran, lalu ketuk Rekam</string>
+    <string name="measure_calibration_recording">Merekam. Jangan gerakkan ponsel.</string>
+    <string name="measure_calibration_honest">Diukur di ponsel ini. Tidak ada jaminan akurasi tertentu.</string>
+    <string name="measure_mode_degrees">Derajat</string>
+    <string name="measure_mode_percent">Persen</string>
+    <string name="measure_mode_pitch">Pitch</string>
+    <string name="measure_slope_angle">Sudut lereng</string>
+    <string name="measure_relative_slope">Lereng dari nol</string>
+    <string name="measure_rise_run">Naik : datar</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Kemiringan atap</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">naik</string>
+    <string name="measure_run">datar</string>
+    <string name="measure_mode_absolute">Absolut</string>
+    <string name="measure_mode_relative">Relatif</string>
+    <string name="measure_from_gravity">Sudut dari vertikal</string>
+    <string name="measure_from_zero">Sudut dari nol</string>
+    <string name="measure_reference">Acuan</string>
+    <string name="measure_mode_magnetic">Magnetik</string>
+    <string name="measure_mode_true">Sebenarnya</string>
+    <string name="measure_heading">Arah</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Kalibrasi: gerakkan ponsel membentuk angka 8</string>
+    <string name="measure_field">Medan</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Akurasi</string>
+    <string name="measure_accuracy_high">Tinggi</string>
+    <string name="measure_accuracy_medium">Sedang</string>
+    <string name="measure_accuracy_poor">Buruk</string>
+    <string name="measure_accuracy_poor_badge">Akurasi buruk</string>
+    <string name="measure_declination">Deklinasi</string>
+    <string name="measure_no_location">Lokasi tidak tersedia. Menampilkan utara magnetik.</string>
+    <string name="measure_help_level">Letakkan ponsel datar, atau pegang tegak menempel pada permukaan. Gelembung bergerak ke sisi yang tinggi. Tahan membekukan dan menyimpan bacaan. Kalibrasi menjalankan uji balik yang menghilangkan offset sensor.</string>
+    <string name="measure_help_inclinometer">Letakkan ponsel di lereng, atau pegang tegak dan sejajarkan satu tepi dengan lereng (hingga 45°). Atur nol mengukur dari acuan. Tahan membekukan dan menyimpan.</string>
+    <string name="measure_help_protractor">Pegang ponsel tegak lalu putar. Absolut mengukur dari vertikal. Nol menetapkan acuan untuk sudut relatif. Tahan membekukan dan menyimpan.</string>
+    <string name="measure_help_compass">Pegang ponsel mendatar. Jauhkan dari logam dan magnet. Utara sebenarnya memerlukan lokasi perkiraan Anda.</string>
+    <string name="measure_sound_fast">Cepat</string>
+    <string name="measure_sound_slow">Lambat</string>
+    <string name="measure_sound_min">Min</string>
+    <string name="measure_sound_average">Rata² (Leq)</string>
+    <string name="measure_sound_max">Maks</string>
+    <string name="measure_sound_graph">60 detik terakhir</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">sangat sunyi</string>
+    <string name="measure_sound_calm">ruangan tenang</string>
+    <string name="measure_sound_conversation">percakapan biasa</string>
+    <string name="measure_sound_loud">bising</string>
+    <string name="measure_sound_very_loud">sangat bising</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Maks %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Perkiraan · bukan pengukur suara bersertifikat</string>
+    <string name="measure_listening">Mendengarkan…</string>
+    <string name="measure_microphone_needed">Akses mikrofon diperlukan. Audio tidak pernah direkam, disimpan, atau dikirim.</string>
+    <string name="measure_microphone_blocked">Akses mikrofon mati. Aktifkan di setelan aplikasi.</string>
+    <string name="measure_microphone_busy">Mikrofon sedang dipakai atau tidak tersedia</string>
+    <string name="measure_allow_microphone">Izinkan mikrofon</string>
+    <string name="measure_open_settings">Buka setelan</string>
+    <string name="measure_not_now">Nanti saja</string>
+    <string name="measure_help_sound">Menampilkan perkiraan tingkat suara. Mikrofon ponsel bukan alat ukur suara bersertifikat. A, C, dan Z adalah pembobotan frekuensi; Cepat dan Lambat mengatur respons. Mikrofon hanya dipakai saat layar ini terbuka dan audio tidak pernah disimpan atau dikirim.</string>
+    <string name="settings_section_measure">Ukur</string>
+    <string name="settings_measure_units">Satuan ukur</string>
+    <string name="settings_measure_units_summary">Panjang, jarak, luas, volume, sudut, suara</string>
+    <string name="settings_measure_units_note">Dipakai sebagai default di alat ukur. Satuan tetap bisa diganti di layar alat.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Layar tetap aktif di alat</string>
+    <string name="settings_level_calibration">Kalibrasi waterpas</string>
+    <string name="settings_level_calibration_summary">Membuka waterpas untuk kalibrasi</string>
+    <string name="settings_guide_summary">Bantuan langkah demi langkah untuk tiap alat</string>
+    <string name="settings_startup_last_used">Alat terakhir dipakai</string>
+    <string name="unit_group_length">Panjang</string>
+    <string name="unit_group_distance">Jarak jauh</string>
+    <string name="unit_group_area">Luas</string>
+    <string name="unit_group_volume">Volume</string>
+    <string name="unit_group_angle">Sudut</string>
+    <string name="unit_group_sound">Suara</string>
+    <string name="shapes_help">Lingkaran: ketik jari-jari, diameter, atau keliling. 3 sisi: ketik sisi segitiga. Alas, tinggi: ketik keduanya.</string>
+    <string name="shapes_circle">Lingkaran</string>
+    <string name="shapes_radius">Jari-jari</string>
+    <string name="shapes_diameter">Diameter</string>
+    <string name="shapes_circumference">Keliling</string>
+    <string name="shapes_circumference_short">Kelil.</string>
+    <string name="shapes_three_sides">3 sisi</string>
+    <string name="shapes_base_height">Alas, tinggi</string>
+    <string name="shapes_side_a">Sisi a</string>
+    <string name="shapes_side_b">Sisi b</string>
+    <string name="shapes_side_c">Sisi c</string>
+    <string name="shapes_base">Alas</string>
+    <string name="shapes_height">Tinggi</string>
+    <string name="shapes_area">Luas</string>
+    <string name="shapes_perimeter">Keliling</string>
+    <string name="shapes_angles">Sudut</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">Sisi ini tidak bisa membentuk segitiga</string>
+    <string name="shapes_formula_circle">luas = π × jari-jari²</string>
+    <string name="shapes_formula_heron">luas = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">luas = alas × tinggi ÷ 2</string>
+    <string name="measure_result">Hasil</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Masukkan nilai lebih dari nol</string>
+    <string name="measure_copied">Hasil disalin</string>
+    <string name="measure_unit">Satuan</string>
+    <string name="measure_unit_of">Satuan %1$s, %2$s</string>
+    <string name="measure_formula">Rumus</string>
+    <string name="measure_space">Spasi</string>
+    <string name="volume_help">Pilih bentuk, lalu ketik ukurannya. Ketuk satuan untuk mengubahnya. Graphy menunjukkan perubahan volume terhadap ukuran pertama.</string>
+    <string name="volume_box">Balok</string>
+    <string name="volume_cylinder">Silinder</string>
+    <string name="volume_sphere">Bola</string>
+    <string name="volume_cone">Kerucut</string>
+    <string name="volume_length">Panjang</string>
+    <string name="volume_width">Lebar</string>
+    <string name="volume_height">Tinggi</string>
+    <string name="volume_radius">Jari-jari</string>
+    <string name="volume_caption">Volume</string>
+    <string name="volume_floor_area">Luas lantai</string>
+    <string name="volume_wall_area">Luas dinding</string>
+    <string name="volume_litres">Liter</string>
+    <string name="volume_cubic_feet">Kaki kubik</string>
+    <string name="volume_cubic_metres">Meter kubik</string>
+    <string name="volume_formula_box">panjang × lebar × tinggi</string>
+    <string name="volume_formula_cylinder">π × jari-jari² × tinggi</string>
+    <string name="volume_formula_sphere">4/3 × π × jari-jari³</string>
+    <string name="volume_formula_cone">π × jari-jari² × tinggi ÷ 3</string>
+</resources>

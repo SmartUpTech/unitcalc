@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_section_measure">Messen</string>
+    <string name="measure_tool_level">Wasserwaage</string>
+    <string name="measure_tool_inclinometer">Neigungsmesser</string>
+    <string name="measure_tool_protractor">Winkelmesser</string>
+    <string name="measure_tool_compass">Kompass</string>
+    <string name="measure_tool_volume">Volumen</string>
+    <string name="measure_tool_pythagoras">Pythagoras</string>
+    <string name="measure_tool_shapes">Formen</string>
+    <string name="measure_tool_fractions">Brüche</string>
+    <string name="measure_tool_sound">Schallpegel</string>
+    <string name="measure_help">Anleitung</string>
+    <string name="measure_reset">Zurücksetzen</string>
+    <string name="measure_saved">Im Verlauf gespeichert</string>
+    <string name="fraction_help">Gib eine Dezimalzahl ein, um den nächsten Zollbruch zu erhalten, oder einen Bruch, um die Dezimalzahl zu erhalten. Die Leertaste trennt ganze Zoll vom Bruch.</string>
+    <string name="fraction_decimal">Dezimal</string>
+    <string name="fraction_fraction">Bruch</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Exakt · kein Rundungsfehler</string>
+    <string name="fraction_error">● Rundungsfehler %1$s in</string>
+    <string name="fraction_invalid">Bruch eingeben, z. B. 3 5/16</string>
+    <string name="fraction_zero">Der Nenner darf nicht null sein</string>
+    <string name="fraction_mm">Millimeter</string>
+    <string name="fraction_cm">Zentimeter</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">Zoll = Zähler ÷ Nenner</string>
+    <string name="guide_title">Anleitung</string>
+    <string name="guide_open">%1$s öffnen</string>
+    <string name="guide_open_all">Alle Anleitungen</string>
+    <string name="guide_tips">Tipps zur Genauigkeit</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>Telefon flach auf die Fläche legen</item>
+        <item>Kurz warten, bis die Blase ruhig ist</item>
+        <item>Neigung ablesen oder zu Libelle oder Lot wechseln</item>
+        <item>Auf Halten tippen, um den Wert zu behalten</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Vor wichtigen Arbeiten kalibrieren</item>
+        <item>Telefon um 180° drehen, um Abweichungen zu prüfen</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Telefon an die Schräge anlegen</item>
+        <item>Grad, Prozent oder Dachneigung wählen</item>
+        <item>Auf Nullen tippen, um ab einer anderen Fläche zu messen</item>
+        <item>Auf Halten tippen, um den Wert zu behalten</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Dicke Hüllen entfernen, die das Telefon kippen</item>
+        <item>Telefon beim Ablesen ruhig halten</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Telefon aufrecht mit einer Kante an das Objekt halten</item>
+        <item>Auf Null tippen, um einen Bezugswinkel zu setzen</item>
+        <item>Zum Zielwinkel drehen</item>
+        <item>Auf Halten tippen, um den Wert zu behalten</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Dicke Hüllen entfernen, die das Telefon kippen</item>
+        <item>Telefon drehen, ohne es von der Kante zu lösen</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Telefon flach halten</item>
+        <item>Bei Aufforderung in Form einer Acht bewegen</item>
+        <item>Magnetisch oder geografisch Nord wählen</item>
+        <item>Auf Halten tippen, um die Richtung zu behalten</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Abstand zu Magneten und großen Metallteilen halten</item>
+        <item>Für geografisch Nord ist der ungefähre Standort nötig</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Form wählen</item>
+        <item>Maße eingeben</item>
+        <item>Auf eine Einheit tippen, um sie zu ändern</item>
+        <item>Graphy öffnen, um die Volumenänderung zu sehen</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Für das Fassungsvermögen innen messen</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Gesuchte Seite wählen</item>
+        <item>Die anderen zwei Seiten eingeben</item>
+        <item>Seite, Winkel, Fläche und Umfang ablesen</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>Die Hypotenuse muss die längste Seite sein</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Kreis oder Dreieck wählen</item>
+        <item>Bekannte Werte eingeben</item>
+        <item>Fläche und Umfang ablesen</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Drei Seiten müssen ein Dreieck bilden können</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>Dezimalzahl eingeben, um den nächsten Zollbruch zu erhalten</item>
+        <item>Oder einen Bruch eingeben, um die Dezimalzahl zu erhalten</item>
+        <item>Zoll und Bruch mit der Leertaste trennen</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Vor dem Zuschnitt den Rundungsfehler prüfen</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Mikrofonzugriff bei Nachfrage erlauben</item>
+        <item>dB(A), dB(C) oder dB(Z) wählen</item>
+        <item>Pegel, Minimum, Mittelwert und Maximum ablesen</item>
+        <item>Auf Halten tippen, um den Wert zu behalten</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>Nur ein Schätzwert, kein geeichter Schallpegelmesser</item>
+        <item>Das Mikrofon nicht verdecken</item>
+        <item>Audio wird nie gespeichert oder gesendet</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Einmal mit einer Bankkarte kalibrieren</item>
+        <item>Objekt an das Lineal legen</item>
+        <item>Die zwei Griffe an seine Enden ziehen</item>
+        <item>Auf Sperren tippen, um die Länge zu behalten</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Ohne Kalibrierung sind die Werte ungefähr</item>
+        <item>Zum Lesen von Plänen einen Zeichenmaßstab verwenden</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Länge mit den Tasten für Fuß und Zoll eingeben</item>
+        <item>Addieren, Subtrahieren, Multiplizieren oder Dividieren wählen</item>
+        <item>Zweiten Wert eingeben</item>
+        <item>Auf Gleich tippen und Ergebniseinheit wählen</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Vor dem Addieren jeder Länge eine Einheit geben</item>
+        <item>Bruchgenauigkeit für Zoll wählen</item>
+    </string-array>
+    <string name="measure_tool_calc">Maßrechner</string>
+    <string name="measurecalc_help">Fuß und Zoll addieren, subtrahieren, multiplizieren oder dividieren. ′ nach Fuß und ″ nach Zoll setzen. Für 6½ Zoll 6, Leerzeichen, 1, /, 2 und dann ″ eingeben.</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Bruchstrich</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Ergebnis: %1$s</string>
+    <string name="measurecalc_fraction">Bruch 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Wert %1$d</string>
+    <string name="measurecalc_incomplete">Ausdruck vervollständigen</string>
+    <string name="measurecalc_units">Vor dem Addieren jeder Länge ′ oder ″ geben</string>
+    <string name="measurecalc_zero">Teilen durch null nicht möglich</string>
+    <string name="measurecalc_dimension">Diese Einheiten sind nicht kombinierbar</string>
+    <string name="projects_title">Projekte</string>
+    <string name="projects_new">Neues Projekt</string>
+    <string name="projects_name">Projektname</string>
+    <string name="projects_search_hint">Projekte suchen</string>
+    <string name="projects_empty">Noch keine Projekte. Erstelle eines oder nutze „In Projekt speichern“ in einem Messwerkzeug.</string>
+    <string name="projects_no_match">Kein passendes Projekt</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="one">%d Messung</item>
+        <item quantity="other">%d Messungen</item>
+    </plurals>
+    <string name="project_rename">Projekt umbenennen</string>
+    <string name="project_delete">Projekt löschen</string>
+    <string name="project_deleted">Projekt gelöscht</string>
+    <string name="project_item_delete">%1$s löschen</string>
+    <string name="project_item_deleted">Messung gelöscht</string>
+    <string name="project_note">Notiz</string>
+    <string name="project_note_hint">Tippen für eine Notiz</string>
+    <string name="project_measurements">Messungen</string>
+    <string name="project_no_measurements">Noch keine Messungen. Nutze „In Projekt speichern“ in einem Messwerkzeug.</string>
+    <string name="project_item_detail">Konfidenz %1$s · %2$s</string>
+    <string name="project_tier_calibrated">kalibriert</string>
+    <string name="project_tier_uncalibrated">unkalibriert</string>
+    <string name="project_tier_exact">exakt</string>
+    <string name="project_tier_estimate">Schätzung</string>
+    <string name="project_save">In Projekt speichern</string>
+    <string name="project_save_title">%1$s speichern in</string>
+    <string name="project_saved">In %1$s gespeichert</string>
+    <string name="project_nothing_to_save">Zuerst einen Wert halten oder eine Berechnung abschließen</string>
+    <string name="project_error">Das hat nicht geklappt. Erneut versuchen.</string>
+    <string name="export_title">Exportieren und teilen</string>
+    <string name="export_pdf">PDF speichern</string>
+    <string name="export_image">Bild speichern</string>
+    <string name="export_share">PDF teilen</string>
+    <string name="export_notes">Mit Notizen</string>
+    <string name="export_accuracy">Mit Angaben zur Genauigkeit</string>
+    <string name="export_saved">Exportiert</string>
+    <string name="export_date">Exportiert %1$s</string>
+    <string name="pythagoras_help">Wähle die gesuchte Seite und gib die anderen zwei ein. Winkel, Fläche und Umfang folgen.</string>
+    <string name="pythagoras_find_c">c suchen</string>
+    <string name="pythagoras_find_a">a suchen</string>
+    <string name="pythagoras_find_b">b suchen</string>
+    <string name="pythagoras_side_a">Seite a</string>
+    <string name="pythagoras_side_b">Seite b</string>
+    <string name="pythagoras_side_c">Hypotenuse c</string>
+    <string name="pythagoras_longest">Die Hypotenuse muss die längste Seite sein</string>
+    <string name="pythagoras_area">Fläche</string>
+    <string name="pythagoras_perimeter">Umfang</string>
+    <string name="pythagoras_angles">Winkel α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <string name="measure_tool_ruler">Lineal</string>
+    <string name="ruler_help">Ziehe die zwei Griffe an die Enden des Objekts. Einmal mit einer Bankkarte kalibrieren: mit der langen Seite am Lineal anlegen, Griffe auf die Kanten setzen und speichern.</string>
+    <string name="ruler_actual">Lineal</string>
+    <string name="ruler_scale">Maßstab</string>
+    <string name="ruler_scale_value">Maßstab %1$s</string>
+    <string name="ruler_lock">Sperren</string>
+    <string name="ruler_unlock">Entsperren</string>
+    <string name="ruler_calibrate">Kalibrieren</string>
+    <string name="ruler_save_card">Kartenmaß speichern</string>
+    <string name="ruler_card_steps">Griffe auf die zwei kurzen Kanten einer Bankkarte setzen</string>
+    <string name="ruler_card_rejected">Der Abstand passt nicht zu einer Bankkarte. Nicht gespeichert.</string>
+    <string name="ruler_calibrated">● Auf dieses Display kalibriert · 1:1</string>
+    <string name="ruler_uncalibrated">Nicht kalibriert · Werte sind ungefähr</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <string name="measure_hold">Halten</string>
+    <string name="measure_resume">Weiter</string>
+    <string name="measure_held">Gehaltener Wert</string>
+    <string name="measure_calibrate">Kalibrieren</string>
+    <string name="measure_record">3 s messen</string>
+    <string name="measure_save">Speichern</string>
+    <string name="measure_cancel">Abbrechen</string>
+    <string name="measure_set_zero">Nullen</string>
+    <string name="measure_zero">Null</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Kalibriert</string>
+    <string name="measure_uncalibrated">Unkalibriert</string>
+    <string name="measure_no_sensor">Diesem Telefon fehlt der Sensor für dieses Werkzeug</string>
+    <string name="measure_hold_still">Ruhig halten</string>
+    <string name="measure_hold_upright">Telefon aufrecht halten</string>
+    <string name="measure_less_stable">Neigung zur Waagerechten (ohne Gyroskop weniger stabil)</string>
+    <string name="measure_tilt_from_level">Neigung zur Waagerechten</string>
+    <string name="measure_mode_bubble">Blase</string>
+    <string name="measure_mode_spirit">Libelle</string>
+    <string name="measure_mode_plumb">Lot</string>
+    <string name="measure_x_axis">X-Achse</string>
+    <string name="measure_y_axis">Y-Achse</string>
+    <string name="measure_x_offset">X-Versatz</string>
+    <string name="measure_y_offset">Y-Versatz</string>
+    <string name="measure_surface_tilt">Flächenneigung</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Waage kalibrieren</string>
+    <string name="measure_calibration_first">Flach hinlegen</string>
+    <string name="measure_calibration_second">Um 180° drehen</string>
+    <string name="measure_calibration_result">Umschlagtest fertig</string>
+    <string name="measure_calibration_first_hint">Display nach oben auf ebener Fläche, dann auf Messen tippen</string>
+    <string name="measure_calibration_second_hint">Gleiche Stelle, halb gedreht, dann auf Messen tippen</string>
+    <string name="measure_calibration_recording">Messung läuft. Telefon ruhig halten.</string>
+    <string name="measure_calibration_honest">Auf diesem Telefon gemessen. Keine feste Genauigkeit zugesichert.</string>
+    <string name="measure_mode_degrees">Grad</string>
+    <string name="measure_mode_percent">Prozent</string>
+    <string name="measure_mode_pitch">Dach</string>
+    <string name="measure_slope_angle">Neigungswinkel</string>
+    <string name="measure_relative_slope">Neigung ab Null</string>
+    <string name="measure_rise_run">Höhe : Länge</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Dachneigung</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">Höhe</string>
+    <string name="measure_run">Länge</string>
+    <string name="measure_mode_absolute">Absolut</string>
+    <string name="measure_mode_relative">Relativ</string>
+    <string name="measure_from_gravity">Winkel zur Senkrechten</string>
+    <string name="measure_from_zero">Winkel ab Null</string>
+    <string name="measure_reference">Bezug</string>
+    <string name="measure_mode_magnetic">Magnetisch</string>
+    <string name="measure_mode_true">Geografisch</string>
+    <string name="measure_heading">Richtung</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Kalibrieren: Telefon in einer 8 bewegen</string>
+    <string name="measure_field">Feld</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Genauigkeit</string>
+    <string name="measure_accuracy_high">Hoch</string>
+    <string name="measure_accuracy_medium">Mittel</string>
+    <string name="measure_accuracy_poor">Niedrig</string>
+    <string name="measure_accuracy_poor_badge">Ungenau</string>
+    <string name="measure_declination">Deklination</string>
+    <string name="measure_no_location">Standort nicht verfügbar. Magnetisch Nord wird angezeigt.</string>
+    <string name="measure_help_level">Telefon flach hinlegen oder aufrecht an eine Fläche halten. Die Blase wandert zur höheren Seite. Halten friert den Wert ein und speichert ihn. Kalibrieren führt einen Umschlagtest durch, der den Sensorversatz entfernt.</string>
+    <string name="measure_help_inclinometer">Telefon auf die Schräge legen oder aufrecht halten und eine Kante an der Schräge ausrichten (bis 45°). Nullen misst ab einem Bezug. Halten friert ein und speichert.</string>
+    <string name="measure_help_protractor">Telefon aufrecht halten und drehen. Absolut misst zur Senkrechten. Null setzt einen Bezug für einen relativen Winkel. Halten friert ein und speichert.</string>
+    <string name="measure_help_compass">Telefon flach halten. Abstand zu Metall und Magneten halten. Für geografisch Nord ist der ungefähre Standort nötig.</string>
+    <string name="measure_sound_fast">Schnell</string>
+    <string name="measure_sound_slow">Langsam</string>
+    <string name="measure_sound_min">Min</string>
+    <string name="measure_sound_average">Mittel (Leq)</string>
+    <string name="measure_sound_max">Max</string>
+    <string name="measure_sound_graph">Letzte 60 Sekunden</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">sehr leise</string>
+    <string name="measure_sound_calm">ruhiger Raum</string>
+    <string name="measure_sound_conversation">normales Gespräch</string>
+    <string name="measure_sound_loud">laut</string>
+    <string name="measure_sound_very_loud">sehr laut</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Max %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Schätzwert · kein geeichtes Messgerät</string>
+    <string name="measure_listening">Hört zu…</string>
+    <string name="measure_microphone_needed">Mikrofonzugriff ist nötig. Audio wird nie aufgenommen, gespeichert oder gesendet.</string>
+    <string name="measure_microphone_blocked">Mikrofonzugriff ist aus. In den App-Einstellungen aktivieren.</string>
+    <string name="measure_microphone_busy">Das Mikrofon ist belegt oder nicht verfügbar</string>
+    <string name="measure_allow_microphone">Mikrofon erlauben</string>
+    <string name="measure_open_settings">Einstellungen öffnen</string>
+    <string name="measure_not_now">Nicht jetzt</string>
+    <string name="measure_help_sound">Zeigt einen Schätzwert des Schallpegels. Telefonmikrofone sind keine geeichten Schallpegelmesser. A, C und Z sind Frequenzbewertungen; Schnell und Langsam bestimmen die Ansprechzeit. Das Mikrofon wird nur bei geöffnetem Bildschirm genutzt, Audio wird nie gespeichert oder gesendet.</string>
+    <string name="settings_section_measure">Messen</string>
+    <string name="settings_measure_units">Maßeinheiten</string>
+    <string name="settings_measure_units_summary">Länge, Strecke, Fläche, Volumen, Winkel, Schall</string>
+    <string name="settings_measure_units_note">Standard in den Messwerkzeugen. Jedes Werkzeug kann die Einheit auf dem Bildschirm wechseln.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Display in Werkzeugen anlassen</string>
+    <string name="settings_level_calibration">Waage kalibrieren</string>
+    <string name="settings_level_calibration_summary">Öffnet die Wasserwaage zum Kalibrieren</string>
+    <string name="settings_guide_summary">Schritt-für-Schritt-Hilfe für jedes Werkzeug</string>
+    <string name="settings_startup_last_used">Zuletzt genutztes Werkzeug</string>
+    <string name="unit_group_length">Länge</string>
+    <string name="unit_group_distance">Große Distanz</string>
+    <string name="unit_group_area">Fläche</string>
+    <string name="unit_group_volume">Volumen</string>
+    <string name="unit_group_angle">Winkel</string>
+    <string name="unit_group_sound">Schall</string>
+    <string name="shapes_help">Kreis: Radius, Durchmesser oder Umfang eingeben. 3 Seiten: Seiten eines Dreiecks eingeben. Grundseite, Höhe: beides eingeben.</string>
+    <string name="shapes_circle">Kreis</string>
+    <string name="shapes_radius">Radius</string>
+    <string name="shapes_diameter">Durchmesser</string>
+    <string name="shapes_circumference">Umfang</string>
+    <string name="shapes_circumference_short">Umfang</string>
+    <string name="shapes_three_sides">3 Seiten</string>
+    <string name="shapes_base_height">Grundseite, Höhe</string>
+    <string name="shapes_side_a">Seite a</string>
+    <string name="shapes_side_b">Seite b</string>
+    <string name="shapes_side_c">Seite c</string>
+    <string name="shapes_base">Grundseite</string>
+    <string name="shapes_height">Höhe</string>
+    <string name="shapes_area">Fläche</string>
+    <string name="shapes_perimeter">Umfang</string>
+    <string name="shapes_angles">Winkel</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">Diese Seiten bilden kein Dreieck</string>
+    <string name="shapes_formula_circle">Fläche = π × Radius²</string>
+    <string name="shapes_formula_heron">Fläche = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">Fläche = Grundseite × Höhe ÷ 2</string>
+    <string name="measure_result">Ergebnis</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Werte größer als null eingeben</string>
+    <string name="measure_copied">Ergebnis kopiert</string>
+    <string name="measure_unit">Einheit</string>
+    <string name="measure_unit_of">Einheit %1$s, %2$s</string>
+    <string name="measure_formula">Formel</string>
+    <string name="measure_space">Leerzeichen</string>
+    <string name="volume_help">Form wählen und Maße eingeben. Auf eine Einheit tippen, um sie zu ändern. Graphy zeigt, wie sich das Volumen mit dem ersten Maß ändert.</string>
+    <string name="volume_box">Quader</string>
+    <string name="volume_cylinder">Zylinder</string>
+    <string name="volume_sphere">Kugel</string>
+    <string name="volume_cone">Kegel</string>
+    <string name="volume_length">Länge</string>
+    <string name="volume_width">Breite</string>
+    <string name="volume_height">Höhe</string>
+    <string name="volume_radius">Radius</string>
+    <string name="volume_caption">Volumen</string>
+    <string name="volume_floor_area">Bodenfläche</string>
+    <string name="volume_wall_area">Wandfläche</string>
+    <string name="volume_litres">Liter</string>
+    <string name="volume_cubic_feet">Kubikfuß</string>
+    <string name="volume_cubic_metres">Kubikmeter</string>
+    <string name="volume_formula_box">Länge × Breite × Höhe</string>
+    <string name="volume_formula_cylinder">π × Radius² × Höhe</string>
+    <string name="volume_formula_sphere">4/3 × π × Radius³</string>
+    <string name="volume_formula_cone">π × Radius² × Höhe ÷ 3</string>
+</resources>

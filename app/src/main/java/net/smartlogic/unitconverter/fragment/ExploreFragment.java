@@ -7,14 +7,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
-import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.ConcatAdapter;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,13 +30,17 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/** Search every tool, with the user's favourites first for quick selection. */
+/** A grid of favourite tools for quick selection, and search across every tool. */
 public class ExploreFragment extends Fragment {
 
+    private static final int COLUMNS = 4;
+
     private FavoritesRepository repository;
-    private CalculatorCatalogAdapter favorites, all;
-    private TextRow favoritesHeader, favoritesEmpty, allHeader;
+    private CalculatorCatalogAdapter results;
+    private final TileAdapter tiles = new TileAdapter();
     private EditText search;
+    private View favoritesTitle, favoritesEmpty;
+    private RecyclerView grid, list;
 
     public static ExploreFragment newInstance() {
         return new ExploreFragment();
@@ -54,26 +57,26 @@ public class ExploreFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         repository = FavoritesRepository.getInstance(requireContext());
-        RecyclerView list = view.findViewById(R.id.rv_explore);
         search = view.findViewById(R.id.explore_search);
+        favoritesTitle = view.findViewById(R.id.explore_favorites_title);
+        favoritesEmpty = view.findViewById(R.id.explore_favorites_empty);
+        grid = view.findViewById(R.id.rv_explore_favorites);
+        list = view.findViewById(R.id.rv_explore);
 
-        CalculatorCatalogAdapter.Listener listener = new CalculatorCatalogAdapter.Listener() {
+        results = new CalculatorCatalogAdapter(repository, new CalculatorCatalogAdapter.Listener() {
             @Override public void onEntryClick(@NonNull CalculatorCatalog.Entry entry) {
-                if (getActivity() instanceof MainActivity main) main.navigateToEntry(entry);
+                open(entry);
             }
 
             @Override public void onFavoriteToggled(@NonNull CalculatorCatalog.Entry entry, boolean isFavorite) {
-                // Posted so the tapped row finishes its own update before the lists change.
+                // Posted so the tapped row finishes its own update first.
                 list.post(() -> { if (getView() != null) refresh(); });
             }
-        };
-        favorites = new CalculatorCatalogAdapter(repository, listener, true);
-        all = new CalculatorCatalogAdapter(repository, listener, true);
-        favoritesHeader = new TextRow(R.string.nav_favorites, true);
-        favoritesEmpty = new TextRow(R.string.no_favorites, false);
-        allHeader = new TextRow(R.string.explore_all_tools, true);
+        }, true);
+        grid.setLayoutManager(new GridLayoutManager(getContext(), COLUMNS));
+        grid.setAdapter(tiles);
         list.setLayoutManager(new LinearLayoutManager(getContext()));
-        list.setAdapter(new ConcatAdapter(favoritesHeader, favorites, favoritesEmpty, allHeader, all));
+        list.setAdapter(results);
 
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -82,12 +85,6 @@ public class ExploreFragment extends Fragment {
         });
         refresh();
         applyTheme(view);
-    }
-
-    private void applyTheme(@NonNull View view) {
-        ThemeApplier.apply(view);
-        search.setHintTextColor(ThemeManager.get().secondaryContentColor());
-        search.setTextColor(ThemeManager.get().primaryContentColor());
     }
 
     @Override
@@ -105,66 +102,67 @@ public class ExploreFragment extends Fragment {
         }
     }
 
+    private void applyTheme(@NonNull View view) {
+        ThemeApplier.apply(view);
+        search.setHintTextColor(ThemeManager.get().secondaryContentColor());
+        search.setTextColor(ThemeManager.get().primaryContentColor());
+        tiles.notifyDataSetChanged();
+    }
+
+    private void open(@NonNull CalculatorCatalog.Entry entry) {
+        if (getActivity() instanceof MainActivity main) main.navigateToEntry(entry);
+    }
+
+    /** Favourites show until something is typed; then matching tools replace them. */
     private void refresh() {
         String query = search.getText().toString().trim().toLowerCase(Locale.getDefault());
+        boolean searching = !query.isEmpty();
         Set<String> ids = repository.getFavoriteIds();
         List<CalculatorCatalog.Entry> starred = new ArrayList<>(), matches = new ArrayList<>();
         for (CalculatorCatalog.Entry entry : CalculatorCatalog.getFavoriteEligibleEntries()) {
-            String title = CalculatorCatalog.displayTitle(requireContext(), entry).toLowerCase(Locale.getDefault());
-            if (!query.isEmpty() && !title.contains(query)) continue;
-            matches.add(entry);
-            if (ids.contains(entry.id)) starred.add(entry);
+            if (ids.contains(entry.id) && starred.size() < FavoritesRepository.MAX_FAVORITES) starred.add(entry);
+            if (searching && CalculatorCatalog.displayTitle(requireContext(), entry)
+                    .toLowerCase(Locale.getDefault()).contains(query)) matches.add(entry);
         }
-        favorites.submit(starred);
-        all.submit(matches);
-        // While searching, an empty favourites block would only push the results down.
-        favoritesHeader.show(query.isEmpty() || !starred.isEmpty());
-        favoritesEmpty.show(query.isEmpty() && starred.isEmpty());
+        tiles.submit(starred);
+        results.submit(matches);
+        favoritesTitle.setVisibility(searching ? View.GONE : View.VISIBLE);
+        grid.setVisibility(searching ? View.GONE : View.VISIBLE);
+        favoritesEmpty.setVisibility(!searching && starred.isEmpty() ? View.VISIBLE : View.GONE);
+        list.setVisibility(searching ? View.VISIBLE : View.INVISIBLE);
     }
 
-    /** A single heading or hint row between the two tool lists. */
-    private static final class TextRow extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-        @StringRes private final int text;
-        private final boolean heading;
-        private boolean visible = true;
+    private final class TileAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+        private final List<CalculatorCatalog.Entry> entries = new ArrayList<>();
 
-        TextRow(@StringRes int text, boolean heading) {
-            this.text = text;
-            this.heading = heading;
-        }
-
-        void show(boolean show) {
-            if (visible == show) return;
-            visible = show;
-            if (show) notifyItemInserted(0);
-            else notifyItemRemoved(0);
+        void submit(@NonNull List<CalculatorCatalog.Entry> favorites) {
+            entries.clear();
+            entries.addAll(favorites);
+            notifyDataSetChanged();
         }
 
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            TextView view = (TextView) LayoutInflater.from(parent.getContext())
-                    .inflate(R.layout.item_explore_text, parent, false);
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_explore_tile, parent, false);
             return new RecyclerView.ViewHolder(view) { };
         }
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            TextView view = (TextView) holder.itemView;
-            view.setText(text);
-            view.setTag(heading ? "content_primary" : "content_secondary");
-            ViewCompat.setAccessibilityHeading(view, heading);
+            CalculatorCatalog.Entry entry = entries.get(position);
+            View view = holder.itemView;
+            ((ImageView) view.findViewById(R.id.catalog_icon)).setImageResource(entry.iconRes);
+            ((TextView) view.findViewById(R.id.catalog_title))
+                    .setText(CalculatorCatalog.displayTitle(view.getContext(), entry));
             ThemeApplier.apply(view);
+            view.findViewById(R.id.explore_tile).setOnClickListener(v -> open(entry));
         }
 
         @Override
         public int getItemCount() {
-            return visible ? 1 : 0;
-        }
-
-        @Override
-        public int getItemViewType(int position) {
-            return heading ? 1 : 2;
+            return entries.size();
         }
     }
 }

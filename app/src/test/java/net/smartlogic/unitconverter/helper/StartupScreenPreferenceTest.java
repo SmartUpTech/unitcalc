@@ -32,4 +32,17 @@ public class StartupScreenPreferenceTest {
             assertEquals(id, preferences.getStartupScreen());
         }
     }
+
+    @Test
+    public void favoritesStopAtTheEightTilesExploreShows() {
+        var app = RuntimeEnvironment.getApplication();
+        var repository = FavoritesRepository.getInstance(app);
+        int added = 0;
+        for (CalculatorCatalog.Entry entry : CalculatorCatalog.getFavoriteEligibleEntries()) {
+            if (repository.isFull()) break;
+            repository.setFavorite(entry.id, true);
+            added++;
+        }
+        assertEquals(FavoritesRepository.MAX_FAVORITES, added);
+    }
 }

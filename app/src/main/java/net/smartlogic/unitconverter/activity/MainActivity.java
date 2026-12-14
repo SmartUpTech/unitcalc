@@ -661,7 +661,8 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                 : percentage ? R.string.percentage_calculator
                 : fuel ? R.string.fuel_efficiency_calculator
                 : bmi ? R.string.bmi_calculator : age ? R.string.age_calculator
-                : history ? R.string.nav_history : R.string.app_bar_brand);
+                : history ? R.string.nav_history : activeFragment instanceof ExploreFragment ? R.string.nav_explore
+                : R.string.app_bar_brand);
         if (title != null && activeFragment instanceof MeasureFragment measure) {
             title.setText(CalculatorCatalog.titleForId(this, measure.toolId()));
         }

@@ -138,6 +138,11 @@ public final class ConverterPickerDialogFragment extends DialogFragment {
         searchBox.setEndIconTintList(ColorStateList.valueOf(theme.secondaryContentColor()));
         search = root.findViewById(R.id.converter_picker_search);
         search.setTextColor(theme.primaryContentColor());
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q && search.getTextCursorDrawable() != null) {
+            android.graphics.drawable.Drawable cursor = search.getTextCursorDrawable().mutate();
+            cursor.setTint(theme.primaryContentColor());
+            search.setTextCursorDrawable(cursor);
+        }
         search.setSelectAllOnFocus(false);
         list = root.findViewById(R.id.converter_picker_list);
         TextView empty = root.findViewById(R.id.converter_picker_empty);

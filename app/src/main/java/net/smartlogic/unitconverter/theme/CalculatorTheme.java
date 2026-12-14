@@ -25,6 +25,8 @@ public record CalculatorTheme(@NonNull String id, @StringRes int nameRes, int un
 
     public enum StatusTone { LOW, POSITIVE, CAUTION, WARNING, DANGER, CRITICAL }
 
+    private static final double MIN_STATUS_RANGE = 5.5d;
+
     /** Shared status ink retains its hue while meeting text contrast on every app palette. */
     @ColorInt public int statusContentColor(StatusTone tone) {
         int preferred = switch (tone) {
@@ -36,9 +38,12 @@ public record CalculatorTheme(@NonNull String id, @StringRes int nameRes, int un
             case CRITICAL -> ThemePalette.PALETTE_8228A8;
         };
         int endpoint = isLightBackground() ? ThemePalette.PALETTE_000000 : ThemePalette.PALETTE_FFFFFF;
+        // A mid-tone palette cannot reach 4.5 without washing every tone out to the same ink,
+        // so it uses the 3:1 level for large text and graphics and keeps the hues apart.
+        double target = ColorUtils.calculateContrast(endpoint, background) >= MIN_STATUS_RANGE ? 4.5d : 3d;
         for (int step = 0; step <= 20; step++) {
             int candidate = ColorUtils.blendARGB(preferred, endpoint, step / 20f);
-            if (ColorUtils.calculateContrast(candidate, background) >= 4.5d) return candidate;
+            if (ColorUtils.calculateContrast(candidate, background) >= target) return candidate;
         }
         return readableColor(preferred, background);
     }
