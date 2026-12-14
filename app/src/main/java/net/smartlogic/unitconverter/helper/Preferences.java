@@ -62,6 +62,9 @@ public class Preferences {
         return mPrefs.getBoolean(PREFS_MEASURE_KEEP_SCREEN_ON, true);
     }
 
+    /** Correction in dB against a reference meter; 0 until one is stored. */
+    public float getSoundOffset() { return mPrefs.getFloat("calib_sound_offset_db", 0f); }
+
     public float getLevelOffsetX() { return mPrefs.getFloat(PREFS_CALIB_LEVEL_X, 0f); }
 
     public float getLevelOffsetY() { return mPrefs.getFloat(PREFS_CALIB_LEVEL_Y, 0f); }

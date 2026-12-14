@@ -127,4 +127,30 @@
     <string name="measure_help_inclinometer">Lay the phone on the slope, or hold it upright and line an edge up with the slope (up to 45°). Set zero measures from a reference. Hold freezes and saves.</string>
     <string name="measure_help_protractor">Hold the phone upright and rotate it. Absolute measures from vertical. Zero sets a reference for a relative angle. Hold freezes and saves.</string>
     <string name="measure_help_compass">Hold the phone flat. Keep away from metal and magnets. True north needs your approximate location.</string>
+    <string name="measure_sound_a" translatable="false">dB(A)</string>
+    <string name="measure_sound_c" translatable="false">dB(C)</string>
+    <string name="measure_sound_z" translatable="false">dB(Z)</string>
+    <string name="measure_sound_fast">Fast</string>
+    <string name="measure_sound_slow">Slow</string>
+    <string name="measure_sound_min">Min</string>
+    <string name="measure_sound_average">Avg (Leq)</string>
+    <string name="measure_sound_max">Max</string>
+    <string name="measure_sound_graph">Last 60 seconds</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">very quiet</string>
+    <string name="measure_sound_calm">quiet room</string>
+    <string name="measure_sound_conversation">normal conversation</string>
+    <string name="measure_sound_loud">loud</string>
+    <string name="measure_sound_very_loud">very loud</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Max %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Estimate · not a certified sound meter</string>
+    <string name="measure_listening">Listening…</string>
+    <string name="measure_microphone_needed">Microphone access is needed. Audio is never recorded, stored or sent.</string>
+    <string name="measure_microphone_blocked">Microphone access is off. Turn it on in app settings.</string>
+    <string name="measure_microphone_busy">The microphone is busy or unavailable</string>
+    <string name="measure_allow_microphone">Allow microphone</string>
+    <string name="measure_open_settings">Open settings</string>
+    <string name="measure_not_now">Not now</string>
+    <string name="measure_help_sound">Shows an estimate of the sound level. Phone microphones are not certified sound level meters. A, C and Z are frequency weightings; Fast and Slow set the response. The microphone is used only while this screen is open and audio is never stored or sent.</string>
 </resources>

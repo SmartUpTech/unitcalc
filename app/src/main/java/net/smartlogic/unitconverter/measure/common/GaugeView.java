@@ -17,7 +17,14 @@ import net.smartlogic.unitconverter.theme.ThemeManager;
 
 /** Vials, plumb line, slope diagram and dials, drawn from theme roles and scaled to the space left. */
 public final class GaugeView extends View {
-    public enum Kind { NONE, BUBBLE, SPIRIT, VIAL, PLUMB, SLOPE, PROTRACTOR, COMPASS }
+    public enum Kind { NONE, BUBBLE, SPIRIT, VIAL, PLUMB, SLOPE, PROTRACTOR, COMPASS, LEVELS }
+
+    /** Decibel range of the sound scale and graph. */
+    private static final float DB_MIN = 30, DB_MAX = 120, DB_CAUTION = 70, DB_DANGER = 90;
+    private float[] levels;
+    private int levelCount;
+    private float level;
+    private final String historyLabel;
 
     /** Vial travel: this tilt puts the bubble at the end of the vial. */
     private static final double FULL_SCALE = 10;
@@ -34,6 +41,7 @@ public final class GaugeView extends View {
         super(context, attrs);
         riseLabel = context.getString(R.string.measure_rise);
         runLabel = context.getString(R.string.measure_run);
+        historyLabel = context.getString(R.string.measure_sound_graph);
         cardinals = context.getResources().getStringArray(R.array.measure_cardinals);
     }
 
@@ -44,6 +52,15 @@ public final class GaugeView extends View {
         this.kind = kind;
         this.first = first;
         this.second = second;
+        invalidate();
+    }
+
+    /** Sound level scale above a 60 second trace; values is a live buffer of count entries. */
+    public void setLevels(float[] values, int count, float current) {
+        kind = Kind.LEVELS;
+        levels = values;
+        levelCount = count;
+        level = current;
         invalidate();
     }
 
@@ -169,8 +186,58 @@ public final class GaugeView extends View {
                 fill(ink);
                 canvas.drawPath(path, paint);
             }
+            case LEVELS -> levels(canvas, theme, w, h, line, bold);
             default -> { }
         }
+    }
+
+    private float fraction(float db) {
+        return Math.max(0, Math.min(1, (db - DB_MIN) / (DB_MAX - DB_MIN)));
+    }
+
+    private void levels(Canvas canvas, CalculatorTheme theme, float w, float h, float line, float bold) {
+        int soft = theme.secondaryContentColor();
+        float text = paint.getTextSize(), barY = bold * 3, inset = bold * 3;
+        float left = inset, width = w - inset * 2;
+        stroke(soft, bold * 2);
+        paint.setAlpha(0x44);
+        canvas.drawLine(left, barY, left + width, barY, paint);
+        float[] stops = {DB_MIN, DB_CAUTION, DB_DANGER, DB_MAX};
+        CalculatorTheme.StatusTone[] tones = {CalculatorTheme.StatusTone.POSITIVE,
+                CalculatorTheme.StatusTone.CAUTION, CalculatorTheme.StatusTone.DANGER};
+        for (int i = 0; i < tones.length; i++) {
+            if (level <= stops[i]) break;
+            stroke(theme.statusContentColor(tones[i]), bold * 2);
+            paint.setStrokeCap(Paint.Cap.BUTT);
+            canvas.drawLine(left + width * fraction(stops[i]), barY,
+                    left + width * fraction(Math.min(level, stops[i + 1])), barY, paint);
+        }
+        fill(soft);
+        paint.setTextAlign(Paint.Align.LEFT);
+        float labelY = barY + bold * 2 + text;
+        canvas.drawText(String.valueOf((int) DB_MIN), left, labelY, paint);
+        paint.setTextAlign(Paint.Align.RIGHT);
+        canvas.drawText(String.valueOf((int) DB_MAX), left + width, labelY, paint);
+        float top = labelY + text * 1.6f, bottom = h - line;
+        if (bottom - top < text * 2) return;
+        paint.setTextAlign(Paint.Align.LEFT);
+        canvas.drawText(historyLabel, left, top - text * 0.4f, paint);
+        stroke(soft, line);
+        paint.setAlpha(0x55);
+        for (int i = 0; i < 4; i++) {
+            float y = top + (bottom - top) * i / 3;
+            canvas.drawLine(left, y, left + width, y, paint);
+        }
+        if (levels == null || levelCount < 2) return;
+        path.reset();
+        for (int i = 0; i < levelCount; i++) {
+            float x = left + width * i / (levels.length - 1);
+            float y = bottom - (bottom - top) * fraction(levels[i]);
+            if (i == 0) path.moveTo(x, y);
+            else path.lineTo(x, y);
+        }
+        stroke(theme.accentContentColor(), bold);
+        canvas.drawPath(path, paint);
     }
 
     private void vial(Canvas canvas, float cx, float cy, float length, float thick, double tilt, boolean vertical,

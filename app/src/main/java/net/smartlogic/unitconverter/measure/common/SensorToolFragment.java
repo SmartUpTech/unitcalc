@@ -90,6 +90,10 @@ public abstract class SensorToolFragment extends MeasureFragment implements Moti
     protected void onModeChanged() {
     }
 
+    /** Called after the Hold button toggles. */
+    protected void holdChanged() {
+    }
+
     @Override protected void onThemeChanged() {
         gauge.invalidate();
         render();
@@ -143,6 +147,7 @@ public abstract class SensorToolFragment extends MeasureFragment implements Moti
                 held ? R.drawable.ic_timer_play : R.drawable.ic_timer_pause, () -> {
                     held = !held;
                     if (held) save.run();
+                    holdChanged();
                     holdAction(save);
                     render();
                 });
