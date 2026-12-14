@@ -55,6 +55,11 @@
         <item name="fontFamily">@font/app_text</item>
     </style>
 
+    <!-- Shorter section headers in the drawer. Tool rows keep a 48 dp target through their padding. -->
+    <style name="ThemeOverlay.Calculator.CompactDrawer" parent="">
+        <item name="listPreferredItemHeightSmall">@dimen/drawer_header_height</item>
+    </style>
+
     <style name="TextAppearance.Graphy.Body2" parent="TextAppearance.MaterialComponents.Body2">
         <item name="android:fontFamily">@font/app_text</item>
         <item name="fontFamily">@font/app_text</item>

@@ -95,4 +95,7 @@
     <dimen name="converter_refresh_icon_padding">14dp</dimen>
     <dimen name="converter_field_content_inset">4dp</dimen>
     <dimen name="converter_selector_pixel_adjustment">1px</dimen>
+    <dimen name="drawer_header_height">36dp</dimen>
+    <dimen name="drawer_item_vertical_padding">13dp</dimen>
+    <dimen name="drawer_item_icon_padding">16dp</dimen>
 </resources>
