@@ -1115,10 +1115,8 @@
     <string name="emi_count">Ödemeler</string>
     <string name="emi_payoff">Tahmini kapanış</string>
     <string name="emi_page_range">%3$d içinde %1$d–%2$d</string>
-    <string name="emi_table_hint">Ayrıntılar için döneme dokunun. Para birimi: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d ödeme)</string>
     <string name="emi_breakdown">Dağılım</string>
-    <string name="emi_view_schedule">Ödeme planını göster</string>
     <string name="emi_graph_prepay">Erken ödeme etkisi</string>
     <string name="emi_monthly_rate">Aylık faiz</string>
     <string name="emi_payment_count">Aylık ödemeler</string>
@@ -1178,13 +1176,9 @@
     <string name="investment_start">Başlangıç tarihi</string>
     <string name="investment_step_frequency">Artış sıklığı</string>
     <string name="investment_step">Artış</string>
-    <string name="investment_step_enabled">Artışı etkinleştir</string>
-    <string name="investment_amount_mode">Artış tutarı</string>
-    <string name="investment_percent_mode">Artış yüzdesi</string>
     <string name="investment_half_yearly">Altı ayda bir</string>
     <string name="investment_cumulative">Birikimli</string>
     <string name="investment_periodic">Dönemsel</string>
-    <string name="investment_interest_options">Faiz seçenekleri</string>
     <string name="investment_compounding">Bileşik faiz sıklığı</string>
     <string name="investment_payout_frequency">Ödeme sıklığı</string>
     <string name="investment_payout_mode">Faiz ödemesi</string>
@@ -1249,9 +1243,6 @@
     <string name="investment_step_value">Her %2$d ayda %1$s</string>
     <string name="investment_change_sign">Getiri işaretini değiştir</string>
     <string name="investment_year">Yıl %1$d</string>
-    <string name="investment_monthly_short">Aylık (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Oran (yıllık %)</string>
-    <string name="investment_return_short" formatted="false">Getiri (yıllık %)</string>
     <string name="tool_more_space">Daha fazla ekran alanı gerekli. Pencereyi büyütün veya cihazı döndürün. Girişler korunur.</string>
     <string name="age_calendar_rule">Doğumdan itibaren tamamlanan yıllar, ardından yıl dönümünden tam aylar ve kalan takvim günleri sayılır. Artık olmayan yıllarda 29 Şubat için 28 Şubat kullanılır. Ay eklerken tarih hedef ayın son geçerli günüyle sınırlanır.</string>
     <string name="bmi_infant_guidance">2 yaş altı\nBu hesaplayıcıda yaşa göre BKİ sınıflaması önerilmez. Bebekler, boya göre ağırlık dahil WHO büyüme standartlarıyla bir sağlık uzmanı tarafından değerlendirilmelidir. Yetişkin kategorisi veya hedef ağırlık gösterilmez.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">bakiye = (bakiye + katkı) × (1 + yıllık yüzde / 1200)</string>
     <string name="investment_formula_rd">katsayı = (1 + yıllık oran / 400)^(1/3)</string>
     <string name="investment_formula_fd">Birikimli: P × (1 + r/f)^tamDönemler, sonra kalan süreye basit faiz. Dönemsel: P üzerinden faiz, yeniden yatırılmadan ödenir.</string>
+    <string name="finance_interest_rate">Faiz oranı</string>
+    <string name="finance_expected_return">Beklenen getiri</string>
+    <string name="finance_duration">Süre</string>
+    <string name="finance_first_emi_date">İlk taksit tarihi</string>
+    <string name="finance_tenure_unit">Vade birimi</string>
+    <string name="finance_suffix_rate" formatted="false">% yıllık</string>
+    <string name="finance_suffix_years">yıl</string>
+    <string name="finance_suffix_months">ay</string>
+    <string name="finance_annual_step_up">Yıllık artış</string>
+    <string name="finance_off">Kapalı</string>
+    <string name="finance_step_percent">Yüzde</string>
+    <string name="finance_step_amount">Sabit tutar</string>
+    <string name="finance_step_every">Artış sıklığı</string>
+    <string name="finance_compounding">Bileşik dönemi</string>
+    <string name="finance_payout_every">Ödeme sıklığı</string>
+    <string name="finance_deposit">Mevduat</string>
+    <string name="finance_deposits">Yatırılanlar</string>
+    <string name="finance_invested">Yatırım</string>
+    <string name="finance_gains">Tah. kazanç</string>
+    <string name="finance_yield">Verim</string>
+    <string name="finance_growth">Büyüme</string>
+    <string name="finance_total">Toplam</string>
+    <string name="finance_breakdown">Dağılım</string>
+    <string name="finance_yearly">Yıllık</string>
+    <string name="finance_yearly_growth">Yıllık büyüme</string>
+    <string name="finance_timeline">Zaman çizgisi</string>
+    <string name="finance_repay_insight">Borç aldığınız her %2$s için %1$s ödersiniz</string>
+    <string name="finance_half_repaid">Anaparanın yarısı %1$s itibarıyla ödenir</string>
+    <string name="finance_paid_off">Kapanış %1$s</string>
+    <string name="finance_matures">Vade %1$s · %2$s</string>
+    <string name="finance_download_chart">Grafiği indir</string>
+    <string name="finance_close">Kapat</string>
+    <string name="finance_assumptions">Varsayımlar</string>
 </resources>

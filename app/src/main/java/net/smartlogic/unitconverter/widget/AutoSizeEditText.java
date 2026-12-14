@@ -18,12 +18,58 @@ public final class AutoSizeEditText extends AppCompatEditText {
     private final int styledMinimumHeight;
     private boolean canonicalInput;
     private char displayedDecimal;
+    private net.smartlogic.unitconverter.helper.NumberFormatSettings grouping;
 
     public static void useCanonicalInput(android.widget.EditText field) {
         if (field instanceof AutoSizeEditText) {
             AutoSizeEditText editor = (AutoSizeEditText) field;
             editor.canonicalInput = true;
             editor.refreshDecimalDisplay();
+        }
+    }
+
+    /**
+     * Also shows the digit grouping chosen in Settings. Separators are drawn by spans, so the text,
+     * selection and caret stay canonical, including while typing.
+     */
+    public void setGrouped() {
+        if (!canonicalInput) return;
+        grouping = net.smartlogic.unitconverter.helper.Preferences.getInstance(getContext())
+                .getRegionalProfile().numbers;
+        applyGrouping();
+        requestLayout();
+        invalidate();
+    }
+
+    private void applyGrouping() {
+        android.text.Editable text = getText();
+        if (text == null) return;
+        for (Separator old : text.getSpans(0, text.length(), Separator.class)) text.removeSpan(old);
+        if (grouping == null || !text.toString().matches("[+-]?[0-9]*(?:\\.[0-9]*)?")) return;
+        int start = text.length() > 0 && (text.charAt(0) == '-' || text.charAt(0) == '+') ? 1 : 0;
+        int end = android.text.TextUtils.indexOf(text, '.');
+        if (end < 0) end = text.length();
+        for (int i = start; i < end; i++) {
+            if (grouping.separatesBefore(i, start, end)) {
+                text.setSpan(new Separator(grouping.groupSeparator), i, i + 1,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+    }
+
+    /** Draws a group separator ahead of the digit it covers. */
+    private static final class Separator extends android.text.style.ReplacementSpan {
+        private final String separator;
+        Separator(String separator) { this.separator = separator; }
+        @Override public int getSize(android.graphics.Paint paint, CharSequence text, int start, int end,
+                android.graphics.Paint.FontMetricsInt metrics) {
+            if (metrics != null) paint.getFontMetricsInt(metrics);
+            return Math.round(paint.measureText(separator) + paint.measureText(text, start, end));
+        }
+        @Override public void draw(android.graphics.Canvas canvas, CharSequence text, int start, int end,
+                float x, int top, int y, int bottom, android.graphics.Paint paint) {
+            canvas.drawText(separator, x, y, paint);
+            canvas.drawText(text, start, end, x + paint.measureText(separator), y, paint);
         }
     }
 
@@ -85,6 +131,7 @@ public final class AutoSizeEditText extends AppCompatEditText {
 
     @Override protected void onTextChanged(CharSequence text, int start, int before, int count) {
         super.onTextChanged(text, start, before, count);
+        if (grouping != null) applyGrouping();
         requestLayout();
     }
 
@@ -109,6 +156,10 @@ public final class AutoSizeEditText extends AppCompatEditText {
         CharSequence text = getText();
         if (getTransformationMethod() != null) {
             text = getTransformationMethod().getTransformation(text, this);
+        }
+        if (grouping != null && text.toString().matches("[+-]?[0-9]*(?:[.,][0-9]*)?")) {
+            // Separators are drawn by spans, which measureText cannot see.
+            text = grouping.displayCanonical(text.toString().replace(',', '.'));
         }
         float size = maximumSp;
         while (true) {

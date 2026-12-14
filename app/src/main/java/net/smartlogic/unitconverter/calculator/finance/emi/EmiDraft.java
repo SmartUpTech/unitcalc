@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import net.smartlogic.unitconverter.calculator.finance.common.FinanceAmounts;
 import net.smartlogic.unitconverter.utils.NumberUtils;
 
 /** Raw editor values are distinct from the immutable validated calculation. */
@@ -16,6 +17,17 @@ public final class EmiDraft {
     public EmiInputs.Method method = EmiInputs.Method.REDUCE_TENURE;
     public final List<PrepaymentRule> rules = new ArrayList<>();
     public EmiDraft(String currency) { this.currency = currency; }
+    /** Switches to the currency chosen in Settings. Returns false when it already applies. */
+    public boolean useCurrency(String code) {
+        if (code.equals(currency)) return false;
+        currency = code;
+        principal = FinanceAmounts.fit(principal, code);
+        int digits = java.util.Currency.getInstance(code).getDefaultFractionDigits();
+        rules.replaceAll(rule -> rule.amount().scale() <= digits ? rule : new PrepaymentRule(
+                rule.amount().setScale(digits, java.math.RoundingMode.HALF_EVEN).max(BigDecimal.ONE.movePointLeft(digits)),
+                rule.firstMonth(), rule.lastMonth(), rule.interval()));
+        return true;
+    }
     public EmiInputs inputs() {
         BigDecimal term = NumberUtils.parseDecimal(tenure);
         int months = (years ? term.multiply(new BigDecimal("12")) : term).intValueExact();

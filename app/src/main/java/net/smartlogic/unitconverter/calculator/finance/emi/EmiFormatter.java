@@ -29,11 +29,16 @@ public final class EmiFormatter {
         String number = Preferences.getInstance(context).getRegionalProfile().numbers.format(amount, scale, true);
         return context.getString(R.string.emi_money, symbol(code), number);
     }
+    /** The amount without its symbol, for table columns that share one currency. */
+    public String number(BigDecimal amount, String code) {
+        return Preferences.getInstance(context).getRegionalProfile().numbers
+                .format(amount, Currency.getInstance(code).getDefaultFractionDigits(), true);
+    }
     public String money(BigDecimal amount, EmiResult r) { return money(amount, r.inputs().currencyCode()); }
     public String date(LocalDate date) { return net.smartlogic.unitconverter.helper.RegionalDates.date(context, date); }
     public String period(LocalDate date) { return date.format(DateTimeFormatter.ofPattern("MMM yy", Locale.getDefault())); }
     public String summary(EmiResult r) {
-        return context.getString(R.string.emi_share_summary, money(r.inputs().principal(), r), r.inputs().annualRate().toPlainString(),
+        return context.getString(R.string.emi_share_summary, money(r.inputs().principal(), r), net.smartlogic.unitconverter.calculator.finance.common.FinanceAmounts.number(context, r.inputs().annualRate()),
                 r.installments().size(), money(r.regularEmi(), r), money(r.totalInterest(), r), money(r.totalPayment(), r),
                 date(r.payoffDate()), money(r.interestSaved(), r), r.monthsSaved(), money(r.finalPayment(), r))
                 + (r.inputs().method() == EmiInputs.Method.REDUCE_EMI && !r.inputs().prepayments().isEmpty()

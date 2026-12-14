@@ -8,8 +8,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SwitchCompat;
-import com.google.android.material.button.MaterialButtonToggleGroup;
 import net.smartlogic.unitconverter.R;
 import net.smartlogic.unitconverter.calculator.finance.emi.EmiDialogFragment;
 import net.smartlogic.unitconverter.helper.Preferences;
@@ -40,6 +38,7 @@ public class InvestmentFragmentTest {
     protected View form(InvestmentCalculatorFragment f){return ReflectionHelpers.getField(f,"form");}
     protected void set(InvestmentCalculatorFragment f,int id,String value){((EditText)form(f).findViewById(id)).setText(value);}
     protected void drain(InvestmentCalculatorFragment f)throws Exception{Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200));Future<?> work=ReflectionHelpers.getField(f,"calculation");if(work!=null)work.get(10,TimeUnit.SECONDS);Shadows.shadowOf(Looper.getMainLooper()).idle();}
+    protected void choose(InvestmentCalculatorFragment f,int action){ReflectionHelpers.callInstanceMethod(f,"choice",ReflectionHelpers.ClassParameter.from(int.class,action));}
     @Test public void destinationsLiveResultsAndInvalidation()throws Exception{
         for(var kind:InvestmentInputs.Kind.values()){
             var host=Robolectric.buildActivity(Host.class).setup().visible();try{
@@ -61,14 +60,15 @@ public class InvestmentFragmentTest {
                 assertEquals(android.content.Intent.ACTION_SEND,share.getAction());
                 assertEquals("text/plain",share.getType());
                 assertTrue(share.getStringExtra(android.content.Intent.EXTRA_TEXT).contains(((TextView)form(f).findViewById(R.id.emi_value)).getText()));
-                assertEquals(kind==InvestmentInputs.Kind.SIP?View.GONE:View.VISIBLE,form(f).findViewById(R.id.investment_date_row).getVisibility());
+                assertEquals(kind==InvestmentInputs.Kind.RD?View.VISIBLE:View.GONE,form(f).findViewById(R.id.emi_date).getVisibility());
                 set(f,R.id.emi_rate,"");assertNull(ReflectionHelpers.getField(f,"result"));drain(f);
                 assertEquals(View.GONE,form(f).findViewById(R.id.emi_summary).getVisibility());
                 assertFalse(form(f).findViewById(R.id.emi_more).isEnabled());
                 assertEquals(host.get().getString(R.string.emi_no_result),((TextView)form(f).findViewById(R.id.emi_value)).getText().toString());
                 form(f).findViewById(R.id.emi_insights).performClick();
                 EmiDialogFragment details=(EmiDialogFragment)f.getChildFragmentManager().findFragmentByTag(EmiDialogFragment.TAG);
-                ((androidx.appcompat.app.AlertDialog)details.requireDialog()).getButton(android.content.DialogInterface.BUTTON_NEUTRAL).performClick();
+                var menu=((androidx.appcompat.app.AlertDialog)details.requireDialog()).getListView();
+                int last=menu.getAdapter().getCount()-1;menu.performItemClick(null,last,last);
                 Shadows.shadowOf(Looper.getMainLooper()).idle();
                 EmiDialogFragment reset=(EmiDialogFragment)f.getChildFragmentManager().findFragmentByTag(EmiDialogFragment.TAG);
                 ((androidx.appcompat.app.AlertDialog)reset.requireDialog()).getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick();
@@ -80,12 +80,12 @@ public class InvestmentFragmentTest {
     @Test public void stepModesGuardsAndHistoryRoundTrip()throws Exception{
         var host=Robolectric.buildActivity(Host.class).setup().visible();try{
             var f=launch(host.get(),InvestmentInputs.Kind.SIP);set(f,R.id.emi_principal,"100");set(f,R.id.emi_rate,"0");set(f,R.id.emi_tenure,"1");
-            ((SwitchCompat)form(f).findViewById(R.id.investment_step_switch)).setChecked(true);
+            choose(f,R.string.finance_step_percent);
             set(f,R.id.investment_step_value,"10");((EditText)form(f).findViewById(R.id.investment_step_value)).getText().replace(0,2,"101");
             assertEquals("10",((EditText)form(f).findViewById(R.id.investment_step_value)).getText().toString());
-            var modes=(MaterialButtonToggleGroup)form(f).findViewById(R.id.investment_step_modes);modes.check(R.id.investment_amount_mode);
+            choose(f,R.string.finance_step_amount);
             set(f,R.id.investment_step_value,"25");((EditText)form(f).findViewById(R.id.investment_step_value)).getText().replace(0,2,"-1");assertEquals("25",((EditText)form(f).findViewById(R.id.investment_step_value)).getText().toString());
-            modes.check(R.id.investment_percent_mode);assertEquals("10",((EditText)form(f).findViewById(R.id.investment_step_value)).getText().toString());
+            choose(f,R.string.finance_step_percent);assertEquals("10",((EditText)form(f).findViewById(R.id.investment_step_value)).getText().toString());
             drain(f);InvestmentDraft draft=ReflectionHelpers.getField(f,"draft");String payload=draft.json();
             set(f,R.id.emi_principal,"200");f.restoreFromHistory(payload);drain(f);assertEquals("100",((EditText)form(f).findViewById(R.id.emi_principal)).getText().toString());
             f.restoreFromHistory("{}");assertEquals("100",((EditText)form(f).findViewById(R.id.emi_principal)).getText().toString());
@@ -105,20 +105,20 @@ public class InvestmentFragmentTest {
             Preferences preferences = Preferences.getInstance(host.get());
             preferences.setPreferredCurrency("USD");
             var f = launch(host.get(), InvestmentInputs.Kind.SIP);
-            assertEquals("$", ((TextView) form(f).findViewById(R.id.investment_amount_mode)).getText().toString());
+            assertEquals("$", ((TextView) form(f).findViewById(R.id.finance_amount_prefix)).getText().toString());
             set(f,R.id.emi_principal,"500"); set(f,R.id.emi_rate,"12"); set(f,R.id.emi_tenure,"10"); drain(f);
             InvestmentResult dollars = ReflectionHelpers.getField(f,"result");
             InvestmentDraft draft = ReflectionHelpers.getField(f,"draft");
             String savedDollars = draft.json();
             host.pause(); preferences.setPreferredCurrency("INR"); host.resume(); drain(f);
-            assertEquals("₹", ((TextView) form(f).findViewById(R.id.investment_amount_mode)).getText().toString());
+            assertEquals("₹", ((TextView) form(f).findViewById(R.id.finance_amount_prefix)).getText().toString());
             assertEquals("500", ((EditText) form(f).findViewById(R.id.emi_principal)).getText().toString());
             InvestmentResult rupees = ReflectionHelpers.getField(f,"result");
             assertEquals(0, dollars.maturity().compareTo(rupees.maturity()));
             assertEquals("INR", rupees.inputs().currency());
             f.restoreFromHistory(savedDollars); drain(f);
             draft = ReflectionHelpers.getField(f,"draft"); assertEquals("INR",draft.currency);
-            assertEquals("₹", ((TextView) form(f).findViewById(R.id.investment_amount_mode)).getText().toString());
+            assertEquals("₹", ((TextView) form(f).findViewById(R.id.finance_amount_prefix)).getText().toString());
         } finally { host.pause().stop().destroy(); }
     }
 }

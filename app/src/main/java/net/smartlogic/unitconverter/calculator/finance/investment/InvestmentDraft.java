@@ -2,6 +2,7 @@ package net.smartlogic.unitconverter.calculator.finance.investment;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import net.smartlogic.unitconverter.calculator.finance.common.FinanceAmounts;
 import org.json.JSONObject;
 
 /** Raw input survives incomplete edits. Disabled amount/percent modes retain independent values. */
@@ -12,6 +13,14 @@ public final class InvestmentDraft {
     public int frequency = 3, stepMonths = 12;
     public LocalDate start = LocalDate.now();
     public InvestmentDraft(InvestmentInputs.Kind kind, String currency) { this.kind = kind; this.currency = currency; }
+    /** Switches to the currency chosen in Settings. Returns false when it already applies. */
+    public boolean useCurrency(String code) {
+        if (code.equals(currency)) return false;
+        currency = code;
+        amount = FinanceAmounts.fit(amount, code);
+        stepAmount = FinanceAmounts.fit(stepAmount, code);
+        return true;
+    }
     public String stepText() { return percent ? stepPercent : stepAmount; }
     public InvestmentInputs inputs() {
         BigDecimal term = decimal(tenure, "tenure");

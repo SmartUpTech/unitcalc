@@ -41,15 +41,19 @@ public final class NumberFormatSettings {
         int dot = canonical.indexOf('.');
         int end = dot < 0 ? canonical.length() : dot;
         StringBuilder out = new StringBuilder(canonical.substring(0, start));
-        int secondary = INDIAN.equals(groupingPattern) ? 2 : 3;
         for (int i = start; i < end; i++) {
-            int remaining = end - i;
-            if (i > start && !groupSeparator.isEmpty() && remaining >= 3
-                    && (remaining - 3) % secondary == 0) out.append(groupSeparator);
+            if (separatesBefore(i, start, end)) out.append(groupSeparator);
             out.append(canonical.charAt(i));
         }
         if (dot >= 0) out.append(decimalSeparator).append(canonical.substring(dot + 1));
         return out.toString();
+    }
+
+    /** Whether a group separator precedes the integer digit at index, of digits start to end. */
+    public boolean separatesBefore(int index, int start, int end) {
+        int remaining = end - index;
+        return index > start && !groupSeparator.isEmpty() && remaining >= 3
+                && (remaining - 3) % (INDIAN.equals(groupingPattern) ? 2 : 3) == 0;
     }
 
     /** Strict localized decimal input, intentionally separate from expression grammar. */

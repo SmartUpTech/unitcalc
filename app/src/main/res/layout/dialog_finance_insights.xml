@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/converter_spacing">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/finance_dialog_title" style="@style/EmiText" android:layout_width="0dp" android:layout_weight="1" android:textSize="@dimen/h2" android:accessibilityHeading="true" />
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/finance_dialog_close" android:layout_width="@dimen/converter_touch_target" android:layout_height="@dimen/converter_touch_target" android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_picker_close" android:tag="content_accent" android:contentDescription="@string/finance_close" />
+    </LinearLayout>
+    <TextView android:id="@+id/finance_dialog_summary" style="@style/EmiText" android:textSize="@dimen/tool_result_detail_size" android:tag="content_secondary" />
+    <net.smartlogic.unitconverter.widget.ConverterModeToggleGroup android:id="@+id/finance_dialog_modes"
+        android:layout_width="match_parent" android:layout_height="wrap_content" app:singleSelection="true" app:selectionRequired="true">
+        <com.google.android.material.button.MaterialButton android:id="@+id/finance_dialog_monthly" style="@style/ConverterModeSegment" android:text="@string/emi_monthly_table" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/finance_dialog_yearly" style="@style/ConverterModeSegment" android:text="@string/emi_yearly_table" />
+    </net.smartlogic.unitconverter.widget.ConverterModeToggleGroup>
+    <FrameLayout android:id="@+id/finance_dialog_table" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <com.google.android.material.button.MaterialButton android:id="@+id/finance_dialog_previous" style="@style/EmiAction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="theme_outline_action" android:text="@string/emi_previous" />
+        <TextView android:id="@+id/finance_dialog_range" style="@style/EmiText" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:textSize="@dimen/finance_schedule_text_size" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/finance_dialog_next" style="@style/EmiAction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="theme_outline_action" android:text="@string/emi_next" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/finance_dialog_jump" style="@style/EmiAction" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/emi_jump" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/finance_dialog_more" style="@style/EmiAction" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/emi_more" />
+    </LinearLayout>
+</LinearLayout>

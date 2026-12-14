@@ -1116,10 +1116,8 @@
     <string name="emi_count">Pembayaran</string>
     <string name="emi_payoff">Perkiraan pelunasan</string>
     <string name="emi_page_range">%1$d–%2$d dari %3$d</string>
-    <string name="emi_table_hint">Ketuk periode untuk detail. Mata uang: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d pembayaran)</string>
     <string name="emi_breakdown">Rincian</string>
-    <string name="emi_view_schedule">Lihat jadwal</string>
     <string name="emi_graph_prepay">Dampak pelunasan dipercepat</string>
     <string name="emi_monthly_rate">Bunga bulanan</string>
     <string name="emi_payment_count">Pembayaran bulanan</string>
@@ -1179,13 +1177,9 @@
     <string name="investment_start">Tanggal mulai</string>
     <string name="investment_step_frequency">Frekuensi kenaikan</string>
     <string name="investment_step">Kenaikan</string>
-    <string name="investment_step_enabled">Aktifkan kenaikan</string>
-    <string name="investment_amount_mode">Jumlah kenaikan</string>
-    <string name="investment_percent_mode">Persentase kenaikan</string>
     <string name="investment_half_yearly">Setiap setengah tahun</string>
     <string name="investment_cumulative">Akumulatif</string>
     <string name="investment_periodic">Berkala</string>
-    <string name="investment_interest_options">Opsi bunga</string>
     <string name="investment_compounding">Frekuensi bunga majemuk</string>
     <string name="investment_payout_frequency">Frekuensi pembayaran</string>
     <string name="investment_payout_mode">Pembayaran bunga</string>
@@ -1250,9 +1244,6 @@
     <string name="investment_step_value">%1$s tiap %2$d bulan</string>
     <string name="investment_change_sign">Ubah tanda imbal hasil</string>
     <string name="investment_year">Tahun %1$d</string>
-    <string name="investment_monthly_short">Bulanan (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Bunga (% per tahun)</string>
-    <string name="investment_return_short" formatted="false">Imbal hasil (% per tahun)</string>
     <string name="tool_more_space">Perlu layar lebih luas. Perbesar jendela atau putar perangkat. Masukan tetap disimpan.</string>
     <string name="age_calendar_rule">Hitung tahun penuh sejak lahir, lalu bulan penuh sejak tanggal ulang tahun itu dan sisa hari kalender. Ulang tahun 29 Februari memakai 28 Februari pada tahun biasa. Penambahan bulan dibatasi hari terakhir yang valid pada bulan tujuan.</string>
     <string name="bmi_infant_guidance">Di bawah 2 tahun\nKlasifikasi IMT menurut usia tidak disarankan di kalkulator ini. Bayi perlu dinilai bersama tenaga kesehatan memakai standar pertumbuhan WHO, termasuk berat menurut panjang badan. Kategori dewasa dan target berat tidak ditampilkan.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">saldo = (saldo + kontribusi) × (1 + persentase tahunan / 1200)</string>
     <string name="investment_formula_rd">faktor = (1 + bunga tahunan / 400)^(1/3)</string>
     <string name="investment_formula_fd">Akumulatif: P × (1 + r/f)^periodePenuh, lalu bunga sederhana untuk sisanya. Berkala: bunga atas P, dibayar tanpa reinvestasi.</string>
+    <string name="finance_interest_rate">Suku bunga</string>
+    <string name="finance_expected_return">Perkiraan imbal hasil</string>
+    <string name="finance_duration">Durasi</string>
+    <string name="finance_first_emi_date">Tanggal EMI pertama</string>
+    <string name="finance_tenure_unit">Satuan tenor</string>
+    <string name="finance_suffix_rate" formatted="false">% p.a.</string>
+    <string name="finance_suffix_years">thn</string>
+    <string name="finance_suffix_months">bln</string>
+    <string name="finance_annual_step_up">Kenaikan tahunan</string>
+    <string name="finance_off">Mati</string>
+    <string name="finance_step_percent">Persentase</string>
+    <string name="finance_step_amount">Nominal tetap</string>
+    <string name="finance_step_every">Naik setiap</string>
+    <string name="finance_compounding">Pemajemukan</string>
+    <string name="finance_payout_every">Dibayar setiap</string>
+    <string name="finance_deposit">Deposito</string>
+    <string name="finance_deposits">Setoran</string>
+    <string name="finance_invested">Diinvestasikan</string>
+    <string name="finance_gains">Est. untung</string>
+    <string name="finance_yield">Imbal hasil</string>
+    <string name="finance_growth">Pertumbuhan</string>
+    <string name="finance_total">Total</string>
+    <string name="finance_breakdown">Rincian</string>
+    <string name="finance_yearly">Tahunan</string>
+    <string name="finance_yearly_growth">Pertumbuhan tahunan</string>
+    <string name="finance_timeline">Linimasa</string>
+    <string name="finance_repay_insight">Anda membayar %1$s untuk setiap %2$s pinjaman</string>
+    <string name="finance_half_repaid">Separuh pokok lunas pada %1$s</string>
+    <string name="finance_paid_off">Lunas %1$s</string>
+    <string name="finance_matures">Jatuh tempo %1$s · %2$s</string>
+    <string name="finance_download_chart">Unduh grafik</string>
+    <string name="finance_close">Tutup</string>
+    <string name="finance_assumptions">Asumsi</string>
 </resources>

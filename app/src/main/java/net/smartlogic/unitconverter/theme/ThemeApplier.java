@@ -259,8 +259,9 @@ public final class ThemeApplier {
                             withAlpha(theme.secondaryContentColor(), 0x26), theme.background()), theme.background()}));
             chip.setChipStrokeColor(ColorStateList.valueOf(withAlpha(theme.secondaryContentColor(), 0x88)));
         }
-        if ((id == R.id.btn_unit_mode || id == R.id.btn_currency_mode || id == R.id.investment_amount_mode || id == R.id.investment_percent_mode
-                || id == R.id.investment_schedule_monthly || id == R.id.investment_schedule_yearly)
+        if ((id == R.id.btn_unit_mode || id == R.id.btn_currency_mode || id == R.id.finance_chart_first
+                || id == R.id.finance_chart_second || id == R.id.finance_chart_third
+                || id == R.id.finance_dialog_monthly || id == R.id.finance_dialog_yearly)
                 && view instanceof com.google.android.material.button.MaterialButton button) {
             int[][] states = {{-android.R.attr.state_enabled, android.R.attr.state_checked}, {-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
             int disabledSurface = androidx.core.graphics.ColorUtils.compositeColors(withAlpha(theme.secondaryContentColor(), 0x26), theme.background());
@@ -274,16 +275,14 @@ public final class ThemeApplier {
             button.setRippleColor(new ColorStateList(states, new int[]{
                     Color.TRANSPARENT, Color.TRANSPARENT, withAlpha(selectedText, 0x22), withAlpha(theme.primaryContentColor(), 0x22)}));
         }
-        if (id == R.id.investment_step_switch && view instanceof androidx.appcompat.widget.SwitchCompat toggle) {
-            int[][] states = {{-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
-            toggle.setThumbTintList(new ColorStateList(states, new int[]{theme.secondaryContentColor(), theme.accentContentColor(), theme.secondaryContentColor()}));
-            toggle.setTrackTintList(new ColorStateList(states, new int[]{withAlpha(theme.secondaryContentColor(), 0x33), withAlpha(theme.accentContentColor(), 0x66), withAlpha(theme.secondaryContentColor(), 0x55)}));
-        }
-        if (id == R.id.converter_mode_toggle || id == R.id.investment_step_modes || id == R.id.investment_schedule_modes) {
+        if (view instanceof net.smartlogic.unitconverter.widget.ParameterSlider
+                || view instanceof net.smartlogic.unitconverter.widget.ProportionBar) view.invalidate();
+        if (view instanceof net.smartlogic.unitconverter.widget.FinanceParameterView parameter) parameter.refreshTheme();
+        if (id == R.id.converter_mode_toggle || id == R.id.finance_chart_modes || id == R.id.finance_dialog_modes) {
             GradientDrawable track = new GradientDrawable();
             track.setColor(androidx.core.graphics.ColorUtils.compositeColors(
                     withAlpha(theme.secondaryContentColor(), 0x18), theme.background()));
-            track.setCornerRadius(view.getResources().getDimension(id == R.id.investment_step_modes ? R.dimen.converter_selector_radius : R.dimen.converter_mode_height));
+            track.setCornerRadius(view.getResources().getDimension(R.dimen.converter_mode_height));
             int inset = view.getResources().getDimensionPixelSize(R.dimen.converter_mode_vertical_inset);
             view.setBackground(new android.graphics.drawable.InsetDrawable(track, 0, inset, 0, inset));
             view.setPadding(0, 0, 0, 0);

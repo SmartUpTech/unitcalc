@@ -118,7 +118,7 @@ public final class EmiLayout extends ViewGroup implements ViewportContent {
             }
         }
         guidance.setMinHeight(guidanceHeight);
-        for (int id : new int[]{R.id.emi_total_interest, R.id.emi_total_payment, R.id.investment_receipts}) {
+        for (int id : new int[]{R.id.emi_total_interest, R.id.emi_total_payment}) {
             TextView supporting = findViewById(id);
             if (supporting != null) supporting.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                     getResources().getDimension(compact ? R.dimen.emi_summary_compact_text_size : R.dimen.emi_summary_text_size));

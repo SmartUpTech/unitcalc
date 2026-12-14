@@ -1,10 +1,20 @@
 # Finance calculators
 
-Finance is the third drawer section: EMI, FD, RD, SIP. Existing EMI and catalog identities are retained. The new tools are separate destinations, with independent drafts, history and favorites, using the same Java/XML workspace, EMI adaptive layout, converter keypad, theme renderer, paged tables and Graphy primitives.
+Finance is the third drawer section: EMI, FD, RD, SIP. Existing EMI and catalog identities are retained. The new tools are separate destinations, with independent drafts, history and favorites, using the same Java/XML workspace, `FinanceFormLayout`, converter keypad, theme renderer, paged tables and Graphy chart renderer.
 
 Catalog icons share a tintable 24dp vector style: EMI uses a payment statement/clock, FD a bank/lock, RD a calendar/repeat arrow and SIP a growth chart. `CalculatorCatalog` owns these mappings for the drawer, Explore and Favorites; do not duplicate tool icons in individual screens.
 
-EMI/FD/RD/SIP share balanced result typography: 28sp primary values (22sp in compact layouts), 16sp result captions and 18sp supporting totals (16sp compact). Secondary guidance uses 16sp normally and the existing 13sp caption role only in the densest layout. `EmiLayout` reserves space above and below the result section: 16dp normally, 8dp compact and 4dp in the densest supported layout. Spare portrait space is shared above/below the summary; essential inputs and canonical keypad targets retain priority. These are shared resource roles, not per-tool styling.
+## Screens
+
+All four tools have Calculate and Graphy tabs, the slider-first form, keypad quick picks and the Insights/Details dialog described in DESIGN_SYSTEM.md. Investment specifics:
+
+| Tool | Tiles | Card stats | Charts | Dialog columns |
+| --- | --- | --- | --- | --- |
+| FD | Interest, Compounding (Payout every when periodic) | Deposit, Interest, Yield | Breakdown, Yearly growth, Timeline | Period, Deposit, Interest, Balance (Payout when periodic) |
+| RD | Start date, Compounding (Quarterly) | Deposits, Interest, Yield | Breakdown, Yearly, Growth | Period, Deposit, Interest, Balance |
+| SIP | Annual step-up (switch, amount or %/currency button), Step-up every | Invested, Est. gains, Growth × | Growth, Breakdown, Yearly | Period, Invested, Gains, Value |
+
+Periodic FD states total receipts in the note below the card. SIP gains in the dialog are cumulative. A SIP loss is drawn as zero gains in charts while the labels keep the true negative figure.
 
 ## Authoritative calculations
 
@@ -21,11 +31,11 @@ Dates label equal-month periods; these calculators do not implement actual-day b
 
 Amounts are positive and below 10^12 at the currency's minor-unit scale; step-up amounts may be zero. Rates have at most four decimal places: FD/RD 0–100%, SIP −99.99–100%, step-up 0–100%. Step-up amounts cannot be negative. Tenure is 1–600 whole months. Start years are 1900–2100. Later stepped-up contributions must remain below 10^12, and totals below 10^18. Input parsing is length-bounded; invalid input clears stale results and cancels history recording.
 
-New drafts use Settings' preferred currency. Existing drafts retain their currency; no exchange conversion occurs. Each tool stores a version-1 raw draft in its own preferences key and versioned history payload. Incomplete input is distinct from validated inputs. Small UI state is restored through saved instance state. Background calculations carry view/input revisions, so obsolete results cannot publish after edits or view recreation. Financial inputs are not logged or sent as analytics parameters.
+New drafts use Settings' preferred currency. Saved drafts and restored history follow that preference, keeping the typed numbers (rounded only if the new currency has fewer minor units); no exchange conversion occurs. Each tool stores a version-1 raw draft in its own preferences key and versioned history payload. Incomplete input is distinct from validated inputs. Small UI state is restored through saved instance state. Background calculations carry view/input revisions, so obsolete results cannot publish after edits or view recreation. Financial inputs are not logged or sent as analytics parameters.
 
 ## Validation
 
-Run `:app:testDebugUnitTest` with `*finance.*`, `*model.CalculatorCatalogTest` and EMI regressions, followed by `:app:assembleDebug :app:lintDebug`. `InvestmentLayoutTest` renders real fragments into `app/build/reports/investments/`. These are native previews, not complete-device evidence. Screenshot review and observed viewport limitations are recorded alongside the review index. Extreme text/display settings that physically cannot fit show the existing shared space-limit notice; that notice does not establish single-screen compliance.
+Run `:app:testDebugUnitTest` with `*finance.*`, `*SliderScaleTest`, `*model.CalculatorCatalogTest` and EMI regressions, followed by `:app:assembleDebug :app:lintDebug`. `InvestmentLayoutTest` renders real fragments into `app/build/reports/investments/`. These are native previews, not complete-device evidence. Screenshot review and observed viewport limitations are recorded alongside the review index. Extreme text/display settings that physically cannot fit show the existing shared space-limit notice; that notice does not establish single-screen compliance.
 
 Reference examples: SIP 500/month, 12%, 120 months → 116169.54; RD 200/month, 6%, 60 months → 14012.71; cumulative FD 10000, 6%, quarterly, 36 months → 11956.18. All are before tax in a two-decimal currency.
 

@@ -159,7 +159,17 @@ a genuinely new semantic concept.** A different appearance is not a new concept.
 
 Provide semantic content and dependencies, reuse validated calculation state, pass
 formatted values and localized labels, then use the common renderer. Never select a
-renderer by calculator id. `ValueChartData`, `ValueChartRenderer` and `ValueChartView` provide shared proportion/line charts for EMI insights, comparisons and reports. They consume authoritative values and formatted labels; the shared renderer owns theme colors, typography, lines, dashes, axes and legends. EMI flowcharts continue to use the existing Graphy node primitives.
+renderer by calculator id. `ValueChartData`, `ValueChartRenderer` and `ValueChartView` provide the shared value charts for finance tools, comparisons and reports. They consume authoritative values and formatted labels; the shared renderer owns theme colors, typography, lines, dashes, axes and legends.
+
+### Finance charts
+
+The finance Graphy tab shows one chart at a time through `FinanceChartPanel` (three-segment switch, never scrolling), and rebuilds it after every calculation and theme or font change. Three kinds were added to the existing renderer because flowchart nodes, proportion bars and line charts cannot express them:
+
+- `DONUT`: part of a whole with the total in the centre. The linear proportion bar has no place for a central total or a legend with value and share at chart size.
+- `STACKED_BARS`: two additive amounts per year. A line chart would imply continuity between annual totals and hides their sum.
+- `AREA`: one balance or value over time, filled to zero, with a marker and caption for a milestone.
+
+All three use only accent and secondary ink, 12sp axis labels, abbreviated axis amounts (for example ₹62K, ₹1.2L) and a text legend. Export redraws the same data on a white-paper palette as PDF or PNG.
 
 ## Verification
 

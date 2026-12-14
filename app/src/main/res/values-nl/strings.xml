@@ -1116,10 +1116,8 @@
     <string name="emi_count">Betalingen</string>
     <string name="emi_payoff">Verwachte aflossing</string>
     <string name="emi_page_range">%1$d–%2$d van %3$d</string>
-    <string name="emi_table_hint">Tik op een periode voor details. Valuta: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d betalingen)</string>
     <string name="emi_breakdown">Uitsplitsing</string>
-    <string name="emi_view_schedule">Schema bekijken</string>
     <string name="emi_graph_prepay">Effect extra aflossing</string>
     <string name="emi_monthly_rate">Maandrente</string>
     <string name="emi_payment_count">Maandelijkse betalingen</string>
@@ -1179,13 +1177,9 @@
     <string name="investment_start">Startdatum</string>
     <string name="investment_step_frequency">Verhogingsfrequentie</string>
     <string name="investment_step">Verhoging</string>
-    <string name="investment_step_enabled">Verhoging inschakelen</string>
-    <string name="investment_amount_mode">Verhogingsbedrag</string>
-    <string name="investment_percent_mode">Verhogingspercentage</string>
     <string name="investment_half_yearly">Halfjaarlijks</string>
     <string name="investment_cumulative">Cumulatief</string>
     <string name="investment_periodic">Periodiek</string>
-    <string name="investment_interest_options">Renteopties</string>
     <string name="investment_compounding">Frequentie rente-op-rente</string>
     <string name="investment_payout_frequency">Uitbetalingsfrequentie</string>
     <string name="investment_payout_mode">Rente-uitbetaling</string>
@@ -1250,9 +1244,6 @@
     <string name="investment_step_value">%1$s elke %2$d maanden</string>
     <string name="investment_change_sign">Rendementsteken wijzigen</string>
     <string name="investment_year">Jaar %1$d</string>
-    <string name="investment_monthly_short">Maandelijks (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Rente (% per jaar)</string>
-    <string name="investment_return_short" formatted="false">Rendement (% per jaar)</string>
     <string name="tool_more_space">Meer schermruimte nodig. Vergroot het venster of draai het apparaat. Je invoer blijft bewaard.</string>
     <string name="age_calendar_rule">Tel hele jaren vanaf de geboorte, dan hele maanden vanaf die verjaardag en resterende kalenderdagen. Voor 29 februari geldt in niet-schrikkeljaren 28 februari. Bij maanden optellen wordt de dag begrensd op de laatste geldige dag van de doelmaand.</string>
     <string name="bmi_infant_guidance">Onder 2 jaar\nBMI-naar-leeftijdindeling wordt hier niet aanbevolen. Laat baby\'s met een zorgprofessional beoordelen volgens WHO-groeinormen, waaronder gewicht naar lengte. Er wordt geen volwassenencategorie of streefgewicht getoond.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">saldo = (saldo + inleg) × (1 + jaarpercentage / 1200)</string>
     <string name="investment_formula_rd">factor = (1 + jaarrente / 400)^(1/3)</string>
     <string name="investment_formula_fd">Cumulatief: P × (1 + r/f)^helePerioden, daarna enkelvoudige rente over het restant. Periodiek: rente over P, uitbetaald zonder herbelegging.</string>
+    <string name="finance_interest_rate">Rentepercentage</string>
+    <string name="finance_expected_return">Verwacht rendement</string>
+    <string name="finance_duration">Looptijd</string>
+    <string name="finance_first_emi_date">Eerste termijn</string>
+    <string name="finance_tenure_unit">Eenheid looptijd</string>
+    <string name="finance_suffix_rate" formatted="false">% p.j.</string>
+    <string name="finance_suffix_years">jr</string>
+    <string name="finance_suffix_months">mnd</string>
+    <string name="finance_annual_step_up">Jaarlijkse verhoging</string>
+    <string name="finance_off">Uit</string>
+    <string name="finance_step_percent">Percentage</string>
+    <string name="finance_step_amount">Vast bedrag</string>
+    <string name="finance_step_every">Verhoog elke</string>
+    <string name="finance_compounding">Rente-op-rente</string>
+    <string name="finance_payout_every">Uitbetaling elke</string>
+    <string name="finance_deposit">Inleg</string>
+    <string name="finance_deposits">Stortingen</string>
+    <string name="finance_invested">Ingelegd</string>
+    <string name="finance_gains">Gesch. winst</string>
+    <string name="finance_yield">Rendement</string>
+    <string name="finance_growth">Groei</string>
+    <string name="finance_total">Totaal</string>
+    <string name="finance_breakdown">Verdeling</string>
+    <string name="finance_yearly">Jaarlijks</string>
+    <string name="finance_yearly_growth">Groei per jaar</string>
+    <string name="finance_timeline">Verloop</string>
+    <string name="finance_repay_insight">Je betaalt %1$s terug per geleende %2$s</string>
+    <string name="finance_half_repaid">Helft van de hoofdsom afgelost per %1$s</string>
+    <string name="finance_paid_off">Afgelost %1$s</string>
+    <string name="finance_matures">Vervalt %1$s · %2$s</string>
+    <string name="finance_download_chart">Grafiek downloaden</string>
+    <string name="finance_close">Sluiten</string>
+    <string name="finance_assumptions">Aannames</string>
 </resources>

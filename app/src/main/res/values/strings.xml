@@ -1499,13 +1499,11 @@
     <string name="emi_count">Payments</string>
     <string name="emi_payoff">Estimated payoff</string>
     <string name="emi_page_range">%1$d–%2$d of %3$d</string>
-    <string name="emi_table_hint">Tap a period for full details. Currency: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d payments)</string>
     <string name="emi_pdf" translatable="false">PDF</string>
     <string name="emi_csv" translatable="false">CSV</string>
     <string name="emi_breakdown">Breakdown</string>
     <string name="emi_balance_chart">Balance</string>
-    <string name="emi_view_schedule">View schedule</string>
     <string name="emi_assumptions">Estimate only. Fixed annual rate and monthly reducing balance. Interest and payments round HALF_EVEN to currency minor units; the final payment closes the balance. Dates label monthly periods. Fees, taxes, daily interest, rate changes, moratoriums and balloon payments are excluded. Actual lender schedules may differ.</string>
     <string name="emi_graph_formula">EMI calculation</string>
     <string name="emi_graph_prepay">Prepayment impact</string>
@@ -1650,9 +1648,6 @@
     <string name="investment_start">Start date</string>
     <string name="investment_step_frequency">Step-up frequency</string>
     <string name="investment_step">Step-up</string>
-    <string name="investment_step_enabled">Enable step-up</string>
-    <string name="investment_amount_mode">Step-up amount</string>
-    <string name="investment_percent_mode">Step-up percentage</string>
     <string name="investment_percent" translatable="false">%</string>
     <string name="investment_three_months">3 months</string>
     <string name="investment_six_months">6 months</string>
@@ -1663,7 +1658,6 @@
     <string name="investment_yearly">Yearly</string>
     <string name="investment_cumulative">Cumulative</string>
     <string name="investment_periodic">Periodic</string>
-    <string name="investment_interest_options">Interest options</string>
     <string name="investment_compounding">Compounding frequency</string>
     <string name="investment_payout_frequency">Payout frequency</string>
     <string name="investment_payout_mode">Interest payout</string>
@@ -1714,9 +1708,6 @@
     <string name="investment_sign" translatable="false">±</string>
     <string name="investment_change_sign">Change return sign</string>
     <string name="investment_year">Year %1$d</string>
-    <string name="investment_monthly_short">Monthly (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Rate (% p.a.)</string>
-    <string name="investment_return_short" formatted="false">Return (% p.a.)</string>
     <string name="investment_reinvestment_yield_short">Reinvestment yield</string>
     <string name="investment_complete_short">Complete the inputs.</string>
     <string name="investment_check_short">Check the highlighted input.</string>
@@ -1805,4 +1796,39 @@
     <string name="language_de_ch" translatable="false">Deutsch (Schweiz)</string>
     <string name="language_it_ch" translatable="false">Italiano (Svizzera)</string>
     <string name="language_nl_be" translatable="false">Nederlands (België)</string>
+    <string name="finance_interest_rate">Interest rate</string>
+    <string name="finance_expected_return">Expected return</string>
+    <string name="finance_duration">Duration</string>
+    <string name="finance_first_emi_date">First EMI date</string>
+    <string name="finance_tenure_unit">Tenure unit</string>
+    <string name="finance_suffix_rate" formatted="false">% p.a.</string>
+    <string name="finance_suffix_years">yrs</string>
+    <string name="finance_suffix_months">mo</string>
+    <string name="finance_annual_step_up">Annual step-up</string>
+    <string name="finance_off">Off</string>
+    <string name="finance_step_percent">Percentage</string>
+    <string name="finance_step_amount">Fixed amount</string>
+    <string name="finance_step_every">Step-up every</string>
+    <string name="finance_compounding">Compounding</string>
+    <string name="finance_payout_every">Payout every</string>
+    <string name="finance_deposit">Deposit</string>
+    <string name="finance_deposits">Deposits</string>
+    <string name="finance_invested">Invested</string>
+    <string name="finance_gains">Est. gains</string>
+    <string name="finance_yield">Yield</string>
+    <string name="finance_growth">Growth</string>
+    <string name="finance_total">Total</string>
+    <string name="finance_breakdown">Breakdown</string>
+    <string name="finance_yearly">Yearly</string>
+    <string name="finance_yearly_growth">Yearly growth</string>
+    <string name="finance_timeline">Timeline</string>
+    <string name="finance_repay_insight">You repay %1$s for every %2$s borrowed</string>
+    <string name="finance_half_repaid">Half the principal repaid by %1$s</string>
+    <string name="finance_paid_off">Paid off %1$s</string>
+    <string name="finance_matures">Matures %1$s · %2$s</string>
+    <string name="finance_download_chart">Download chart</string>
+    <string name="finance_close">Close</string>
+    <string name="finance_assumptions">Assumptions</string>
+    <string name="finance_chart_pdf" translatable="false">PDF</string>
+    <string name="finance_chart_png" translatable="false">PNG</string>
 </resources>

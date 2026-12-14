@@ -1111,10 +1111,8 @@
     <string name="emi_count">Lần trả</string>
     <string name="emi_payoff">Dự kiến tất toán</string>
     <string name="emi_page_range">%1$d–%2$d trên %3$d</string>
-    <string name="emi_table_hint">Chạm kỳ để xem chi tiết. Tiền tệ: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d lần trả)</string>
     <string name="emi_breakdown">Chi tiết</string>
-    <string name="emi_view_schedule">Xem lịch trả</string>
     <string name="emi_graph_prepay">Tác động trả trước</string>
     <string name="emi_monthly_rate">Lãi suất tháng</string>
     <string name="emi_payment_count">Khoản trả hằng tháng</string>
@@ -1174,13 +1172,9 @@
     <string name="investment_start">Ngày bắt đầu</string>
     <string name="investment_step_frequency">Tần suất tăng</string>
     <string name="investment_step">Tăng dần</string>
-    <string name="investment_step_enabled">Bật tăng dần</string>
-    <string name="investment_amount_mode">Số tiền tăng</string>
-    <string name="investment_percent_mode">Phần trăm tăng</string>
     <string name="investment_half_yearly">Nửa năm</string>
     <string name="investment_cumulative">Tích lũy</string>
     <string name="investment_periodic">Định kỳ</string>
-    <string name="investment_interest_options">Tùy chọn lãi</string>
     <string name="investment_compounding">Tần suất ghép lãi</string>
     <string name="investment_payout_frequency">Tần suất trả lãi</string>
     <string name="investment_payout_mode">Trả lãi</string>
@@ -1245,9 +1239,6 @@
     <string name="investment_step_value">%1$s mỗi %2$d tháng</string>
     <string name="investment_change_sign">Đổi dấu lợi suất</string>
     <string name="investment_year">Năm %1$d</string>
-    <string name="investment_monthly_short">Hằng tháng (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Lãi suất (%/năm)</string>
-    <string name="investment_return_short" formatted="false">Lợi suất (%/năm)</string>
     <string name="tool_more_space">Cần thêm không gian. Mở rộng cửa sổ hoặc xoay thiết bị. Dữ liệu được giữ.</string>
     <string name="age_calendar_rule">Đếm năm tròn từ ngày sinh, rồi tháng tròn từ ngày kỷ niệm đó và các ngày lịch còn lại. Ngày 29/2 dùng ngày 28/2 trong năm không nhuận. Khi cộng tháng, ngày bị giới hạn ở ngày hợp lệ cuối của tháng đích.</string>
     <string name="bmi_infant_guidance">Dưới 2 tuổi\nMáy tính không khuyến nghị phân loại BMI theo tuổi. Trẻ nhỏ cần được chuyên gia y tế đánh giá theo chuẩn tăng trưởng WHO, gồm cân nặng theo chiều dài. Không hiển thị phân loại người lớn hay cân nặng mục tiêu.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">số dư = (số dư + khoản góp) × (1 + phần trăm năm / 1200)</string>
     <string name="investment_formula_rd">hệ số = (1 + lãi suất năm / 400)^(1/3)</string>
     <string name="investment_formula_fd">Tích lũy: P × (1 + r/f)^sốKỳĐủ, rồi lãi đơn cho phần còn lại. Định kỳ: lãi trên P, chi trả không tái đầu tư.</string>
+    <string name="finance_interest_rate">Lãi suất</string>
+    <string name="finance_expected_return">Lợi nhuận kỳ vọng</string>
+    <string name="finance_duration">Thời hạn</string>
+    <string name="finance_first_emi_date">Ngày trả đầu tiên</string>
+    <string name="finance_tenure_unit">Đơn vị kỳ hạn</string>
+    <string name="finance_suffix_rate" formatted="false">%/năm</string>
+    <string name="finance_suffix_years">năm</string>
+    <string name="finance_suffix_months">tháng</string>
+    <string name="finance_annual_step_up">Tăng hằng năm</string>
+    <string name="finance_off">Tắt</string>
+    <string name="finance_step_percent">Phần trăm</string>
+    <string name="finance_step_amount">Số tiền cố định</string>
+    <string name="finance_step_every">Tăng mỗi</string>
+    <string name="finance_compounding">Ghép lãi</string>
+    <string name="finance_payout_every">Trả lãi mỗi</string>
+    <string name="finance_deposit">Tiền gửi</string>
+    <string name="finance_deposits">Các khoản gửi</string>
+    <string name="finance_invested">Đã đầu tư</string>
+    <string name="finance_gains">Lãi ước tính</string>
+    <string name="finance_yield">Lợi suất</string>
+    <string name="finance_growth">Tăng trưởng</string>
+    <string name="finance_total">Tổng</string>
+    <string name="finance_breakdown">Cơ cấu</string>
+    <string name="finance_yearly">Hằng năm</string>
+    <string name="finance_yearly_growth">Tăng theo năm</string>
+    <string name="finance_timeline">Dòng thời gian</string>
+    <string name="finance_repay_insight">Bạn trả %1$s cho mỗi %2$s đã vay</string>
+    <string name="finance_half_repaid">Trả được nửa gốc vào %1$s</string>
+    <string name="finance_paid_off">Trả xong %1$s</string>
+    <string name="finance_matures">Đáo hạn %1$s · %2$s</string>
+    <string name="finance_download_chart">Tải biểu đồ</string>
+    <string name="finance_close">Đóng</string>
+    <string name="finance_assumptions">Giả định</string>
 </resources>

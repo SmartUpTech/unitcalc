@@ -1115,10 +1115,8 @@
     <string name="emi_count">Платежи</string>
     <string name="emi_payoff">Ожидаемое погашение</string>
     <string name="emi_page_range">%1$d–%2$d из %3$d</string>
-    <string name="emi_table_hint">Нажмите на период для подробностей. Валюта: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d платежей)</string>
     <string name="emi_breakdown">Разбивка</string>
-    <string name="emi_view_schedule">Показать график</string>
     <string name="emi_graph_prepay">Эффект досрочного погашения</string>
     <string name="emi_monthly_rate">Месячная ставка</string>
     <string name="emi_payment_count">Ежемесячные платежи</string>
@@ -1178,13 +1176,9 @@
     <string name="investment_start">Дата начала</string>
     <string name="investment_step_frequency">Частота увеличения взноса</string>
     <string name="investment_step">Увеличение взноса</string>
-    <string name="investment_step_enabled">Включить увеличение взноса</string>
-    <string name="investment_amount_mode">Сумма увеличения</string>
-    <string name="investment_percent_mode">Процент увеличения</string>
     <string name="investment_half_yearly">Раз в полгода</string>
     <string name="investment_cumulative">С капитализацией</string>
     <string name="investment_periodic">С выплатой процентов</string>
-    <string name="investment_interest_options">Настройки процентов</string>
     <string name="investment_compounding">Частота капитализации</string>
     <string name="investment_payout_frequency">Частота выплат</string>
     <string name="investment_payout_mode">Выплата процентов</string>
@@ -1249,9 +1243,6 @@
     <string name="investment_step_value">%1$s каждые %2$d мес.</string>
     <string name="investment_change_sign">Изменить знак доходности</string>
     <string name="investment_year">Год %1$d</string>
-    <string name="investment_monthly_short">Ежемесячно (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Ставка (% годовых)</string>
-    <string name="investment_return_short" formatted="false">Доходность (% годовых)</string>
     <string name="tool_more_space">Нужно больше места. Увеличьте окно или поверните устройство. Ввод сохранён.</string>
     <string name="age_calendar_rule">Считаются полные годы от рождения, затем полные месяцы от годовщины и оставшиеся календарные дни. Для 29 февраля в невисокосный год берётся 28 февраля. При добавлении месяцев дата ограничивается последним допустимым днём целевого месяца.</string>
     <string name="bmi_infant_guidance">До 2 лет\nКлассификация ИМТ по возрасту здесь не рекомендуется. Младенцев должен оценивать медицинский специалист по стандартам роста ВОЗ, включая массу к длине тела. Взрослая категория и целевой вес не показываются.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">баланс = (баланс + взнос) × (1 + годовой процент / 1200)</string>
     <string name="investment_formula_rd">множитель = (1 + годовая ставка / 400)^(1/3)</string>
     <string name="investment_formula_fd">Накопительный: P × (1 + r/f)^полныеПериоды, затем простой процент за остаток. Периодический: проценты на P, выплата без реинвестирования.</string>
+    <string name="finance_interest_rate">Ставка</string>
+    <string name="finance_expected_return">Ожидаемый доход</string>
+    <string name="finance_duration">Срок</string>
+    <string name="finance_first_emi_date">Первый платёж</string>
+    <string name="finance_tenure_unit">Единица срока</string>
+    <string name="finance_suffix_rate" formatted="false">% годовых</string>
+    <string name="finance_suffix_years">лет</string>
+    <string name="finance_suffix_months">мес.</string>
+    <string name="finance_annual_step_up">Ежегодный рост</string>
+    <string name="finance_off">Выкл.</string>
+    <string name="finance_step_percent">Процент</string>
+    <string name="finance_step_amount">Фикс. сумма</string>
+    <string name="finance_step_every">Повышать каждые</string>
+    <string name="finance_compounding">Капитализация</string>
+    <string name="finance_payout_every">Выплата каждые</string>
+    <string name="finance_deposit">Вклад</string>
+    <string name="finance_deposits">Взносы</string>
+    <string name="finance_invested">Вложено</string>
+    <string name="finance_gains">Ожид. доход</string>
+    <string name="finance_yield">Доходность</string>
+    <string name="finance_growth">Рост</string>
+    <string name="finance_total">Всего</string>
+    <string name="finance_breakdown">Структура</string>
+    <string name="finance_yearly">По годам</string>
+    <string name="finance_yearly_growth">Рост по годам</string>
+    <string name="finance_timeline">Динамика</string>
+    <string name="finance_repay_insight">За каждый %2$s займа вы возвращаете %1$s</string>
+    <string name="finance_half_repaid">Половина долга погашена к %1$s</string>
+    <string name="finance_paid_off">Погашен %1$s</string>
+    <string name="finance_matures">Срок %1$s · %2$s</string>
+    <string name="finance_download_chart">Скачать график</string>
+    <string name="finance_close">Закрыть</string>
+    <string name="finance_assumptions">Допущения</string>
 </resources>

@@ -1117,10 +1117,8 @@
     <string name="emi_count">Pagos</string>
     <string name="emi_payoff">Liquidación estimada</string>
     <string name="emi_page_range">%1$d–%2$d de %3$d</string>
-    <string name="emi_table_hint">Toca un período para ver detalles. Moneda: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d pagos)</string>
     <string name="emi_breakdown">Desglose</string>
-    <string name="emi_view_schedule">Ver calendario</string>
     <string name="emi_graph_prepay">Efecto del pago anticipado</string>
     <string name="emi_monthly_rate">Tipo mensual</string>
     <string name="emi_payment_count">Pagos mensuales</string>
@@ -1180,13 +1178,9 @@
     <string name="investment_start">Fecha inicial</string>
     <string name="investment_step_frequency">Frecuencia de aumento</string>
     <string name="investment_step">Aumento</string>
-    <string name="investment_step_enabled">Activar aumento</string>
-    <string name="investment_amount_mode">Importe del aumento</string>
-    <string name="investment_percent_mode">Porcentaje de aumento</string>
     <string name="investment_half_yearly">Semestral</string>
     <string name="investment_cumulative">Acumulativo</string>
     <string name="investment_periodic">Periódico</string>
-    <string name="investment_interest_options">Opciones de interés</string>
     <string name="investment_compounding">Frecuencia de capitalización</string>
     <string name="investment_payout_frequency">Frecuencia de pago</string>
     <string name="investment_payout_mode">Pago de intereses</string>
@@ -1251,9 +1245,6 @@
     <string name="investment_step_value">%1$s cada %2$d meses</string>
     <string name="investment_change_sign">Cambiar signo de rentabilidad</string>
     <string name="investment_year">Año %1$d</string>
-    <string name="investment_monthly_short">Mensual (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Tipo (% anual)</string>
-    <string name="investment_return_short" formatted="false">Rentabilidad (% anual)</string>
     <string name="tool_more_space">Se necesita más espacio. Amplía la ventana o gira el dispositivo. Los datos se conservan.</string>
     <string name="age_calendar_rule">Se cuentan años completos desde el nacimiento, meses desde ese aniversario y días restantes. El 29 de febrero se toma como 28 en años no bisiestos. Al sumar meses, la fecha se limita al último día válido del mes de destino.</string>
     <string name="bmi_infant_guidance">Menores de 2 años\nNo se recomienda aquí clasificar el IMC por edad. Un profesional debe evaluar al bebé con los estándares de crecimiento de la OMS, incluido peso para la longitud. No se muestran categoría adulta ni peso objetivo.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">saldo = (saldo + aportación) × (1 + porcentaje anual / 1200)</string>
     <string name="investment_formula_rd">factor = (1 + tipo anual / 400)^(1/3)</string>
     <string name="investment_formula_fd">Acumulativo: P × (1 + r/f)^períodosCompletos, luego interés simple por el resto. Periódico: interés sobre P, pagado sin reinversión.</string>
+    <string name="finance_interest_rate">Tasa de interés</string>
+    <string name="finance_expected_return">Rentabilidad prevista</string>
+    <string name="finance_duration">Duración</string>
+    <string name="finance_first_emi_date">Primera cuota</string>
+    <string name="finance_tenure_unit">Unidad de plazo</string>
+    <string name="finance_suffix_rate" formatted="false">% anual</string>
+    <string name="finance_suffix_years">años</string>
+    <string name="finance_suffix_months">meses</string>
+    <string name="finance_annual_step_up">Aumento anual</string>
+    <string name="finance_off">No</string>
+    <string name="finance_step_percent">Porcentaje</string>
+    <string name="finance_step_amount">Importe fijo</string>
+    <string name="finance_step_every">Aumentar cada</string>
+    <string name="finance_compounding">Capitalización</string>
+    <string name="finance_payout_every">Pago cada</string>
+    <string name="finance_deposit">Depósito</string>
+    <string name="finance_deposits">Depósitos</string>
+    <string name="finance_invested">Invertido</string>
+    <string name="finance_gains">Ganancia est.</string>
+    <string name="finance_yield">Rendimiento</string>
+    <string name="finance_growth">Crecimiento</string>
+    <string name="finance_total">Total</string>
+    <string name="finance_breakdown">Desglose</string>
+    <string name="finance_yearly">Anual</string>
+    <string name="finance_yearly_growth">Crecimiento anual</string>
+    <string name="finance_timeline">Evolución</string>
+    <string name="finance_repay_insight">Devuelves %1$s por cada %2$s prestado</string>
+    <string name="finance_half_repaid">Mitad del capital pagada en %1$s</string>
+    <string name="finance_paid_off">Liquidado %1$s</string>
+    <string name="finance_matures">Vence %1$s · %2$s</string>
+    <string name="finance_download_chart">Descargar gráfico</string>
+    <string name="finance_close">Cerrar</string>
+    <string name="finance_assumptions">Supuestos</string>
 </resources>

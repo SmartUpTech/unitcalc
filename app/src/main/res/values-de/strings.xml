@@ -1117,10 +1117,8 @@
     <string name="emi_count">Zahlungen</string>
     <string name="emi_payoff">Voraussichtlich abbezahlt</string>
     <string name="emi_page_range">%1$d–%2$d von %3$d</string>
-    <string name="emi_table_hint">Tippe für alle Details auf einen Zeitraum. Währung: %1$s</string>
     <string name="emi_year_period">%1$d (%2$d Zahlungen)</string>
     <string name="emi_breakdown">Aufschlüsselung</string>
-    <string name="emi_view_schedule">Tilgungsplan ansehen</string>
     <string name="emi_graph_prepay">Auswirkung der Sondertilgung</string>
     <string name="emi_monthly_rate">Monatszins</string>
     <string name="emi_payment_count">Monatliche Zahlungen</string>
@@ -1180,13 +1178,9 @@
     <string name="investment_start">Startdatum</string>
     <string name="investment_step_frequency">Erhöhungsintervall</string>
     <string name="investment_step">Erhöhung</string>
-    <string name="investment_step_enabled">Erhöhung aktivieren</string>
-    <string name="investment_amount_mode">Erhöhungsbetrag</string>
-    <string name="investment_percent_mode">Erhöhung in Prozent</string>
     <string name="investment_half_yearly">Halbjährlich</string>
     <string name="investment_cumulative">Ansammelnd</string>
     <string name="investment_periodic">Regelmäßig auszahlen</string>
-    <string name="investment_interest_options">Zinsoptionen</string>
     <string name="investment_compounding">Zinseszinsintervall</string>
     <string name="investment_payout_frequency">Auszahlungsintervall</string>
     <string name="investment_payout_mode">Zinsauszahlung</string>
@@ -1251,9 +1245,6 @@
     <string name="investment_step_value">%1$s alle %2$d Monate</string>
     <string name="investment_change_sign">Renditevorzeichen ändern</string>
     <string name="investment_year">Jahr %1$d</string>
-    <string name="investment_monthly_short">Monatlich (%1$s)</string>
-    <string name="investment_rate_short" formatted="false">Zins (% p. a.)</string>
-    <string name="investment_return_short" formatted="false">Rendite (% p. a.)</string>
     <string name="tool_more_space">Mehr Platz nötig. Vergrößere das Fenster oder drehe das Gerät. Deine Eingabe bleibt erhalten.</string>
     <string name="age_calendar_rule">Zähle volle Jahre ab Geburt, dann volle Monate ab diesem Jahrestag und die restlichen Kalendertage. Für den 29. Februar gilt in Nichtschaltjahren der 28. Februar. Monatsadditionen enden spätestens am letzten gültigen Tag des Zielmonats.</string>
     <string name="bmi_infant_guidance">Unter 2 Jahren\nEine BMI-Alterseinstufung wird hier nicht empfohlen. Säuglinge sollten mit einer medizinischen Fachkraft nach WHO-Wachstumsstandards beurteilt werden, einschließlich Gewicht zur Körperlänge. Es werden keine Erwachsenenkategorie oder Zielgewichte gezeigt.</string>
@@ -1307,4 +1298,37 @@
     <string name="investment_formula_sip">Saldo = (Saldo + Beitrag) × (1 + Jahresprozentsatz / 1200)</string>
     <string name="investment_formula_rd">Faktor = (1 + Jahreszins / 400)^(1/3)</string>
     <string name="investment_formula_fd">Ansammelnd: P × (1 + r/f)^vollePerioden, danach anteiliger einfacher Zins. Regelmäßig: Zinsen auf P, ohne Wiederanlage ausgezahlt.</string>
+    <string name="finance_interest_rate">Zinssatz</string>
+    <string name="finance_expected_return">Erwartete Rendite</string>
+    <string name="finance_duration">Dauer</string>
+    <string name="finance_first_emi_date">Erste Rate am</string>
+    <string name="finance_tenure_unit">Laufzeit in</string>
+    <string name="finance_suffix_rate" formatted="false">% p. a.</string>
+    <string name="finance_suffix_years">J.</string>
+    <string name="finance_suffix_months">Mon.</string>
+    <string name="finance_annual_step_up">Jährl. Erhöhung</string>
+    <string name="finance_off">Aus</string>
+    <string name="finance_step_percent">Prozentsatz</string>
+    <string name="finance_step_amount">Fester Betrag</string>
+    <string name="finance_step_every">Erhöhung alle</string>
+    <string name="finance_compounding">Verzinsung</string>
+    <string name="finance_payout_every">Auszahlung alle</string>
+    <string name="finance_deposit">Einlage</string>
+    <string name="finance_deposits">Einlagen</string>
+    <string name="finance_invested">Investiert</string>
+    <string name="finance_gains">Gewinn ca.</string>
+    <string name="finance_yield">Rendite</string>
+    <string name="finance_growth">Wachstum</string>
+    <string name="finance_total">Gesamt</string>
+    <string name="finance_breakdown">Aufteilung</string>
+    <string name="finance_yearly">Jährlich</string>
+    <string name="finance_yearly_growth">Jahreswerte</string>
+    <string name="finance_timeline">Verlauf</string>
+    <string name="finance_repay_insight">Für je %2$s Kredit zahlst du %1$s zurück</string>
+    <string name="finance_half_repaid">Halbe Kreditsumme getilgt bis %1$s</string>
+    <string name="finance_paid_off">Abbezahlt %1$s</string>
+    <string name="finance_matures">Fällig %1$s · %2$s</string>
+    <string name="finance_download_chart">Diagramm herunterladen</string>
+    <string name="finance_close">Schließen</string>
+    <string name="finance_assumptions">Annahmen</string>
 </resources>

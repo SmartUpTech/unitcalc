@@ -16,7 +16,8 @@ public final class ValueChartView extends View implements ViewportContent {
     private int selected;
     public ValueChartView(Context c, ValueChartData data) {
         super(c); this.data = data; setFocusable(true); setClickable(true);
-        setContentDescription(data.description() + c.getString(R.string.emi_chart_help));
+        setContentDescription(data.series().stream().anyMatch(series -> series.points().size() > 1)
+                ? data.description() + c.getString(R.string.emi_chart_help) : data.description());
         setOnClickListener(v -> select(selected + 1));
     }
     @Override public void setViewportHeight(int h) { }
