@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="percentage_calculator" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <style name="PercentageModeButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">@font/app_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">@dimen/converter_label_text_size</item>
+        <item name="android:minHeight">@dimen/converter_touch_target</item>
+        <item name="android:insetTop">@dimen/spacing_0dp</item>
+        <item name="android:insetBottom">@dimen/spacing_0dp</item>
+        <item name="android:paddingLeft">@dimen/converter_compact_row_spacing</item>
+        <item name="android:paddingRight">@dimen/converter_compact_row_spacing</item>
+        <item name="cornerRadius">@dimen/graphy_node_corner_radius</item>
+        <item name="android:tag">theme_outline_action</item>
+    </style>
+</resources>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<net.smartlogic.unitconverter.widget.CalculationViewport xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <net.smartlogic.unitconverter.measure.common.MeasureFormLayout
+        android:id="@+id/measure_form"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/measure_primary_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_primary_0" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_primary_1" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_primary_2" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_primary_3" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_primary_4" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_primary_5" style="@style/PercentageModeButton" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/measure_secondary_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_secondary_0" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_secondary_1" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_secondary_2" style="@style/PercentageModeButton" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/measure_secondary_3" style="@style/PercentageModeButton" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <net.smartlogic.unitconverter.measure.common.ShapeDiagramView
+                android:id="@+id/measure_diagram"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no" />
+
+            <include android:id="@+id/measure_field_0" layout="@layout/measure_field" />
+            <include android:id="@+id/measure_field_1" layout="@layout/measure_field" />
+            <include android:id="@+id/measure_field_2" layout="@layout/measure_field" />
+
+            <TextView
+                android:id="@+id/measure_message"
+                style="@style/ConverterLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center" />
+
+            <LinearLayout
+                android:id="@+id/measure_result_card"
+                style="@style/ToolResultCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/converter_compact_row_spacing"
+                android:orientation="vertical"
+                android:padding="@dimen/converter_small_spacing">
+
+                <TextView
+                    android:id="@+id/measure_caption"
+                    style="@style/ToolResultCaption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:tag="content_secondary" />
+
+                <TextView
+                    android:id="@+id/measure_value"
+                    style="@style/ToolResultValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:tag="content_accent" />
+
+                <LinearLayout
+                    android:id="@+id/measure_details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include layout="@layout/measure_detail" />
+                    <include layout="@layout/measure_detail" />
+                    <include layout="@layout/measure_detail" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <include layout="@layout/converter_keypad" />
+    </net.smartlogic.unitconverter.measure.common.MeasureFormLayout>
+</net.smartlogic.unitconverter.widget.CalculationViewport>

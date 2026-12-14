@@ -24,7 +24,22 @@ public final class CalculatorCatalog {
     public static final String ID_CURRENCY = "currency";
     public static final String ID_TIMER = "timer";
     public static final String ID_AGE = "age_calculator";
+    public static final String ID_EMI = "emi_calculator";
+    public static final String ID_FD = "fd_calculator", ID_RD = "rd_calculator", ID_SIP = "sip_calculator";
     public static final String ID_BMI = "bmi_calculator";
+    public static final String ID_FUEL_EFFICIENCY = "fuel_efficiency_calculator";
+    public static final String ID_PERCENTAGE = "percentage_calculator";
+    public static final String ID_LEVEL = "bubble_level";
+    public static final String ID_INCLINOMETER = "inclinometer";
+    public static final String ID_PROTRACTOR = "protractor";
+    public static final String ID_COMPASS = "compass";
+    public static final String ID_MEASURE_VOLUME = "measure_volume";
+    public static final String ID_PYTHAGORAS = "pythagoras";
+    public static final String ID_SHAPES = "shapes";
+    public static final String ID_FRACTIONS = "fractions";
+    public static final String ID_SOUND = "sound_meter";
+    public static final String ID_RULER = "ruler";
+    public static final String ID_MEASURE_CALC = "measure-calc";
     private static final String UNIT_PREFIX = "unit:";
 
     public enum Destination {
@@ -39,8 +54,16 @@ public final class CalculatorCatalog {
         TIMER,
         AGE_CALCULATOR,
         BMI_CALCULATOR,
+        FUEL_EFFICIENCY_CALCULATOR,
+        PERCENTAGE_CALCULATOR,
+        EMI_CALCULATOR,
+        FD_CALCULATOR,
+        RD_CALCULATOR,
+        SIP_CALCULATOR,
         RATE_APP,
-        SHARE_APP
+        SHARE_APP,
+        MEASURE_TOOL,
+        MEASURE_PROJECTS
     }
 
     public static final class Entry {
@@ -65,11 +88,19 @@ public final class CalculatorCatalog {
             this.menuId = menuId;
         }
 
+        /** Every tool can be a favourite; the Unit Converter is covered by its categories. */
         public boolean isFavoriteEligible() {
-            return destination == Destination.BASIC_CALCULATOR
-                    || destination == Destination.UNIT_CATEGORY
-                    || destination == Destination.CURRENCY
-                    || destination == Destination.TIMER;
+            return isTool() && destination != Destination.UNIT_CONVERTER;
+        }
+
+        public boolean isTool() {
+            return switch (destination) {
+                case BASIC_CALCULATOR, UNIT_CONVERTER, UNIT_CATEGORY, CURRENCY, TIMER,
+                        AGE_CALCULATOR, BMI_CALCULATOR, FUEL_EFFICIENCY_CALCULATOR,
+                        PERCENTAGE_CALCULATOR, EMI_CALCULATOR, FD_CALCULATOR,
+                        RD_CALCULATOR, SIP_CALCULATOR, MEASURE_TOOL -> true;
+                default -> false;
+            };
         }
     }
 
@@ -152,8 +183,49 @@ public final class CalculatorCatalog {
                 Destination.AGE_CALCULATOR, -1)));
         tools.add(register(entry(ID_BMI, R.string.bmi_calculator, R.drawable.ic_bmi,
                 Destination.BMI_CALCULATOR, -1)));
+        tools.add(register(entry(ID_FUEL_EFFICIENCY, R.string.fuel_efficiency_calculator, R.drawable.ic_fuel,
+                Destination.FUEL_EFFICIENCY_CALCULATOR, -1)));
+        // Append registration to retain every existing catalog/menu identity.
+        // Finance registration is appended to preserve existing menu identities.
+        List<Entry> finance = new ArrayList<>();
+        finance.add(register(entry(ID_EMI, R.string.emi_calculator, R.drawable.ic_emi,
+                Destination.EMI_CALCULATOR, -1)));
+        finance.add(register(entry(ID_FD, R.string.fd_calculator, R.drawable.ic_fixed_deposit, Destination.FD_CALCULATOR, -1)));
+        finance.add(register(entry(ID_RD, R.string.rd_calculator, R.drawable.ic_recurring_deposit, Destination.RD_CALCULATOR, -1)));
+        finance.add(register(entry(ID_SIP, R.string.sip_calculator, R.drawable.ic_sip, Destination.SIP_CALCULATOR, -1)));
         tools.add(BY_ID.get(ID_TIMER));
         SECTIONS.add(SECTIONS.size() - 1, new Section(R.string.drawer_section_tools, tools));
+        SECTIONS.add(2, new Section(R.string.drawer_section_finance, finance));
+        // Append after existing menu IDs so stored favorites remain stable.
+        SECTIONS.get(0).entries.add(register(entry(ID_PERCENTAGE, R.string.percentage_calculator,
+                R.drawable.ic_percentage, Destination.PERCENTAGE_CALCULATOR, -1)));
+        // Measure tools are appended last for the same reason; General stays the final section.
+        List<Entry> measure = new ArrayList<>();
+        measure.add(register(entry(ID_LEVEL, R.string.measure_tool_level, R.drawable.ic_measure_level,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_INCLINOMETER, R.string.measure_tool_inclinometer, R.drawable.ic_measure_inclinometer,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_PROTRACTOR, R.string.measure_tool_protractor, R.drawable.ic_measure_protractor,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_COMPASS, R.string.measure_tool_compass, R.drawable.ic_measure_compass,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_MEASURE_VOLUME, R.string.measure_tool_volume, R.drawable.ic_measure_volume,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_PYTHAGORAS, R.string.measure_tool_pythagoras, R.drawable.ic_measure_pythagoras,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_SHAPES, R.string.measure_tool_shapes, R.drawable.ic_measure_shapes,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_FRACTIONS, R.string.measure_tool_fractions, R.drawable.ic_measure_fractions,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_SOUND, R.string.measure_tool_sound, R.drawable.ic_measure_sound,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_RULER, R.string.measure_tool_ruler, R.drawable.ic_measure_ruler,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_MEASURE_CALC, R.string.measure_tool_calc, R.drawable.ic_measure_calc,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry("measure_projects", R.string.projects_title, R.drawable.ic_history,
+                Destination.MEASURE_PROJECTS, -1)));
+        SECTIONS.add(SECTIONS.size() - 1, new Section(R.string.drawer_section_measure, measure));
     }
 
     private CalculatorCatalog() {
@@ -180,6 +252,22 @@ public final class CalculatorCatalog {
         return Collections.unmodifiableList(SECTIONS);
     }
 
+    /** Main tools in drawer order; category choices remain inside Unit Converter. */
+    @NonNull public static List<Entry> getStartupEntries() {
+        List<Entry> entries = new ArrayList<>();
+        for (Section section : SECTIONS) for (Entry entry : section.entries) {
+            if (entry.isTool()) entries.add(entry);
+        }
+        // Unit categories sit outside the drawer sections.
+        for (Entry entry : BY_ID.values()) if (entry.destination == Destination.UNIT_CATEGORY) entries.add(entry);
+        return Collections.unmodifiableList(entries);
+    }
+
+    public static boolean isStartupId(String id) {
+        Entry entry = BY_ID.get(id);
+        return entry != null && entry.isTool();
+    }
+
     @NonNull
     public static List<Entry> getFavoriteEligibleEntries() {
         return Collections.unmodifiableList(FAVORITE_ELIGIBLE);
@@ -198,6 +286,20 @@ public final class CalculatorCatalog {
             }
         }
         return null;
+    }
+
+    public static boolean isMeasureId(String id) {
+        Entry entry = BY_ID.get(id);
+        return entry != null && entry.destination == Destination.MEASURE_TOOL;
+    }
+
+    /** List title that tells a unit category apart from a tool with the same name, such as Volume. */
+    @NonNull
+    public static String displayTitle(@NonNull android.content.Context context, @NonNull Entry entry) {
+        String title = context.getString(entry.titleRes);
+        return entry.destination == Destination.UNIT_CATEGORY
+                ? context.getString(R.string.history_metadata, title, context.getString(R.string.drawer_section_converter))
+                : title;
     }
 
     @NonNull

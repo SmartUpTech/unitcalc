@@ -10,6 +10,8 @@ import com.google.android.libraries.ads.mobile.sdk.common.AdRequest;
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError;
 import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration;
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig;
+import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd;
+import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback;
 import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAd;
 import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAdEventCallback;
 import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAdPreloader;
@@ -237,6 +239,50 @@ public final class AdMobManager {
             if (!gamesConsentUpdating && consentRefreshFinished) load.run();
         });
         return true;
+    }
+
+    private static final long MEASURE_AD_MAX_AGE_MS = 4 * 60 * 60 * 1000L;
+    private InterstitialAd measureAd;
+    private long measureAdLoadedAt;
+    private boolean measureAdLoading;
+    private boolean measureAdShownThisSession;
+
+    private String measureAdUnit() {
+        return BuildConfig.DEBUG ? "ca-app-pub-3940256099942544/1033173712"
+                : context.getString(R.string.am_interstitial_ad_unit);
+    }
+
+    /**
+     * One video-capable interstitial per session, on entering a Measure tool. The ad is requested on
+     * first entry and shown on the next one, so it never interrupts a tool that is already in use.
+     */
+    public void maybeShowMeasureAd(Activity activity) {
+        if (measureAdShownThisSession || measureAdLoading || !canRequestAds() || gamesConsentUpdating
+                || gamesAdShowing || isThemeAdShowing() || AppOpenManager.isShowingAd() || InAppReview.isActive()
+                || activity.isFinishing() || activity.isDestroyed() || !isValidAdUnitId(measureAdUnit())) return;
+        if (measureAd != null && android.os.SystemClock.elapsedRealtime() - measureAdLoadedAt > MEASURE_AD_MAX_AGE_MS) {
+            measureAd = null;
+        }
+        if (measureAd != null) {
+            InterstitialAd ad = measureAd;
+            measureAd = null;
+            measureAdShownThisSession = true;
+            ad.setAdEventCallback(new InterstitialAdEventCallback() { });
+            try { ad.show(activity); } catch (RuntimeException ignored) { }
+            return;
+        }
+        if (!AdPolicy.allowRequest(context)) return;
+        measureAdLoading = true;
+        onSdkReady(() -> InterstitialAd.load(new AdRequest.Builder(measureAdUnit()).build(), new AdLoadCallback<InterstitialAd>() {
+            @Override public void onAdFailedToLoad(@NonNull LoadAdError error) { main.post(() -> measureAdLoading = false); }
+            @Override public void onAdLoaded(@NonNull InterstitialAd ad) {
+                main.post(() -> {
+                    measureAd = ad;
+                    measureAdLoadedAt = android.os.SystemClock.elapsedRealtime();
+                    measureAdLoading = false;
+                });
+            }
+        }));
     }
 
     /** Only the earned callback unlocks content; dismissal and no-fill never grant a set. */

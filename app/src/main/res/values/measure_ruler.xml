@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="measure_ruler_handle">14dp</dimen>
+
+    <string name="measure_tool_ruler">Ruler</string>
+    <string name="ruler_help">Drag the two handles to the ends of the object. Calibrate once with a bank card: lay it with its long side along the ruler, set the handles to its edges and save.</string>
+    <string name="ruler_actual">Ruler</string>
+    <string name="ruler_scale">Drawing scale</string>
+    <string name="ruler_scale_value">Scale %1$s</string>
+    <string name="ruler_lock">Lock</string>
+    <string name="ruler_unlock">Unlock</string>
+    <string name="ruler_calibrate">Calibrate</string>
+    <string name="ruler_save_card">Save card size</string>
+    <string name="ruler_card_steps">Set the handles to the two short edges of a bank card</string>
+    <string name="ruler_card_rejected">That span does not match a bank card. Not saved.</string>
+    <string name="ruler_calibrated">● Calibrated to this screen · 1:1</string>
+    <string name="ruler_uncalibrated">Not calibrated · values are approximate</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+
+    <string-array name="ruler_scales" translatable="false">
+        <item>1:50</item>
+        <item>1:20</item>
+        <item>¼″ = 1 ft</item>
+        <item>1:100</item>
+        <item>1:200</item>
+    </string-array>
+</resources>

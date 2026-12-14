@@ -33,7 +33,8 @@ details and accessibility; meaningful captions such as Exchange rate remain visi
 Node widths are bounded by shared resources and long text wraps without reducing
 font sizes. Role colors, border contrast and dash tokens are shared with the guide.
 Default value boxes and operator circles have a 32dp visual minimum; operators use
-20sp type and value boxes use 2dp vertical padding. Text scaling grows shapes as
+20sp type for compact symbols; descriptive operation labels use the shared 16sp
+role. Value boxes use 2dp vertical padding. Text scaling grows shapes as
 needed. Separate 48dp touch/accessibility bounds preserve usable targets without
 adding visible bulk. Connectors attach to visible borders with continuous shafts
 and destination arrowheads.
@@ -158,9 +159,17 @@ a genuinely new semantic concept.** A different appearance is not a new concept.
 
 Provide semantic content and dependencies, reuse validated calculation state, pass
 formatted values and localized labels, then use the common renderer. Never select a
-renderer by calculator id. No chart implementations currently exist in v11; add a
-shared chart primitive/token contract when real chart data is introduced, rather
-than shipping speculative unused components.
+renderer by calculator id. `ValueChartData`, `ValueChartRenderer` and `ValueChartView` provide the shared value charts for finance tools, comparisons and reports. They consume authoritative values and formatted labels; the shared renderer owns theme colors, typography, lines, dashes, axes and legends.
+
+### Finance charts
+
+The finance Graphy tab shows one chart at a time through `FinanceChartPanel` (three-segment switch, never scrolling), and rebuilds it after every calculation and theme or font change. Three kinds were added to the existing renderer because flowchart nodes, proportion bars and line charts cannot express them:
+
+- `DONUT`: part of a whole with the total in the centre; the ring is capped at 200dp and its legend follows it. The linear proportion bar has no place for a central total or a legend with value and share at chart size.
+- `STACKED_BARS`: two additive amounts per year. A line chart would imply continuity between annual totals and hides their sum.
+- `AREA`: one balance or value over time, filled to zero, with a marker and caption for a milestone.
+
+All three use only accent and secondary ink, 12sp axis labels, abbreviated axis amounts (for example ₹62K, ₹1.2L) and a text legend. Export redraws the same data on a white-paper palette as PDF or PNG.
 
 ## Verification
 

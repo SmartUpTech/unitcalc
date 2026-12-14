@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/emi_actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <com.google.android.material.button.MaterialButton android:id="@+id/emi_insights" style="@style/FinanceAction" android:tag="theme_filled_action" android:text="@string/emi_insights" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/emi_more" style="@style/FinanceAction" android:tag="theme_text_action" android:text="@string/emi_share" />
+</LinearLayout>

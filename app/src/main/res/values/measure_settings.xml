@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_measure">Measure</string>
+    <string name="settings_measure_units">Measurement units</string>
+    <string name="settings_measure_units_summary">Length, distance, area, volume, angle, sound</string>
+    <string name="settings_measure_units_note">Used as the default in measure tools. A tool can still switch units on screen.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Keep screen on in tools</string>
+    <string name="settings_level_calibration">Level calibration</string>
+    <string name="settings_level_calibration_summary">Opens the bubble level to calibrate it</string>
+    <string name="settings_guide_summary">Step-by-step help for every tool</string>
+    <string name="settings_startup_last_used">Last used tool</string>
+    <string name="unit_group_length">Length</string>
+    <string name="unit_group_distance">Long distance</string>
+    <string name="unit_group_area">Area</string>
+    <string name="unit_group_volume">Volume</string>
+    <string name="unit_group_angle">Angle</string>
+    <string name="unit_group_sound">Sound</string>
+    <string-array name="measure_units_length" translatable="false">
+        <item>m</item><item>cm</item><item>mm</item><item>ft</item><item>in</item><item>ft-in</item>
+    </string-array>
+    <string-array name="measure_units_distance" translatable="false">
+        <item>km</item><item>mi</item>
+    </string-array>
+    <string-array name="measure_units_area" translatable="false">
+        <item>m²</item><item>ft²</item>
+    </string-array>
+    <string-array name="measure_units_volume" translatable="false">
+        <item>m³</item><item>L</item><item>ft³</item><item>gal</item>
+    </string-array>
+    <string-array name="measure_units_angle" translatable="false">
+        <item>°</item><item>%</item><item>rise:run</item>
+    </string-array>
+    <string-array name="measure_units_sound" translatable="false">
+        <item>dB(A)</item><item>dB(C)</item><item>dB(Z)</item>
+    </string-array>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="measure_compact_field_height">40dp</dimen>
+    <dimen name="measure_compact_key_height">44dp</dimen>
+    <dimen name="measure_keypad_max_height">320dp</dimen>
+    <dimen name="measure_diagram_height">96dp</dimen>
+    <dimen name="measure_diagram_stroke">2dp</dimen>
+    <dimen name="measure_active_stroke">2dp</dimen>
+    <dimen name="measure_unit_width">64dp</dimen>
+
+    <string name="measure_result">Result</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Enter values greater than zero</string>
+    <string name="measure_copied">Result copied</string>
+    <string name="measure_unit">Unit</string>
+    <string name="measure_unit_of">%1$s unit, %2$s</string>
+    <string name="measure_formula">Formula</string>
+    <string name="measure_space">Space</string>
+    <string name="measure_space_key" translatable="false">␣</string>
+    <string name="measure_slash_key" translatable="false">/</string>
+</resources>

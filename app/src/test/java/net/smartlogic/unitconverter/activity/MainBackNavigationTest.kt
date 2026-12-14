@@ -8,7 +8,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import android.widget.PopupMenu
 import com.google.android.material.tabs.TabLayout
-import net.smartlogic.unitconverter.fragment.CalculatorFragment
+import net.smartlogic.unitconverter.calculator.basic.CalculatorFragment
 import net.smartlogic.unitconverter.R
 import net.smartlogic.unitconverter.app.AppConst
 import net.smartlogic.unitconverter.helper.Preferences
@@ -143,7 +143,7 @@ class MainBackNavigationTest {
             val menu = PopupMenu(activity, activity.findViewById<View>(android.R.id.content)).menu
             activity.onCreateOptionsMenu(menu)
             activity.onPrepareOptionsMenu(menu)
-            assertEquals(listOf(R.id.menu_history), (0 until menu.size())
+            assertEquals(listOf(R.id.menu_favorite, R.id.menu_history), (0 until menu.size())
                 .map { menu.getItem(it) }.filter { it.isVisible }.map { it.itemId })
         } finally {
             controller.pause().stop().destroy()

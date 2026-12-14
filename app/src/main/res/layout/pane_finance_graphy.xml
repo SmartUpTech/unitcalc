@@ -1,0 +1,18 @@
+<net.smartlogic.unitconverter.widget.CalculationViewport xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<net.smartlogic.unitconverter.calculator.finance.emi.EmiSectionLayout android:id="@+id/emi_section" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:id="@+id/emi_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <net.smartlogic.unitconverter.widget.ConverterModeToggleGroup xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/finance_chart_modes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            app:singleSelection="true" app:selectionRequired="true">
+            <com.google.android.material.button.MaterialButton android:id="@+id/finance_chart_first" style="@style/ConverterModeSegment" android:paddingStart="@dimen/converter_small_spacing" android:paddingEnd="@dimen/converter_small_spacing" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/finance_chart_second" style="@style/ConverterModeSegment" android:paddingStart="@dimen/converter_small_spacing" android:paddingEnd="@dimen/converter_small_spacing" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/finance_chart_third" style="@style/ConverterModeSegment" android:paddingStart="@dimen/converter_small_spacing" android:paddingEnd="@dimen/converter_small_spacing" />
+        </net.smartlogic.unitconverter.widget.ConverterModeToggleGroup>
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/finance_chart_download" android:layout_width="@dimen/converter_touch_target" android:layout_height="@dimen/converter_touch_target" android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_graphy_download" android:tag="content_accent" android:contentDescription="@string/finance_download_chart" />
+    </LinearLayout>
+    <FrameLayout android:id="@+id/emi_body" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <FrameLayout android:id="@+id/emi_footer" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include layout="@layout/view_finance_actions" />
+    </FrameLayout>
+</net.smartlogic.unitconverter.calculator.finance.emi.EmiSectionLayout>
+</net.smartlogic.unitconverter.widget.CalculationViewport>

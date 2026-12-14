@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="volume_help">Pick a shape, then type its dimensions. Tap a unit to change it. Graphy shows how the volume changes with the first dimension.</string>
+    <string name="volume_box">Box</string>
+    <string name="volume_cylinder">Cylinder</string>
+    <string name="volume_sphere">Sphere</string>
+    <string name="volume_cone">Cone</string>
+    <string name="volume_length">Length</string>
+    <string name="volume_width">Width</string>
+    <string name="volume_height">Height</string>
+    <string name="volume_radius">Radius</string>
+    <string name="volume_caption">Volume</string>
+    <string name="volume_floor_area">Floor area</string>
+    <string name="volume_wall_area">Wall area</string>
+    <string name="volume_litres">Litres</string>
+    <string name="volume_cubic_feet">Cubic feet</string>
+    <string name="volume_cubic_metres">Cubic metres</string>
+    <string name="volume_formula_box">length × width × height</string>
+    <string name="volume_formula_cylinder">π × radius² × height</string>
+    <string name="volume_formula_sphere">4/3 × π × radius³</string>
+    <string name="volume_formula_cone">π × radius² × height ÷ 3</string>
+</resources>

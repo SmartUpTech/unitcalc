@@ -228,7 +228,7 @@ public class CalculationLayoutTest {
                         R.dimen.converter_mode_vertical_inset)) / 2f, unit.getShapeAppearanceModel()
                         .getTopRightCornerSize().getCornerSize(segmentBounds), 0.1f);
                 assertTrue(androidx.core.graphics.ColorUtils.calculateContrast(
-                        unit.getCurrentTextColor(), theme.equal()) >= 4.5);
+                        unit.getCurrentTextColor(), theme.accentContentColor()) >= 4.5);
                 currency.performClick();
                 assertEquals(R.id.btn_currency_mode, toggle.getCheckedButtonId());
                 assertFalse(unit.isChecked());

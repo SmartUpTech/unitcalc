@@ -27,7 +27,8 @@ public final class ThemeApplier {
     private static final int[] NUMBER_IDS = {
             R.id.zero, R.id.one, R.id.two, R.id.three, R.id.four,
             R.id.five, R.id.six, R.id.seven, R.id.eight, R.id.nine,
-            R.id.dot, R.id.double_zero
+            R.id.dot, R.id.double_zero,
+            R.id.measure_key_fraction, R.id.measure_key_feet, R.id.measure_key_inches, R.id.measure_key_space
     };
     private static final int[] FUNCTION_IDS = {
             R.id.power, R.id.sqrt, R.id.parenthesis_open, R.id.parenthesis_close,
@@ -50,7 +51,9 @@ public final class ThemeApplier {
             R.id.fromCurrency, R.id.toCurrency,
             R.id.catalog_title, R.id.tv_history_section,
             R.id.fromCurrencyISO, R.id.toCurrencyISO, R.id.tool_space_message,
-            R.id.tv_empty_history, R.id.history_start
+            R.id.tv_empty_history, R.id.history_start,
+            R.id.fe_distance_input, R.id.fe_efficiency_input, R.id.fe_price_input, R.id.fe_passengers_input,
+            R.id.percentage_first_input, R.id.percentage_second_input
     };
     private static final int[] SECONDARY_TEXT_IDS = {
             R.id.expression, R.id.tv_choice_summary, R.id.tv_action_summary,
@@ -72,7 +75,10 @@ public final class ThemeApplier {
             return;
         }
         AppearanceTypography.apply(root);
-        applyRecursive(root, ThemeManager.get(), Appearance.style(root.getContext()), Appearance.shape(root.getContext()));
+        View decimal = root.findViewById(R.id.dot);
+        if (decimal instanceof TextView) ((TextView) decimal).setText(
+                net.smartlogic.unitconverter.helper.Preferences.getInstance(root.getContext()).getDecimalSeparator());
+        applyRecursive(root, ThemeManager.get(), Appearance.style(root.getContext()), Appearance.shape(root.getContext()), primaryKey(root));
     }
 
     public static void applyNavigation(
@@ -102,6 +108,7 @@ public final class ThemeApplier {
                         0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 item.setTitle(title);
             }
+            AppearanceTypography.applyMenu(drawer.getContext(), drawer.getMenu());
         }
     }
 
@@ -149,8 +156,11 @@ public final class ThemeApplier {
     }
 
     private static void applyRecursive(@NonNull View view, @NonNull CalculatorTheme theme,
-            Appearance.Style style, Appearance.Shape shape) {
+            Appearance.Style style, Appearance.Shape shape, @Nullable View primary) {
         int id = view.getId();
+        if (view instanceof net.smartlogic.unitconverter.widget.AutoSizeEditText)
+            ((net.smartlogic.unitconverter.widget.AutoSizeEditText) view).refreshDecimalDisplay();
+        if (id == R.id.keypad) primary = primaryKey(view);
         if (id == R.id.cl
                 || id == R.id.drawer_layout
                 || id == R.id.settings
@@ -177,10 +187,13 @@ public final class ThemeApplier {
             if ("content_accent".equals(view.getTag())) text.setTextColor(theme.accentContentColor());
         }
         if ("theme_outlined_surface".equals(view.getTag())) {
+            int left = view.getPaddingLeft(), top = view.getPaddingTop();
+            int right = view.getPaddingRight(), bottom = view.getPaddingBottom();
             int outline = view.getResources().getDimensionPixelSize(R.dimen.theme_outline);
             GradientDrawable surface = roundedFill(theme.background(), view.getResources().getDimension(R.dimen.converter_card_padding));
             surface.setStroke(outline, withAlpha(theme.secondaryContentColor(), 0x66));
             view.setBackground(new android.graphics.drawable.InsetDrawable(surface, outline, outline, outline, outline));
+            view.setPadding(left, top, right, bottom);
         }
         if ("theme_divider".equals(view.getTag())) view.setBackgroundColor(withAlpha(theme.secondaryContentColor(), 0x44));
         if ("content_accent".equals(view.getTag()) && view instanceof ImageView icon) {
@@ -191,18 +204,42 @@ public final class ThemeApplier {
             ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(theme.onAccentColor()));
         }
         if (("theme_outline_action".equals(view.getTag()) || "theme_outline_field".equals(view.getTag()) || "theme_text_action".equals(view.getTag())
-                || "theme_filled_action".equals(view.getTag())) && view instanceof com.google.android.material.button.MaterialButton button) {
+                || "theme_filled_action".equals(view.getTag()) || "theme_tonal_action".equals(view.getTag())) && view instanceof com.google.android.material.button.MaterialButton button) {
+            boolean tonal = "theme_tonal_action".equals(view.getTag());
             boolean filled = "theme_filled_action".equals(view.getTag());
             int ink = filled ? theme.onAccentColor() : "theme_outline_field".equals(view.getTag()) ? theme.primaryContentColor() : theme.accentContentColor();
             int disabledSurface = androidx.core.graphics.ColorUtils.compositeColors(withAlpha(theme.secondaryContentColor(), 0x18), theme.background());
             button.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
                     new int[]{CalculatorTheme.readableColor(theme.secondaryContentColor(), filled ? disabledSurface : theme.background()), ink}));
-            button.setIconTint(ColorStateList.valueOf(ink));
+            button.setIconTint(button.getTextColors());
             button.setBackgroundTintList(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
-                    new int[]{filled ? disabledSurface : theme.background(), filled ? theme.accentContentColor() : theme.background()}));
+                    new int[]{filled ? disabledSurface : theme.background(),
+                            filled ? theme.accentContentColor() : tonal ? disabledSurface : theme.background()}));
             button.setStrokeColor(ColorStateList.valueOf(theme.secondaryContentColor()));
             button.setStrokeWidth(("theme_outline_action".equals(view.getTag()) || "theme_outline_field".equals(view.getTag())) ? view.getResources().getDimensionPixelSize(R.dimen.theme_outline) : 0);
             button.setRippleColor(ColorStateList.valueOf(withAlpha(ink, 0x22)));
+        }
+        if (view instanceof com.google.android.material.button.MaterialButton button
+                && button.getParent() instanceof com.google.android.material.button.MaterialButtonToggleGroup
+                && "theme_outline_action".equals(view.getTag())) {
+            int[][] states = {{-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
+            button.setTextColor(new ColorStateList(states, new int[]{theme.secondaryContentColor(),
+                    theme.onAccentColor(), theme.primaryContentColor()}));
+            button.setBackgroundTintList(new ColorStateList(states, new int[]{theme.background(),
+                    theme.accentContentColor(), theme.background()}));
+            button.setStrokeColor(new ColorStateList(states, new int[]{theme.secondaryContentColor(),
+                    theme.accentContentColor(), theme.secondaryContentColor()}));
+        }
+        if (view instanceof com.google.android.material.materialswitch.MaterialSwitch toggle) {
+            int[][] states = {{-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
+            toggle.setThumbTintList(new ColorStateList(states, new int[]{theme.secondaryContentColor(),
+                    theme.onAccentColor(), theme.primaryContentColor()}));
+            toggle.setTrackTintList(new ColorStateList(states, new int[]{
+                    androidx.core.graphics.ColorUtils.compositeColors(withAlpha(theme.secondaryContentColor(), 0x18), theme.background()),
+                    theme.accentContentColor(),
+                    androidx.core.graphics.ColorUtils.compositeColors(withAlpha(theme.secondaryContentColor(), 0x33), theme.background())}));
+            toggle.setTrackDecorationTintList(ColorStateList.valueOf(theme.secondaryContentColor()));
+            toggle.setTextColor(theme.primaryContentColor());
         }
         if (id == R.id.converter_divider) {
             view.setBackgroundColor(withAlpha(theme.secondaryContentColor(), 0x33));
@@ -225,19 +262,26 @@ public final class ThemeApplier {
                             withAlpha(theme.secondaryContentColor(), 0x26), theme.background()), theme.background()}));
             chip.setChipStrokeColor(ColorStateList.valueOf(withAlpha(theme.secondaryContentColor(), 0x88)));
         }
-        if ((id == R.id.btn_unit_mode || id == R.id.btn_currency_mode)
+        if ((id == R.id.btn_unit_mode || id == R.id.btn_currency_mode || id == R.id.finance_chart_first
+                || id == R.id.finance_chart_second || id == R.id.finance_chart_third
+                || id == R.id.finance_dialog_monthly || id == R.id.finance_dialog_yearly)
                 && view instanceof com.google.android.material.button.MaterialButton button) {
-            int[][] states = {{android.R.attr.state_checked}, {}};
+            int[][] states = {{-android.R.attr.state_enabled, android.R.attr.state_checked}, {-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
+            int disabledSurface = androidx.core.graphics.ColorUtils.compositeColors(withAlpha(theme.secondaryContentColor(), 0x26), theme.background());
+            int disabledInk = CalculatorTheme.readableColor(theme.secondaryContentColor(), disabledSurface);
             int selectedText = theme.onAccentColor();
             button.setTextColor(new ColorStateList(states,
-                    new int[]{selectedText, theme.primaryContentColor()}));
+                    new int[]{disabledInk, disabledInk, selectedText, theme.primaryContentColor()}));
             button.setBackgroundTintList(new ColorStateList(states,
-                    new int[]{theme.accentContentColor(), Color.TRANSPARENT}));
+                    new int[]{disabledSurface, Color.TRANSPARENT, theme.accentContentColor(), Color.TRANSPARENT}));
             button.setStrokeWidth(0);
             button.setRippleColor(new ColorStateList(states, new int[]{
-                    withAlpha(selectedText, 0x22), withAlpha(theme.primaryContentColor(), 0x22)}));
+                    Color.TRANSPARENT, Color.TRANSPARENT, withAlpha(selectedText, 0x22), withAlpha(theme.primaryContentColor(), 0x22)}));
         }
-        if (id == R.id.converter_mode_toggle) {
+        if (view instanceof net.smartlogic.unitconverter.widget.ParameterSlider
+                || view instanceof net.smartlogic.unitconverter.widget.ProportionBar) view.invalidate();
+        if (view instanceof net.smartlogic.unitconverter.widget.FinanceParameterView parameter) parameter.refreshTheme();
+        if (id == R.id.converter_mode_toggle || id == R.id.finance_chart_modes || id == R.id.finance_dialog_modes) {
             GradientDrawable track = new GradientDrawable();
             track.setColor(androidx.core.graphics.ColorUtils.compositeColors(
                     withAlpha(theme.secondaryContentColor(), 0x18), theme.background()));
@@ -246,7 +290,11 @@ public final class ThemeApplier {
             view.setBackground(new android.graphics.drawable.InsetDrawable(track, 0, inset, 0, inset));
             view.setPadding(0, 0, 0, 0);
         }
-        if ("converter_selector".equals(view.getTag()) || "converter_amount".equals(view.getTag())) {
+        if ("converter_selector".equals(view.getTag()) || "converter_amount".equals(view.getTag()) || "converter_amount_compact".equals(view.getTag())) {
+            if (view instanceof TextView amount) {
+                amount.setTextColor(theme.primaryContentColor());
+                amount.setHintTextColor(theme.secondaryContentColor());
+            }
             int left = view.getPaddingLeft();
             int right = view.getPaddingRight();
             if ("converter_selector".equals(view.getTag())) {
@@ -257,11 +305,16 @@ public final class ThemeApplier {
                     view.getResources().getDimension(R.dimen.converter_selector_radius));
             outline.setStroke(view.getResources().getDimensionPixelSize(R.dimen.converter_divider_height),
                     theme.secondaryContentColor());
-            view.setBackground(outline);
+            int verticalInset = "converter_amount_compact".equals(view.getTag()) ? view.getResources().getDimensionPixelSize(R.dimen.converter_small_spacing) : 0;
+            view.setBackground(verticalInset == 0 ? outline : new android.graphics.drawable.InsetDrawable(outline, 0, verticalInset, 0, verticalInset));
             view.setPadding(left, 0, right, 0);
         }
 
         KeyAppearanceDrawable.Role keyRole = keyRole(id);
+        if (keyRole != null) {
+            if (view == primary) keyRole = KeyAppearanceDrawable.Role.EQUAL;
+            else if (keyRole == KeyAppearanceDrawable.Role.EQUAL) keyRole = KeyAppearanceDrawable.Role.UTILITY;
+        }
         boolean isKey = keyRole != null;
 
         if (contains(ICON_IDS, id) || contains(CLEAR_BACKGROUND_IDS, id)) {
@@ -298,14 +351,35 @@ public final class ThemeApplier {
 
         if (view instanceof ViewGroup group) {
             for (int i = 0; i < group.getChildCount(); i++) {
-                applyRecursive(group.getChildAt(i), theme, style, shape);
+                applyRecursive(group.getChildAt(i), theme, style, shape, primary);
             }
         }
     }
 
+    /** Each keypad has exactly one accent action: Equal, Done, AC, then Backspace. */
+    @Nullable private static View primaryKey(View root) {
+        View key = findKey(root, R.id.equal, false);
+        if (key == null) key = findKey(root, R.id.equal, true);
+        if (key == null) key = findKey(root, R.id.ac, null);
+        if (key == null) key = findKey(root, R.id.backspace, null);
+        return key;
+    }
+    @Nullable private static View findKey(View root, int id, @Nullable Boolean icon) {
+        if (root.getId() == id && (icon == null || icon == (root instanceof ImageView))) return root;
+        if (root instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.GONE) continue;
+                View match = findKey(child, id, icon);
+                if (match != null) return match;
+            }
+        }
+        return null;
+    }
+
     /** Canonical semantic roles for every numeric keypad and its previews. */
     @Nullable public static KeyAppearanceDrawable.Role keyRole(int id) {
-        if (id == R.id.equal || id == R.id.ac) return KeyAppearanceDrawable.Role.EQUAL;
+        if (id == R.id.equal) return KeyAppearanceDrawable.Role.EQUAL;
         if (contains(NUMBER_IDS, id)) return KeyAppearanceDrawable.Role.NUMBER;
         if (contains(FUNCTION_IDS, id)) return KeyAppearanceDrawable.Role.FUNCTION;
         if (contains(OPERATOR_IDS, id)) return KeyAppearanceDrawable.Role.OPERATOR;

@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_section_measure">Meten</string>
+    <string name="measure_tool_level">Waterpas</string>
+    <string name="measure_tool_inclinometer">Hellingmeter</string>
+    <string name="measure_tool_protractor">Gradenboog</string>
+    <string name="measure_tool_compass">Kompas</string>
+    <string name="measure_tool_volume">Volume</string>
+    <string name="measure_tool_pythagoras">Pythagoras</string>
+    <string name="measure_tool_shapes">Vormen</string>
+    <string name="measure_tool_fractions">Breuken</string>
+    <string name="measure_tool_sound">Geluidsmeter</string>
+    <string name="measure_help">Gebruik</string>
+    <string name="measure_reset">Wissen</string>
+    <string name="measure_saved">Opgeslagen in geschiedenis</string>
+    <string name="fraction_help">Typ een decimaal getal voor de dichtstbijzijnde inchbreuk, of typ een breuk voor het decimale getal. De spatietoets scheidt hele inches van de breuk.</string>
+    <string name="fraction_decimal">Decimaal</string>
+    <string name="fraction_fraction">Breuk</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Exact · geen afrondfout</string>
+    <string name="fraction_error">● Afrondfout %1$s in</string>
+    <string name="fraction_invalid">Voer een breuk in, zoals 3 5/16</string>
+    <string name="fraction_zero">De noemer kan niet nul zijn</string>
+    <string name="fraction_mm">Millimeter</string>
+    <string name="fraction_cm">Centimeter</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">inches = teller ÷ noemer</string>
+    <string name="guide_title">Handleiding</string>
+    <string name="guide_open">%1$s openen</string>
+    <string name="guide_open_all">Alle handleidingen</string>
+    <string name="guide_tips">Tips voor nauwkeurigheid</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>Leg de telefoon plat op het oppervlak</item>
+        <item>Wacht even tot de bel stilligt</item>
+        <item>Lees de helling af, of kies Buis of Lood</item>
+        <item>Tik op Bevries om de meting te bewaren</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Kalibreer vóór belangrijk werk</item>
+        <item>Draai de telefoon 180° om de afwijking te controleren</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Leg de telefoon langs de helling</item>
+        <item>Kies graden, procent of dakhelling</item>
+        <item>Tik op Nulpunt om vanaf een ander vlak te meten</item>
+        <item>Tik op Bevries om de meting te bewaren</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Verwijder dikke hoesjes die de telefoon scheef leggen</item>
+        <item>Houd de telefoon stil tijdens het aflezen</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Houd de telefoon rechtop met één rand tegen het object</item>
+        <item>Tik op Nul om een referentiehoek in te stellen</item>
+        <item>Draai naar de doelhoek</item>
+        <item>Tik op Bevries om de meting te bewaren</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Verwijder dikke hoesjes die de telefoon scheef houden</item>
+        <item>Draai de telefoon zonder hem van de rand te halen</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Houd de telefoon plat</item>
+        <item>Beweeg hem in een 8-vorm als daarom wordt gevraagd</item>
+        <item>Kies magnetisch of geografisch noorden</item>
+        <item>Tik op Bevries om de koers te bewaren</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Blijf uit de buurt van magneten en grote metalen voorwerpen</item>
+        <item>Voor het geografische noorden is je locatie bij benadering nodig</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Kies een vorm</item>
+        <item>Typ de afmetingen</item>
+        <item>Tik op een eenheid om die te wijzigen</item>
+        <item>Open Graphy om te zien hoe het volume verandert</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Meet de binnenkant voor de inhoud</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Kies welke zijde je zoekt</item>
+        <item>Typ de andere twee zijden</item>
+        <item>Lees de zijde, hoeken, oppervlakte en omtrek af</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>De schuine zijde moet de langste zijde zijn</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Kies cirkel of driehoek</item>
+        <item>Typ de bekende waarden</item>
+        <item>Lees de oppervlakte en omtrek af</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Drie zijden moeten een driehoek kunnen vormen</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>Typ een decimaal getal voor de dichtstbijzijnde inchbreuk</item>
+        <item>Of typ een breuk voor het decimale getal</item>
+        <item>Gebruik de spatietoets tussen inches en breuk</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Controleer de afrondfout voordat je zaagt</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Geef toegang tot de microfoon als daarom wordt gevraagd</item>
+        <item>Kies dB(A), dB(C) of dB(Z)</item>
+        <item>Lees het niveau, minimum, gemiddelde en maximum af</item>
+        <item>Tik op Bevries om de meting te bewaren</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>Dit is een schatting, geen gecertificeerde geluidsmeter</item>
+        <item>Bedek de microfoon niet</item>
+        <item>Audio wordt nooit opgeslagen of verzonden</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Kalibreer eenmalig met een bankpas</item>
+        <item>Leg het object langs de liniaal</item>
+        <item>Sleep de twee grepen naar de uiteinden</item>
+        <item>Tik op Vastzetten om de lengte te bewaren</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Zonder kalibratie zijn de waarden bij benadering</item>
+        <item>Gebruik een tekenschaal om plattegronden te lezen</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Typ een lengte met de toetsen voor voet en inch</item>
+        <item>Kies optellen, aftrekken, vermenigvuldigen of delen</item>
+        <item>Typ de tweede waarde</item>
+        <item>Tik op = en kies de eenheid van het resultaat</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Geef elke lengte een eenheid vóór het optellen</item>
+        <item>Kies de breukprecisie voor inches</item>
+    </string-array>
+    <string name="measure_tool_calc">Maatcalculator</string>
+    <string name="measurecalc_help">Tel voet en inch op, trek ze af, vermenigvuldig of deel ze. Gebruik ′ na voet en ″ na inches. Voor 6½ inch typ je 6, spatie, 1, /, 2 en dan ″.</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Breukstreep</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Resultaat: %1$s</string>
+    <string name="measurecalc_fraction">Breuk 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Waarde %1$d</string>
+    <string name="measurecalc_incomplete">Maak de berekening af</string>
+    <string name="measurecalc_units">Voeg ′ of ″ toe aan elke lengte vóór het optellen</string>
+    <string name="measurecalc_zero">Delen door nul kan niet</string>
+    <string name="measurecalc_dimension">Deze eenheden kunnen niet worden gecombineerd</string>
+    <string name="projects_title">Projecten</string>
+    <string name="projects_new">Nieuw project</string>
+    <string name="projects_name">Projectnaam</string>
+    <string name="projects_search_hint">Projecten zoeken</string>
+    <string name="projects_empty">Nog geen projecten. Maak er een, of gebruik Opslaan in project in een meettool.</string>
+    <string name="projects_no_match">Geen project gevonden</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="one">%d meting</item>
+        <item quantity="other">%d metingen</item>
+    </plurals>
+    <string name="project_rename">Project hernoemen</string>
+    <string name="project_delete">Project verwijderen</string>
+    <string name="project_deleted">Project verwijderd</string>
+    <string name="project_item_delete">%1$s verwijderen</string>
+    <string name="project_item_deleted">Meting verwijderd</string>
+    <string name="project_note">Notitie</string>
+    <string name="project_note_hint">Tik om een notitie toe te voegen</string>
+    <string name="project_measurements">Metingen</string>
+    <string name="project_no_measurements">Nog geen metingen. Gebruik Opslaan in project in een meettool.</string>
+    <string name="project_item_detail">Betrouwbaarheid %1$s · %2$s</string>
+    <string name="project_tier_calibrated">gekalibreerd</string>
+    <string name="project_tier_uncalibrated">niet gekalibreerd</string>
+    <string name="project_tier_exact">exact</string>
+    <string name="project_tier_estimate">schatting</string>
+    <string name="project_save">Opslaan in project</string>
+    <string name="project_save_title">%1$s opslaan in</string>
+    <string name="project_saved">Opgeslagen in %1$s</string>
+    <string name="project_nothing_to_save">Bevries eerst een meting of voltooi een berekening</string>
+    <string name="project_error">Dat is niet gelukt. Probeer het opnieuw.</string>
+    <string name="export_title">Exporteren en delen</string>
+    <string name="export_pdf">PDF opslaan</string>
+    <string name="export_image">Afbeelding opslaan</string>
+    <string name="export_share">PDF delen</string>
+    <string name="export_notes">Notities opnemen</string>
+    <string name="export_accuracy">Nauwkeurigheidsgegevens opnemen</string>
+    <string name="export_saved">Geëxporteerd</string>
+    <string name="export_date">Geëxporteerd %1$s</string>
+    <string name="pythagoras_help">Kies welke zijde je zoekt en typ de andere twee. De hoeken, oppervlakte en omtrek volgen.</string>
+    <string name="pythagoras_find_c">Zoek c</string>
+    <string name="pythagoras_find_a">Zoek a</string>
+    <string name="pythagoras_find_b">Zoek b</string>
+    <string name="pythagoras_side_a">Zijde a</string>
+    <string name="pythagoras_side_b">Zijde b</string>
+    <string name="pythagoras_side_c">Schuine zijde c</string>
+    <string name="pythagoras_longest">De schuine zijde moet de langste zijn</string>
+    <string name="pythagoras_area">Oppervlakte</string>
+    <string name="pythagoras_perimeter">Omtrek</string>
+    <string name="pythagoras_angles">Hoeken α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <string name="measure_tool_ruler">Liniaal</string>
+    <string name="ruler_help">Sleep de twee grepen naar de uiteinden van het object. Kalibreer eenmalig met een bankpas: leg de lange zijde langs de liniaal, zet de grepen op de randen en sla op.</string>
+    <string name="ruler_actual">Liniaal</string>
+    <string name="ruler_scale">Tekenschaal</string>
+    <string name="ruler_scale_value">Schaal %1$s</string>
+    <string name="ruler_lock">Vastzetten</string>
+    <string name="ruler_unlock">Losmaken</string>
+    <string name="ruler_calibrate">Kalibreren</string>
+    <string name="ruler_save_card">Pasmaat opslaan</string>
+    <string name="ruler_card_steps">Zet de grepen op de twee korte zijden van een bankpas</string>
+    <string name="ruler_card_rejected">Deze afstand past niet bij een bankpas. Niet opgeslagen.</string>
+    <string name="ruler_calibrated">● Gekalibreerd voor dit scherm · 1:1</string>
+    <string name="ruler_uncalibrated">Niet gekalibreerd · waarden bij benadering</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <string name="measure_hold">Bevries</string>
+    <string name="measure_resume">Hervat</string>
+    <string name="measure_held">Bevroren meting</string>
+    <string name="measure_calibrate">Kalibreren</string>
+    <string name="measure_record">Meet 3 s</string>
+    <string name="measure_save">Opslaan</string>
+    <string name="measure_cancel">Annuleren</string>
+    <string name="measure_set_zero">Nulpunt</string>
+    <string name="measure_zero">Nul</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Gekalibreerd</string>
+    <string name="measure_uncalibrated">Niet gekalibreerd</string>
+    <string name="measure_no_sensor">Deze telefoon heeft geen sensor voor deze tool</string>
+    <string name="measure_hold_still">Houd stil</string>
+    <string name="measure_hold_upright">Houd de telefoon rechtop</string>
+    <string name="measure_less_stable">Helling t.o.v. waterpas (minder stabiel zonder gyroscoop)</string>
+    <string name="measure_tilt_from_level">Helling t.o.v. waterpas</string>
+    <string name="measure_mode_bubble">Bel</string>
+    <string name="measure_mode_spirit">Buis</string>
+    <string name="measure_mode_plumb">Lood</string>
+    <string name="measure_x_axis">X-as</string>
+    <string name="measure_y_axis">Y-as</string>
+    <string name="measure_x_offset">X-afwijking</string>
+    <string name="measure_y_offset">Y-afwijking</string>
+    <string name="measure_surface_tilt">Helling vlak</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Waterpas kalibreren</string>
+    <string name="measure_calibration_first">Leg plat neer</string>
+    <string name="measure_calibration_second">Draai 180°</string>
+    <string name="measure_calibration_result">Omkeertest klaar</string>
+    <string name="measure_calibration_first_hint">Scherm naar boven op een vlak oppervlak, tik dan op Meet</string>
+    <string name="measure_calibration_second_hint">Zelfde plek, een halve slag gedraaid, tik dan op Meet</string>
+    <string name="measure_calibration_recording">Bezig met meten. Houd de telefoon stil.</string>
+    <string name="measure_calibration_honest">Gemeten op deze telefoon. Geen vaste nauwkeurigheid gegarandeerd.</string>
+    <string name="measure_mode_degrees">Graden</string>
+    <string name="measure_mode_percent">Procent</string>
+    <string name="measure_mode_pitch">Dak</string>
+    <string name="measure_slope_angle">Hellingshoek</string>
+    <string name="measure_relative_slope">Helling vanaf nul</string>
+    <string name="measure_rise_run">Stijging : lengte</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Dakhelling</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">stijging</string>
+    <string name="measure_run">lengte</string>
+    <string name="measure_mode_absolute">Absoluut</string>
+    <string name="measure_mode_relative">Relatief</string>
+    <string name="measure_from_gravity">Hoek t.o.v. verticaal</string>
+    <string name="measure_from_zero">Hoek vanaf nul</string>
+    <string name="measure_reference">Referentie</string>
+    <string name="measure_mode_magnetic">Magnetisch</string>
+    <string name="measure_mode_true">Geografisch</string>
+    <string name="measure_heading">Koers</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Kalibreren: beweeg de telefoon in een 8-vorm</string>
+    <string name="measure_field">Veld</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Nauwkeurigheid</string>
+    <string name="measure_accuracy_high">Hoog</string>
+    <string name="measure_accuracy_medium">Gemiddeld</string>
+    <string name="measure_accuracy_poor">Laag</string>
+    <string name="measure_accuracy_poor_badge">Lage nauwkeurigheid</string>
+    <string name="measure_declination">Declinatie</string>
+    <string name="measure_no_location">Locatie niet beschikbaar. Magnetisch noorden wordt getoond.</string>
+    <string name="measure_help_level">Leg de telefoon plat of houd hem rechtop tegen een oppervlak. De bel beweegt naar de hoge kant. Bevries zet de meting vast en slaat deze op. Kalibreren voert een omkeertest uit die de sensorafwijking verwijdert.</string>
+    <string name="measure_help_inclinometer">Leg de telefoon op de helling, of houd hem rechtop en lijn een rand uit met de helling (tot 45°). Nulpunt meet vanaf een referentie. Bevries zet vast en slaat op.</string>
+    <string name="measure_help_protractor">Houd de telefoon rechtop en draai hem. Absoluut meet vanaf verticaal. Nul stelt een referentie in voor een relatieve hoek. Bevries zet vast en slaat op.</string>
+    <string name="measure_help_compass">Houd de telefoon plat. Blijf uit de buurt van metaal en magneten. Voor het geografische noorden is je locatie bij benadering nodig.</string>
+    <string name="measure_sound_fast">Snel</string>
+    <string name="measure_sound_slow">Traag</string>
+    <string name="measure_sound_min">Min</string>
+    <string name="measure_sound_average">Gem (Leq)</string>
+    <string name="measure_sound_max">Max</string>
+    <string name="measure_sound_graph">Laatste 60 seconden</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">zeer stil</string>
+    <string name="measure_sound_calm">stille kamer</string>
+    <string name="measure_sound_conversation">normaal gesprek</string>
+    <string name="measure_sound_loud">luid</string>
+    <string name="measure_sound_very_loud">zeer luid</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Max %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Schatting · geen gecertificeerde geluidsmeter</string>
+    <string name="measure_listening">Luisteren…</string>
+    <string name="measure_microphone_needed">Toegang tot de microfoon is nodig. Audio wordt nooit opgenomen, opgeslagen of verzonden.</string>
+    <string name="measure_microphone_blocked">Microfoontoegang staat uit. Zet deze aan in de app-instellingen.</string>
+    <string name="measure_microphone_busy">De microfoon is bezet of niet beschikbaar</string>
+    <string name="measure_allow_microphone">Microfoon toestaan</string>
+    <string name="measure_open_settings">Instellingen openen</string>
+    <string name="measure_not_now">Niet nu</string>
+    <string name="measure_help_sound">Toont een schatting van het geluidsniveau. Telefoonmicrofoons zijn geen gecertificeerde geluidsniveaumeters. A, C en Z zijn frequentiewegingen; Snel en Traag bepalen de reactietijd. De microfoon wordt alleen gebruikt zolang dit scherm open is en audio wordt nooit opgeslagen of verzonden.</string>
+    <string name="settings_section_measure">Meten</string>
+    <string name="settings_measure_units">Meeteenheden</string>
+    <string name="settings_measure_units_summary">Lengte, afstand, oppervlakte, volume, hoek, geluid</string>
+    <string name="settings_measure_units_note">Standaard in meettools. In een tool kun je nog steeds van eenheid wisselen.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Scherm aan houden in tools</string>
+    <string name="settings_level_calibration">Waterpas kalibreren</string>
+    <string name="settings_level_calibration_summary">Opent de waterpas om te kalibreren</string>
+    <string name="settings_guide_summary">Stapsgewijze hulp voor elke tool</string>
+    <string name="settings_startup_last_used">Laatst gebruikte tool</string>
+    <string name="unit_group_length">Lengte</string>
+    <string name="unit_group_distance">Lange afstand</string>
+    <string name="unit_group_area">Oppervlakte</string>
+    <string name="unit_group_volume">Volume</string>
+    <string name="unit_group_angle">Hoek</string>
+    <string name="unit_group_sound">Geluid</string>
+    <string name="shapes_help">Cirkel: typ een straal, diameter of omtrek. 3 zijden: typ de zijden van een driehoek. Basis, hoogte: typ beide.</string>
+    <string name="shapes_circle">Cirkel</string>
+    <string name="shapes_radius">Straal</string>
+    <string name="shapes_diameter">Diameter</string>
+    <string name="shapes_circumference">Omtrek</string>
+    <string name="shapes_circumference_short">Omtrek</string>
+    <string name="shapes_three_sides">3 zijden</string>
+    <string name="shapes_base_height">Basis, hoogte</string>
+    <string name="shapes_side_a">Zijde a</string>
+    <string name="shapes_side_b">Zijde b</string>
+    <string name="shapes_side_c">Zijde c</string>
+    <string name="shapes_base">Basis</string>
+    <string name="shapes_height">Hoogte</string>
+    <string name="shapes_area">Oppervlakte</string>
+    <string name="shapes_perimeter">Omtrek</string>
+    <string name="shapes_angles">Hoeken</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">Deze zijden kunnen geen driehoek vormen</string>
+    <string name="shapes_formula_circle">oppervlakte = π × straal²</string>
+    <string name="shapes_formula_heron">oppervlakte = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">oppervlakte = basis × hoogte ÷ 2</string>
+    <string name="measure_result">Resultaat</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Voer waarden groter dan nul in</string>
+    <string name="measure_copied">Resultaat gekopieerd</string>
+    <string name="measure_unit">Eenheid</string>
+    <string name="measure_unit_of">Eenheid %1$s, %2$s</string>
+    <string name="measure_formula">Formule</string>
+    <string name="measure_space">Spatie</string>
+    <string name="volume_help">Kies een vorm en typ de afmetingen. Tik op een eenheid om die te wijzigen. Graphy toont hoe het volume verandert met de eerste afmeting.</string>
+    <string name="volume_box">Balk</string>
+    <string name="volume_cylinder">Cilinder</string>
+    <string name="volume_sphere">Bol</string>
+    <string name="volume_cone">Kegel</string>
+    <string name="volume_length">Lengte</string>
+    <string name="volume_width">Breedte</string>
+    <string name="volume_height">Hoogte</string>
+    <string name="volume_radius">Straal</string>
+    <string name="volume_caption">Volume</string>
+    <string name="volume_floor_area">Vloeroppervlak</string>
+    <string name="volume_wall_area">Wandoppervlak</string>
+    <string name="volume_litres">Liter</string>
+    <string name="volume_cubic_feet">Kubieke voet</string>
+    <string name="volume_cubic_metres">Kubieke meter</string>
+    <string name="volume_formula_box">lengte × breedte × hoogte</string>
+    <string name="volume_formula_cylinder">π × straal² × hoogte</string>
+    <string name="volume_formula_sphere">4/3 × π × straal³</string>
+    <string name="volume_formula_cone">π × straal² × hoogte ÷ 3</string>
+</resources>

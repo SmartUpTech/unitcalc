@@ -1,6 +1,6 @@
 package net.smartlogic.unitconverter.app;
 
-import net.smartlogic.unitconverter.fragment.ConverterFragment;
+import net.smartlogic.unitconverter.converter.ConverterFragment;
 
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
@@ -19,7 +19,10 @@ public class AppConst {
     public static final String TAG_HISTORY = "history";
     public static final String TAG_TIMER = "timer";
     public static final String TAG_AGE = "age_calculator";
+    public static final String TAG_EMI = "emi_calculator";
     public static final String TAG_BMI = "bmi_calculator";
+    public static final String TAG_FUEL_EFFICIENCY = "fuel_efficiency_calculator";
+    public static final String TAG_PERCENTAGE = "percentage_calculator";
 
     /** @deprecated Use {@link #TAG_CONVERTER} with {@link #CONVERTER_TAB}. */
     @Deprecated

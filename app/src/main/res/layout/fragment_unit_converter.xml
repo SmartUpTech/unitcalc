@@ -193,6 +193,7 @@
                     app:tabMinWidth="@dimen/converter_category_min_width"
                     app:tabPaddingStart="@dimen/converter_spacing"
                     app:tabPaddingEnd="@dimen/converter_spacing"
+                    app:tabPaddingBottom="@dimen/spacing_0dp"
                     app:tabTextAppearance="@style/ConverterCategoryText"
                     app:tabMode="scrollable"
                     app:tabGravity="start"

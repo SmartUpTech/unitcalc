@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="@dimen/finance_switch_height" android:height="@dimen/finance_switch_height"
+        android:top="@dimen/finance_switch_inset" android:bottom="@dimen/finance_switch_inset"
+        android:left="@dimen/finance_switch_inset" android:right="@dimen/finance_switch_inset">
+        <shape android:shape="oval">
+            <size android:width="@dimen/finance_switch_thumb" android:height="@dimen/finance_switch_thumb" />
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

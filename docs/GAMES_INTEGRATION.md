@@ -16,7 +16,7 @@ before that hash. The landing page is the same document without a hash; the web
 Back action navigates there. Changing the centralized entry hash requires no
 changes to Activities, Fragments, or bridge classes.
 
-The bottom bar is Calculate, Convert, Explore, Favourites, Play. Existing
+The bottom bar is Calculate, Convert, Explore, Play (favourites are at the top of Explore). Existing
 fragments retain the existing add/hide/show behavior and state. History remains
 available through its existing CalculatorCatalog drawer and Explore entries.
 Its destination ID is retained as a resource, and resume/restoration handles it
@@ -84,7 +84,7 @@ serialized off the UI thread. The native bridge validates the current date and
 round and rejects stale/duplicate completions. The website owns catalog-wide
 completion eligibility; Android does not duplicate the hosted catalog.
 
-There are no banner or unsolicited interstitial requests. App-open and rewarded
+There are no banner requests; the only interstitial is one per session on entering a Measure tool. App-open and rewarded
 requests use Google demo units in `BuildConfig.DEBUG`; release uses the app-open
 unit and the owner-provided rewarded unit in `strings.xml`. UMP refreshes from
 MainActivity on launch, all inventory checks `canRequestAds()`, and required

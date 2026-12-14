@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="finance_slider_track_height">4dp</dimen>
+    <dimen name="finance_slider_thumb_width">28dp</dimen>
+    <dimen name="finance_slider_thumb_height">16dp</dimen>
+    <dimen name="finance_slider_grip_width">1dp</dimen>
+    <dimen name="finance_slider_grip_spacing">4dp</dimen>
+    <dimen name="finance_slider_track_drop">5dp</dimen>
+    <dimen name="finance_result_gap">14dp</dimen>
+    <dimen name="finance_step_value_width">72dp</dimen>
+    <dimen name="finance_step_value_min_width">24dp</dimen>
+    <dimen name="finance_side_margin">14dp</dimen>
+    <dimen name="finance_row_overlap">18dp</dimen>
+    <dimen name="finance_row_overlap_dense">32dp</dimen>
+    <dimen name="finance_switch_width">36dp</dimen>
+    <dimen name="finance_switch_height">20dp</dimen>
+    <dimen name="finance_switch_thumb">16dp</dimen>
+    <dimen name="finance_switch_inset">2dp</dimen>
+    <dimen name="finance_action_radius">24dp</dimen>
+    <dimen name="finance_active_radius">10dp</dimen>
+    <dimen name="finance_proportion_height">5dp</dimen>
+    <dimen name="finance_chip_height">32dp</dimen>
+    <dimen name="finance_chip_radius">16dp</dimen>
+    <dimen name="finance_value_size">@dimen/h2</dimen>
+    <dimen name="finance_dialog_table_rows">288dp</dimen>
+    <dimen name="finance_dialog_max_width">420dp</dimen>
+    <dimen name="finance_dialog_margin">16dp</dimen>
+    <dimen name="finance_dialog_padding">16dp</dimen>
+    <dimen name="finance_dialog_gap">8dp</dimen>
+    <item name="finance_disabled_alpha" format="float" type="dimen">0.38</item>
+    <dimen name="finance_chart_axis_gap">4dp</dimen>
+    <dimen name="finance_donut_width">24dp</dimen>
+    <dimen name="finance_donut_max_size">200dp</dimen>
+    <dimen name="finance_chart_marker_radius">5dp</dimen>
+    <integer name="finance_chart_export_width">720</integer>
+    <integer name="finance_chart_export_height">960</integer>
+
+    <!-- Slider scales: minimum, then "step:upTo" segments. Typed values are never limited by these. -->
+    <string-array name="finance_scale_principal" translatable="false">
+        <item>10000</item><item>10000:1000000</item><item>100000:10000000</item>
+    </string-array>
+    <string-array name="finance_scale_monthly" translatable="false">
+        <item>500</item><item>500:10000</item><item>1000:50000</item><item>5000:100000</item>
+    </string-array>
+    <string-array name="finance_scale_emi_rate" translatable="false">
+        <item>1</item><item>0.1:20</item>
+    </string-array>
+    <string-array name="finance_scale_deposit_rate" translatable="false">
+        <item>1</item><item>0.1:12</item>
+    </string-array>
+    <string-array name="finance_scale_sip_rate" translatable="false">
+        <item>1</item><item>0.1:30</item>
+    </string-array>
+    <string-array name="finance_scale_emi_years" translatable="false">
+        <item>1</item><item>1:30</item>
+    </string-array>
+    <string-array name="finance_scale_fd_years" translatable="false">
+        <item>1</item><item>1:10</item>
+    </string-array>
+    <string-array name="finance_scale_rd_years" translatable="false">
+        <item>0.5</item><item>0.5:10</item>
+    </string-array>
+    <string-array name="finance_scale_sip_years" translatable="false">
+        <item>1</item><item>1:40</item>
+    </string-array>
+
+    <!-- Quick picks for the active field. -->
+    <string-array name="finance_chips_principal" translatable="false">
+        <item>100000</item><item>500000</item><item>1000000</item><item>2500000</item><item>5000000</item>
+    </string-array>
+    <string-array name="finance_chips_monthly" translatable="false">
+        <item>1000</item><item>5000</item><item>10000</item><item>25000</item><item>50000</item>
+    </string-array>
+    <string-array name="finance_chips_rate" translatable="false">
+        <item>6</item><item>8</item><item>10</item><item>12</item><item>15</item>
+    </string-array>
+    <string-array name="finance_chips_years" translatable="false">
+        <item>1</item><item>3</item><item>5</item><item>10</item><item>20</item>
+    </string-array>
+    <string-array name="finance_chips_step_percent" translatable="false">
+        <item>5</item><item>10</item><item>15</item><item>20</item><item>25</item>
+    </string-array>
+
+    <string name="finance_abbrev_thousand" translatable="false">K</string>
+    <string name="finance_abbrev_lakh" translatable="false">L</string>
+    <string name="finance_abbrev_crore" translatable="false">Cr</string>
+    <string name="finance_abbrev_million" translatable="false">M</string>
+    <string name="finance_abbrev_billion" translatable="false">B</string>
+    <string name="finance_compact_money" translatable="false">%1$s%2$s%3$s</string>
+    <string name="finance_dot_label" translatable="false">● %1$s</string>
+    <string name="finance_choice_mark" translatable="false">%1$s ▾</string>
+    <string name="finance_multiple" translatable="false">%1$s×</string>
+    <string name="finance_pair" translatable="false">%1$s %2$s · %3$s %4$s</string>
+    <string name="finance_legend" translatable="false">%1$s · %2$s · %3$s</string>
+
+    <style name="FinanceValueBox">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical|end</item>
+        <item name="android:minHeight">@dimen/converter_touch_target</item>
+        <item name="android:paddingStart">@dimen/converter_small_spacing</item>
+        <item name="android:paddingEnd">@dimen/converter_small_spacing</item>
+    </style>
+    <style name="FinanceValueInput" parent="EmiInput">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">@dimen/finance_value_size</item>
+        <item name="android:background">@null</item>
+        <item name="android:tag">content_primary</item>
+        <item name="android:gravity">end|center_vertical</item>
+        <item name="android:paddingStart">@dimen/converter_small_spacing</item>
+        <item name="android:paddingEnd">@dimen/converter_small_spacing</item>
+    </style>
+    <style name="FinanceAffix" parent="EmiText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:textSize">@dimen/tool_result_detail_size</item>
+        <item name="android:tag">content_secondary</item>
+        <item name="android:gravity">center_vertical|start</item>
+    </style>
+    <style name="FinanceTile" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">@dimen/converter_touch_target</item>
+        <item name="android:textSize">@dimen/graphy_value_text_size</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minWidth">@dimen/spacing_0dp</item>
+        <item name="android:insetTop">@dimen/spacing_0dp</item>
+        <item name="android:insetBottom">@dimen/spacing_0dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineSpacingExtra">@dimen/spacing_0dp</item>
+        <item name="cornerRadius">@dimen/finance_active_radius</item>
+    </style>
+    <style name="FinanceStatCaption" parent="ToolResultCaption">
+        <item name="android:textSize">@dimen/graphy_label_text_size</item>
+    </style>
+    <style name="FinanceStatValue" parent="EmiText">
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="FinanceAction" parent="AgeDateButton">
+        <item name="android:textSize">@dimen/graphy_value_text_size</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="iconGravity">textStart</item>
+        <item name="cornerRadius">@dimen/finance_action_radius</item>
+    </style>
+</resources>

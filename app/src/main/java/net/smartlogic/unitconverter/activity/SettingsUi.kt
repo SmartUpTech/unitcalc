@@ -121,7 +121,7 @@ private fun SettingsScreen(
     DisposableEffect(preferences) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (Appearance.isPreference(key) || key == net.smartlogic.unitconverter.helper.UsageAnalytics.ENABLED ||
-                key == Preferences.PREFS_STARTUP_SCREEN || choices.any { it.key == key } ||
+                key == Preferences.PREFS_PREFERRED_CURRENCY || key == Preferences.PREFS_STARTUP_SCREEN || choices.any { it.key == key } ||
                 key == Preferences.PREFS_KEY_SOUNDS || key == Preferences.PREFS_KEY_VIBRATION) {
                 revision++
             }
@@ -130,10 +130,16 @@ private fun SettingsScreen(
         onDispose { preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
     revision
+    var showUnits by rememberSaveable { mutableStateOf(false) }
     DisposableEffect(activity) {
         val listener = ThemeManager.Listener { WindowChrome.apply(activity) }
         ThemeManager.addListener(listener)
         onDispose { ThemeManager.removeListener(listener) }
+    }
+
+    if (showUnits) {
+        MeasureUnitsPage(preferences) { showUnits = false }
+        return
     }
 
     Scaffold(
@@ -164,9 +170,10 @@ private fun SettingsScreen(
                 .padding(bottom = spacing.lg),
         ) {
             SettingsSection(R.string.settings_section_general)
-            val startupLabels = arrayOf(stringResource(R.string.calculator),
-                stringResource(R.string.drawer_unit_converter), stringResource(R.string.startup_currency_converter))
-            val startupIds = listOf(CalculatorCatalog.ID_BASIC, CalculatorCatalog.ID_UNIT, CalculatorCatalog.ID_CURRENCY)
+            val startupEntries = CalculatorCatalog.getStartupEntries()
+            val lastUsed = stringResource(R.string.settings_startup_last_used)
+            val startupLabels = listOf(lastUsed) + startupEntries.map { CalculatorCatalog.displayTitle(context, it) }
+            val startupIds = listOf(Preferences.STARTUP_LAST_USED) + startupEntries.map { it.id }
             SettingsRow(stringResource(R.string.prefs_startup_screen),
                 value = startupLabels[startupIds.indexOf(preferences.startupScreen)],
                 onClick = { activeChoiceKey = Preferences.PREFS_STARTUP_SCREEN })
@@ -176,7 +183,7 @@ private fun SettingsScreen(
             SettingsDivider()
             SettingsSwitchRow(stringResource(R.string.prefs_key_vibration_title),
                 preferences.isKeyVibrationEnabled(), preferences::setKeyVibrationEnabled)
-
+            SettingsDivider()
             SettingsSection(R.string.settings_section_appearance)
             Text(stringResource(R.string.prefs_title_theme),
                 modifier = Modifier.padding(horizontal = spacing.lg, vertical = spacing.sm),
@@ -198,19 +205,9 @@ private fun SettingsScreen(
             SettingsRow(stringResource(R.string.appearance_reset),
                 onClick = { activeChoiceKey = "appearance_reset" })
 
-            SettingsSection(R.string.settings_section_number_format)
-            choices.forEachIndexed { index, choice ->
-                val value = preferences.preferences.getString(choice.key, stringResource(choice.defaultValue))
-                    ?: stringResource(choice.defaultValue)
-                SettingsRow(
-                    title = stringResource(choice.title),
-                    value = if (choice.key == Preferences.PREFS_NUMBER_OF_DECIMALS) value else null,
-                    summary = if (choice.key != Preferences.PREFS_NUMBER_OF_DECIMALS)
-                        separatorLabel(choice.key, value) else null,
-                    onClick = { activeChoiceKey = choice.key },
-                )
-                if (index < choices.lastIndex) SettingsDivider()
-            }
+            MeasureSettingsSection(preferences) { showUnits = true }
+
+            RegionalSettings(preferences, activity as androidx.fragment.app.FragmentActivity)
 
             SettingsSection(R.string.settings_section_rate_share)
             SettingsRow(stringResource(R.string.pref_rate_title), onClick = {
@@ -287,9 +284,10 @@ private fun SettingsScreen(
         )
     }
     if (activeChoiceKey == Preferences.PREFS_STARTUP_SCREEN) {
-        val ids = listOf(CalculatorCatalog.ID_BASIC, CalculatorCatalog.ID_UNIT, CalculatorCatalog.ID_CURRENCY)
-        val labels = arrayOf(stringResource(R.string.calculator),
-            stringResource(R.string.drawer_unit_converter), stringResource(R.string.startup_currency_converter))
+        val entries = CalculatorCatalog.getStartupEntries()
+        val ids = listOf(Preferences.STARTUP_LAST_USED) + entries.map { it.id }
+        val labels = (listOf(stringResource(R.string.settings_startup_last_used)) +
+            entries.map { CalculatorCatalog.displayTitle(context, it) }).toTypedArray()
         SettingsSelectionDialog(
             title = stringResource(R.string.prefs_startup_screen), values = labels,
             selected = labels[ids.indexOf(preferences.startupScreen)],
@@ -317,7 +315,7 @@ private fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsSection(title: Int) {
+internal fun SettingsSection(title: Int) {
     val spacing = GraphyThemeTokens.spacing
     Text(stringResource(title), modifier = Modifier.fillMaxWidth()
         .padding(start = spacing.lg, end = spacing.lg, top = spacing.lg, bottom = spacing.sm),
@@ -327,7 +325,7 @@ private fun SettingsSection(title: Int) {
 }
 
 @Composable
-private fun SettingsRow(title: String, value: String? = null, summary: String? = null,
+internal fun SettingsRow(title: String, value: String? = null, summary: String? = null,
     onClick: (() -> Unit)? = null) {
     val spacing = GraphyThemeTokens.spacing
     Row(
@@ -357,7 +355,7 @@ private fun SettingsRow(title: String, value: String? = null, summary: String? =
 }
 
 @Composable
-private fun SettingsSwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SettingsSwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     val spacing = GraphyThemeTokens.spacing
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = dimensionResource(R.dimen.converter_touch_target))
@@ -372,14 +370,14 @@ private fun SettingsSwitchRow(title: String, checked: Boolean, onChange: (Boolea
 }
 
 @Composable
-private fun SettingsDivider() {
+internal fun SettingsDivider() {
     val spacing = GraphyThemeTokens.spacing
     HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.lg),
         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
 }
 
 @Composable
-private fun SettingsSelectionDialog(
+internal fun SettingsSelectionDialog(
     title: String, values: Array<String>, selected: String?,
     onSelect: (String) -> Unit, onDismiss: () -> Unit,
     description: String? = null,

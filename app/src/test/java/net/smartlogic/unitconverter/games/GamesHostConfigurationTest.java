@@ -29,10 +29,10 @@ public class GamesHostConfigurationTest {
                 var theme = config.getJSONObject("theme");
                 assertEquals(hex(palette.background()), theme.getString("background"));
                 assertEquals(hex(palette.background()), theme.getString("surface"));
-                assertEquals(hex(palette.mainText()), theme.getString("primaryText"));
-                assertEquals(hex(palette.functions()), theme.getString("secondaryText"));
-                assertEquals(hex(palette.equal()), theme.getString("accent"));
-                assertEquals(hex(palette.functions()), theme.getString("divider"));
+                assertEquals(hex(palette.primaryContentColor()), theme.getString("primaryText"));
+                assertEquals(hex(palette.secondaryContentColor()), theme.getString("secondaryText"));
+                assertEquals(hex(palette.accentContentColor()), theme.getString("accent"));
+                assertEquals(hex(palette.secondaryContentColor()), theme.getString("divider"));
                 assertEquals(palette.isLightBackground() ? "light" : "dark", theme.getString("mode"));
                 assertEquals("2026-10-06", config.getJSONObject("completions").getString("future_game"));
                 assertEquals(config.getString("language"), config.getString("locale"));

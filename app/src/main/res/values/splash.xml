@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash background is light in both system modes, so these have no night variants. -->
+    <color name="splash_icon_mark">#FF000000</color>
+
+    <!-- Sizes fixed by the Android splash screen: icon without a background, and branding image. -->
+    <dimen name="splash_icon_size">288dp</dimen>
+    <dimen name="splash_branding_width">200dp</dimen>
+    <dimen name="splash_branding_height">80dp</dimen>
+</resources>

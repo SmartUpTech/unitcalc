@@ -25,6 +25,8 @@ public record CalculatorTheme(@NonNull String id, @StringRes int nameRes, int un
 
     public enum StatusTone { LOW, POSITIVE, CAUTION, WARNING, DANGER, CRITICAL }
 
+    private static final double MIN_STATUS_RANGE = 5.5d;
+
     /** Shared status ink retains its hue while meeting text contrast on every app palette. */
     @ColorInt public int statusContentColor(StatusTone tone) {
         int preferred = switch (tone) {
@@ -36,15 +38,27 @@ public record CalculatorTheme(@NonNull String id, @StringRes int nameRes, int un
             case CRITICAL -> ThemePalette.PALETTE_8228A8;
         };
         int endpoint = isLightBackground() ? ThemePalette.PALETTE_000000 : ThemePalette.PALETTE_FFFFFF;
+        // A mid-tone palette cannot reach 4.5 without washing every tone out to the same ink,
+        // so it uses the 3:1 level for large text and graphics and keeps the hues apart.
+        double target = ColorUtils.calculateContrast(endpoint, background) >= MIN_STATUS_RANGE ? 4.5d : 3d;
         for (int step = 0; step <= 20; step++) {
             int candidate = ColorUtils.blendARGB(preferred, endpoint, step / 20f);
-            if (ColorUtils.calculateContrast(candidate, background) >= 4.5d) return candidate;
+            if (ColorUtils.calculateContrast(candidate, background) >= target) return candidate;
         }
         return readableColor(preferred, background);
     }
 
     /** Foreground accent for equals, selected tabs, navigation and action text. */
     @ColorInt public int accentContentColor() { return readableColor(equal, background); }
+
+    /** Second ink of a two-part chart. Falls back to a paler accent where both roles look alike. */
+    @ColorInt public int secondSeriesColor() {
+        int accent = accentContentColor(), second = secondaryContentColor();
+        double apart = (androidx.core.graphics.ColorUtils.calculateLuminance(accent) + 0.05)
+                / (androidx.core.graphics.ColorUtils.calculateLuminance(second) + 0.05);
+        if (Math.max(apart, 1 / apart) >= 1.5) return second;
+        return androidx.core.graphics.ColorUtils.blendARGB(background | 0xFF000000, accent, 0.55f);
+    }
 
     /** Content on an accent-filled segment, button or result. */
     @ColorInt public int onAccentColor() { return readableColor(background, accentContentColor()); }
