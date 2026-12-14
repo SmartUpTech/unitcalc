@@ -129,6 +129,10 @@
             android:exported="false"
             android:name="net.smartlogic.unitconverter.measure.guide.GuideActivity"
             android:parentActivityName="net.smartlogic.unitconverter.activity.MainActivity" />
+        <activity
+            android:exported="false"
+            android:name="net.smartlogic.unitconverter.measure.projects.ProjectsActivity"
+            android:parentActivityName="net.smartlogic.unitconverter.activity.MainActivity" />
     </application>
 
 </manifest>
