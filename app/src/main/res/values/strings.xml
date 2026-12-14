@@ -456,7 +456,7 @@
 
     <!-- AdMob Real Ads -->
     <string name="am_banner_ad_unit" translatable="false">XX</string>
-    <string name="am_interstitial_ad_unit" translatable="false">XX</string>
+    <string name="am_interstitial_ad_unit" translatable="false">ca-app-pub-9684723354540179/7372398879</string>
     <string name="am_rewarded_ad_unit" translatable="false">ca-app-pub-9684723354540179/3894533962</string>
     <string name="am_app_open_ad_unit" translatable="false">ca-app-pub-9684723354540179/9180938172</string>
 
