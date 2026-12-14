@@ -20,7 +20,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static void executeHistoryWork(Runnable task) { HISTORY_IO.execute(task); }
 
     private static final String DATABASE_NAME = "UnitCalc.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
 
     private static final String TABLE_HISTORY = "calculation_history";
     private static final String COLUMN_PAYLOAD = "payload";
@@ -45,6 +45,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COLUMN_PAYLOAD + " TEXT"
                 + ")";
         db.execSQL(createHistoryTable);
+        net.smartlogic.unitconverter.measure.projects.ProjectStore.createTables(db);
     }
 
     @Override
@@ -57,6 +58,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     + " TEXT DEFAULT '" + CalculatorCatalog.ID_BASIC + "'");
         }
         if (oldVersion < 4) db.execSQL("ALTER TABLE " + TABLE_HISTORY + " ADD COLUMN " + COLUMN_PAYLOAD + " TEXT");
+        if (oldVersion < 5) net.smartlogic.unitconverter.measure.projects.ProjectStore.createTables(db);
     }
 
     public void addHistory(@NonNull String expression, @NonNull String result, @NonNull String calculatorId) {

@@ -17,7 +17,7 @@ public class CalculatorCatalogTest {
     public void drawerSections_groupConvertersUnderSingleCategory() {
         List<CalculatorCatalog.Section> sections = CalculatorCatalog.getSections();
 
-        assertEquals(5, sections.size());
+        assertEquals(6, sections.size()); // Measure sits before General.
         assertEquals(R.string.drawer_section_calculators, sections.get(0).titleRes);
         assertEquals(2, sections.get(0).entries.size());
         assertEquals(CalculatorCatalog.ID_BASIC, sections.get(0).entries.get(0).id);
@@ -41,7 +41,8 @@ public class CalculatorCatalogTest {
         assertEquals(CalculatorCatalog.ID_TIMER, sections.get(3).entries.get(3).id);
         assertEquals(CalculatorCatalog.ID_BMI, sections.get(3).entries.get(1).id);
         assertEquals(CalculatorCatalog.Destination.BMI_CALCULATOR, sections.get(3).entries.get(1).destination);
-        assertEquals(R.string.drawer_section_general, sections.get(4).titleRes);
+        assertEquals(R.string.drawer_section_measure, sections.get(4).titleRes);
+        assertEquals(R.string.drawer_section_general, sections.get(5).titleRes);
 
         CalculatorCatalog.Section converterSection = sections.get(1);
         assertEquals(2, converterSection.entries.size());

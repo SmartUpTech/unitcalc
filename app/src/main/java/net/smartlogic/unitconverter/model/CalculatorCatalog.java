@@ -59,7 +59,8 @@ public final class CalculatorCatalog {
         SIP_CALCULATOR,
         RATE_APP,
         SHARE_APP,
-        MEASURE_TOOL
+        MEASURE_TOOL,
+        MEASURE_PROJECTS
     }
 
     public static final class Entry {
@@ -220,6 +221,8 @@ public final class CalculatorCatalog {
                 Destination.MEASURE_TOOL, -1)));
         measure.add(register(entry(ID_FRACTIONS, R.string.measure_tool_fractions, R.drawable.ic_measure_fractions,
                 Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry("measure_projects", R.string.projects_title, R.drawable.ic_history,
+                Destination.MEASURE_PROJECTS, -1)));
         SECTIONS.add(SECTIONS.size() - 1, new Section(R.string.drawer_section_measure, measure));
     }
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="projects_search" type="id" />
+    <color name="measure_report_paper">#FFFFFFFF</color>
+    <color name="measure_report_ink">#FF1F1F1F</color>
+    <color name="measure_report_muted">#FF666666</color>
+    <string name="projects_title">Projects</string>
+    <string name="projects_new">New project</string>
+    <string name="projects_name">Project name</string>
+    <string name="projects_search_hint">Search projects</string>
+    <string name="projects_empty">No projects yet. Create one, or use Save to project in a measure tool.</string>
+    <string name="projects_no_match">No project matches</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="one">%d measurement</item>
+        <item quantity="other">%d measurements</item>
+    </plurals>
+    <string name="project_rename">Rename project</string>
+    <string name="project_delete">Delete project</string>
+    <string name="project_deleted">Project deleted</string>
+    <string name="project_item_delete">Delete %1$s</string>
+    <string name="project_item_deleted">Measurement deleted</string>
+    <string name="project_note">Note</string>
+    <string name="project_note_hint">Tap to add a note</string>
+    <string name="project_measurements">Measurements</string>
+    <string name="project_no_measurements">No measurements yet. Use Save to project in a measure tool.</string>
+    <string name="project_item_detail">Confidence %1$s · %2$s</string>
+    <string name="project_tier_calibrated">calibrated</string>
+    <string name="project_tier_uncalibrated">uncalibrated</string>
+    <string name="project_tier_exact">exact</string>
+    <string name="project_save">Save to project</string>
+    <string name="project_save_title">Save %1$s to</string>
+    <string name="project_saved">Saved to %1$s</string>
+    <string name="project_nothing_to_save">Hold a reading or finish a calculation first</string>
+    <string name="project_error">That did not work. Try again.</string>
+    <string name="export_title">Export and share</string>
+    <string name="export_pdf">Save PDF</string>
+    <string name="export_image">Save image</string>
+    <string name="export_share">Share PDF</string>
+    <string name="export_notes">Include notes</string>
+    <string name="export_accuracy">Include accuracy details</string>
+    <string name="export_saved">Exported</string>
+    <string name="export_date">Exported %1$s</string>
+</resources>

@@ -25,6 +25,7 @@ import net.smartlogic.unitconverter.theme.ThemeManager;
  * {@link #onActiveChanged(boolean)}.
  */
 public abstract class MeasureFragment extends Fragment {
+    private final long openedAt = System.currentTimeMillis();
     private boolean active;
     private CalculationHistoryItem pendingRestore;
     private final ThemeManager.Listener themeListener = theme -> {
@@ -40,6 +41,11 @@ public abstract class MeasureFragment extends Fragment {
     @StringRes public abstract int helpRes();
 
     public void reset() {
+    }
+
+    /** Overflow action shared by every tool: stores the newest reading taken in this session. */
+    public final void saveToProject() {
+        net.smartlogic.unitconverter.measure.projects.SaveToProject.show(requireActivity(), toolId(), openedAt);
     }
 
     /** Return true when Back was consumed inside the tool. */

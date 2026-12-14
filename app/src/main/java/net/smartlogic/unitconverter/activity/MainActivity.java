@@ -300,6 +300,9 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             case MEASURE_TOOL:
                 selectTab(MeasureTools.viewIdFor(entry.id));
                 break;
+            case MEASURE_PROJECTS:
+                startActivity(net.smartlogic.unitconverter.measure.projects.ProjectsActivity.list(this));
+                break;
             case RATE_APP:
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.url_app_link))));
                 break;
@@ -918,6 +921,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                     item.setTitle(R.string.measure_reset);
                 }
                 if (item.getItemId() == R.id.menu_measure_help) item.setVisible(measure.helpRes() != 0);
+                if (item.getItemId() == R.id.menu_save_to_project) item.setVisible(true);
             }
             if (item.getItemId() == R.id.menu_clear_history) item.setEnabled(history && ((HistoryFragment) activeFragment).hasHistory());
             if (item.getIcon() != null) item.getIcon().setTint(ThemeManager.get().primaryContentColor());
@@ -966,6 +970,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         }
         if (id == R.id.menu_bmi_reset && activeFragment instanceof PercentageCalculatorFragment percentage) {
             percentage.reset();
+            return true;
+        }
+        if (id == R.id.menu_save_to_project && activeFragment instanceof MeasureFragment measure) {
+            measure.saveToProject();
             return true;
         }
         if (id == R.id.menu_bmi_reset && activeFragment instanceof MeasureFragment measure) {
