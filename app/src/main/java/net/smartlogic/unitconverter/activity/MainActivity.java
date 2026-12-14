@@ -48,6 +48,8 @@ import net.smartlogic.unitconverter.calculator.tools.age.AgeCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.bmi.BmiCalculatorFragment;
 import net.smartlogic.unitconverter.measure.MeasureTools;
 import net.smartlogic.unitconverter.measure.common.MeasureFragment;
+import net.smartlogic.unitconverter.measure.guide.GuideActivity;
+import net.smartlogic.unitconverter.measure.guide.GuideContent;
 import net.smartlogic.unitconverter.calculator.finance.emi.EmiCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.fuel.FuelEfficiencyCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.percentage.PercentageCalculatorFragment;
@@ -165,8 +167,9 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         PreferenceManager.setDefaultValues(this, R.xml.root_preferences, true);
         Preferences.getInstance(this).getPreferences().registerOnSharedPreferenceChangeListener(this);
 
+        // Resolved before fragments restore, which records the last used tool.
+        String startupScreen = Preferences.getInstance(this).getStartupTarget();
         if (savedInstanceState == null) {
-            String startupScreen = Preferences.getInstance(this).getStartupScreen();
             AppConst.CURRENT_TAG = (CalculatorCatalog.ID_UNIT.equals(startupScreen) || CalculatorCatalog.ID_CURRENCY.equals(startupScreen))
                     ? AppConst.TAG_CONVERTER : AppConst.TAG_CALC;
             AppConst.CONVERTER_TAB = CalculatorCatalog.ID_CURRENCY.equals(startupScreen)
@@ -181,7 +184,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         if (shouldOpenTimer(getIntent())) {
             showTimerScreen();
         } else if (savedInstanceState == null) {
-            navigateToEntry(CalculatorCatalog.getById(Preferences.getInstance(this).getStartupScreen()));
+            navigateToEntry(CalculatorCatalog.getById(startupScreen));
         }
     }
 
@@ -192,7 +195,12 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         if (shouldOpenTimer(intent)) {
             showTimerScreen();
         }
+        // Applied in onPostResume, when fragment transactions are allowed again.
+        pendingToolId = intent.getStringExtra(EXTRA_OPEN_TOOL);
     }
+
+    public static final String EXTRA_OPEN_TOOL = "open_tool";
+    private String pendingToolId;
 
     public boolean isTimerScreenVisible() { return timerVisible; }
 
@@ -820,6 +828,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         } else if (activeFragment instanceof ConverterFragment) {
             activeCalculatorId = ((ConverterFragment) activeFragment).getActiveCatalogId();
         }
+        if (activeCalculatorId != null) {
+            Preferences.getInstance(this).setLastUsedTool(activeCalculatorId.startsWith("unit:")
+                    ? CalculatorCatalog.ID_UNIT : activeCalculatorId);
+        }
     }
 
     private void showTimerScreen() {
@@ -961,6 +973,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             return true;
         }
         if (id == R.id.menu_measure_help && activeFragment instanceof MeasureFragment measure) {
+            if (GuideContent.indexOf(measure.toolId()) >= 0) {
+                startActivity(GuideActivity.forTool(this, measure.toolId()));
+                return true;
+            }
             var dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle(R.string.measure_help).setMessage(measure.helpRes())
                     .setPositiveButton(android.R.string.ok, null).show();
@@ -1038,6 +1054,11 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         refreshActiveCalculatorId();
         updateFavoriteMenuItem();
         super.onPostResume();
+        if (pendingToolId != null) {
+            CalculatorCatalog.Entry pending = CalculatorCatalog.getById(pendingToolId);
+            pendingToolId = null;
+            if (pending != null) navigateToEntry(pending);
+        }
     }
 
     @Override protected void onSaveInstanceState(@NonNull Bundle outState) {

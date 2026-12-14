@@ -114,6 +114,10 @@
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/emi_report_paths" />
         </provider>
+        <activity
+            android:exported="false"
+            android:name="net.smartlogic.unitconverter.measure.guide.GuideActivity"
+            android:parentActivityName="net.smartlogic.unitconverter.activity.MainActivity" />
     </application>
 
 </manifest>

@@ -16,14 +16,38 @@ public class Preferences {
 
     public static final String PREFS_STARTUP_SCREEN = "startup_screen";
 
+    /** Start-up choice meaning "reopen the tool used last"; not a catalog id. */
+    public static final String STARTUP_LAST_USED = "last_used";
+    private static final String PREFS_LAST_USED_TOOL = "last_used_tool";
+
+    public void setLastUsedTool(String id) {
+        if (net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(id)) {
+            mPrefs.edit().putString(PREFS_LAST_USED_TOOL, id).apply();
+        }
+    }
+
+    /** Catalog id to open on launch: the choice itself, or the last used tool it points to. */
+    public String getStartupTarget() {
+        String choice = getStartupScreen();
+        if (!STARTUP_LAST_USED.equals(choice)) return choice;
+        String last = mPrefs.getString(PREFS_LAST_USED_TOOL, null);
+        return last != null && net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(last)
+                ? last : net.smartlogic.unitconverter.model.CalculatorCatalog.ID_BASIC;
+    }
+
+    public void setMeasureKeepScreenOn(boolean on) {
+        mPrefs.edit().putBoolean(PREFS_MEASURE_KEEP_SCREEN_ON, on).apply();
+    }
+
     public String getStartupScreen() {
         Object value = mPrefs.getAll().get(PREFS_STARTUP_SCREEN);
+        if (STARTUP_LAST_USED.equals(value)) return STARTUP_LAST_USED;
         if (value instanceof String && net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId((String) value)) return (String) value;
         return net.smartlogic.unitconverter.model.CalculatorCatalog.ID_BASIC;
     }
 
     public void setStartupScreen(String screen) {
-        if (net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(screen)) {
+        if (STARTUP_LAST_USED.equals(screen) || net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(screen)) {
             mPrefs.edit().putString(PREFS_STARTUP_SCREEN, screen).apply();
         }
     }
