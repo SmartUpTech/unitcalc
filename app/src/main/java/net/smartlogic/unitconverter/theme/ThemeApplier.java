@@ -27,7 +27,8 @@ public final class ThemeApplier {
     private static final int[] NUMBER_IDS = {
             R.id.zero, R.id.one, R.id.two, R.id.three, R.id.four,
             R.id.five, R.id.six, R.id.seven, R.id.eight, R.id.nine,
-            R.id.dot, R.id.double_zero
+            R.id.dot, R.id.double_zero,
+            R.id.measure_key_fraction, R.id.measure_key_feet, R.id.measure_key_inches, R.id.measure_key_space
     };
     private static final int[] FUNCTION_IDS = {
             R.id.power, R.id.sqrt, R.id.parenthesis_open, R.id.parenthesis_close,

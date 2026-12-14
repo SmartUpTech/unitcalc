@@ -114,7 +114,7 @@ public final class SoundMeterFragment extends SensorToolFragment implements Soun
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", requireContext().getPackageName(), null))));
             } else {
-                action(0, R.string.measure_allow_microphone, R.drawable.ic_theme_check,
+                action(0, R.string.measure_allow_microphone, 0,
                         () -> permission.launch(Manifest.permission.RECORD_AUDIO));
             }
             action(1, R.string.measure_not_now, 0,
