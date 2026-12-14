@@ -59,6 +59,10 @@
     <string name="explore_search_hint">Search calculators</string>
     <string name="no_favorites">No favorites yet</string>
     <string name="toggle_favorite">Toggle favorite</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="move_favorite_earlier">Move earlier</string>
+    <string name="move_favorite_later">Move later</string>
     <string name="nav_open_drawer">Open navigation menu</string>
     <string name="drawer_section_calculators">Calculators</string>
     <string name="drawer_section_converter">Converter</string>

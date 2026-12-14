@@ -816,6 +816,10 @@
     <string name="games_save_error">Nie udało się zapisać wyniku. Spróbuj ponownie.</string>
     <string name="explore_search_hint">Szukaj kalkulatorów</string>
     <string name="toggle_favorite">Dodaj lub usuń z ulubionych</string>
+    <string name="add_to_favorites">Dodaj do ulubionych</string>
+    <string name="remove_from_favorites">Usuń z ulubionych</string>
+    <string name="move_favorite_earlier">Przesuń wcześniej</string>
+    <string name="move_favorite_later">Przesuń później</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Pokaż Graphy</string>
     <string name="hide_graphy">Ukryj Graphy</string>

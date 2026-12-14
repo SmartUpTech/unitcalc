@@ -823,6 +823,10 @@
     <string name="games_save_error">Не удалось сохранить результат. Повторите попытку.</string>
     <string name="explore_search_hint">Поиск калькуляторов</string>
     <string name="toggle_favorite">Добавить в избранное или убрать</string>
+    <string name="add_to_favorites">Добавить в избранное</string>
+    <string name="remove_from_favorites">Удалить из избранного</string>
+    <string name="move_favorite_earlier">Переместить раньше</string>
+    <string name="move_favorite_later">Переместить позже</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Показать Graphy</string>
     <string name="hide_graphy">Скрыть Graphy</string>

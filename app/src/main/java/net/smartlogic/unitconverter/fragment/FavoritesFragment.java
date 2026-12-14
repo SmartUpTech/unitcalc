@@ -19,9 +19,7 @@ import net.smartlogic.unitconverter.helper.FavoritesRepository;
 import net.smartlogic.unitconverter.model.CalculatorCatalog;
 import net.smartlogic.unitconverter.theme.ThemeApplier;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 public class FavoritesFragment extends Fragment {
 
@@ -80,13 +78,7 @@ public class FavoritesFragment extends Fragment {
 
     private void loadFavorites() {
         FavoritesRepository favoritesRepository = FavoritesRepository.getInstance(requireContext());
-        Set<String> favoriteIds = favoritesRepository.getFavoriteIds();
-        List<CalculatorCatalog.Entry> favorites = new ArrayList<>();
-        for (CalculatorCatalog.Entry entry : CalculatorCatalog.getFavoriteEligibleEntries()) {
-            if (favoriteIds.contains(entry.id)) {
-                favorites.add(entry);
-            }
-        }
+        List<CalculatorCatalog.Entry> favorites = favoritesRepository.getFavorites();
         adapter.submit(favorites);
         emptyView.setVisibility(favorites.isEmpty() ? View.VISIBLE : View.GONE);
     }

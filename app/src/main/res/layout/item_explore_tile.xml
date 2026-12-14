@@ -33,4 +33,14 @@
             android:textColor="@color/screen_result_text"
             android:textSize="12sp" />
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/explore_tile_favorite"
+        android:layout_width="@dimen/explore_tile_badge"
+        android:layout_height="@dimen/explore_tile_badge"
+        android:layout_gravity="top|end"
+        android:layout_margin="@dimen/explore_tile_gap"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_favorite"
+        android:tag="content_accent" />
 </FrameLayout>

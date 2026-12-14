@@ -816,6 +816,10 @@
     <string name="games_save_error">Je resultaat opslaan is mislukt. Probeer opnieuw.</string>
     <string name="explore_search_hint">Rekenmachines zoeken</string>
     <string name="toggle_favorite">Aan favorieten toevoegen of verwijderen</string>
+    <string name="add_to_favorites">Toevoegen aan favorieten</string>
+    <string name="remove_from_favorites">Verwijderen uit favorieten</string>
+    <string name="move_favorite_earlier">Eerder plaatsen</string>
+    <string name="move_favorite_later">Later plaatsen</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Graphy tonen</string>
     <string name="hide_graphy">Graphy verbergen</string>

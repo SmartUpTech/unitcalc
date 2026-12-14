@@ -1,13 +1,11 @@
 package net.smartlogic.unitconverter.adapter;
 
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -78,23 +76,26 @@ public class CalculatorCatalogAdapter extends RecyclerView.Adapter<CalculatorCat
             holder.favorite.setContentDescription(holder.itemView.getContext().getString(R.string.history_metadata,
                     holder.itemView.getContext().getString(R.string.toggle_favorite), title));
             holder.favorite.setOnClickListener(v -> {
-                if (!favoritesRepository.isFavorite(entry.id) && favoritesRepository.isFull()) {
-                    Context context = v.getContext();
-                    Toast.makeText(context, context.getString(R.string.explore_favorites_full,
-                            FavoritesRepository.MAX_FAVORITES), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                boolean next = favoritesRepository.toggleFavorite(entry.id);
-                int row = holder.getBindingAdapterPosition();
-                if (row != RecyclerView.NO_POSITION) notifyItemChanged(row);
-                listener.onFavoriteToggled(entry, next);
+                if (favoritesRepository.toggleFromUser(v.getContext(), entry.id)) onToggled(holder, entry);
+            });
+            holder.itemView.setOnLongClickListener(v -> {
+                FavoriteMenu.show(holder.favorite, favoritesRepository, entry, () -> onToggled(holder, entry));
+                return true;
             });
         } else {
             holder.favorite.setVisibility(View.GONE);
             holder.favorite.setOnClickListener(null);
+            holder.itemView.setOnLongClickListener(null);
+            holder.itemView.setLongClickable(false);
         }
 
         holder.itemView.setOnClickListener(v -> listener.onEntryClick(entry));
+    }
+
+    private void onToggled(@NonNull Holder holder, @NonNull CalculatorCatalog.Entry entry) {
+        int row = holder.getBindingAdapterPosition();
+        if (row != RecyclerView.NO_POSITION) notifyItemChanged(row);
+        listener.onFavoriteToggled(entry, favoritesRepository.isFavorite(entry.id));
     }
 
     @Override

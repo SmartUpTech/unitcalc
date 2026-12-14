@@ -825,6 +825,10 @@
     <string name="games_save_error">Dein Ergebnis konnte nicht gespeichert werden. Versuche es erneut.</string>
     <string name="explore_search_hint">Rechner suchen</string>
     <string name="toggle_favorite">Favoritenstatus ändern</string>
+    <string name="add_to_favorites">Zu Favoriten hinzufügen</string>
+    <string name="remove_from_favorites">Aus Favoriten entfernen</string>
+    <string name="move_favorite_earlier">Nach vorne verschieben</string>
+    <string name="move_favorite_later">Nach hinten verschieben</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Graphy anzeigen</string>
     <string name="hide_graphy">Graphy ausblenden</string>

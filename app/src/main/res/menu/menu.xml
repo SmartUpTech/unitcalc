@@ -3,6 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/menu_measure_help" android:icon="@drawable/ic_measure_help"
         android:title="@string/measure_help" android:visible="false" app:showAsAction="always" />
+    <!-- MainActivity picks the icon and label, and moves it to the overflow when the bar is full. -->
+    <item android:id="@+id/menu_favorite" android:icon="@drawable/ic_favorite_border"
+        android:title="@string/add_to_favorites" android:visible="false" app:showAsAction="always" />
     <item android:id="@+id/menu_history"
         android:icon="@drawable/ic_history" android:title="@string/history"
         app:showAsAction="always" />
@@ -13,14 +16,6 @@
     <item android:id="@+id/menu_games_privacy"
         android:title="@string/games_privacy_options"
         android:visible="false" app:showAsAction="never" />
-    <item
-        android:id="@+id/menu_favorite"
-        android:icon="@drawable/ic_favorite"
-        android:orderInCategory="10"
-        android:title="@string/toggle_favorite"
-        android:visible="false"
-        app:showAsAction="ifRoom" />
-
     <item
         android:id="@+id/menu_settings"
         android:visible="false"

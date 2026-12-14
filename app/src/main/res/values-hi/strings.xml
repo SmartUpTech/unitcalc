@@ -801,6 +801,10 @@
     <string name="games_save_error">आपका स्कोर सेव नहीं हुआ। फिर कोशिश करें।</string>
     <string name="explore_search_hint">कैलकुलेटर खोजें</string>
     <string name="toggle_favorite">पसंदीदा में जोड़ें या हटाएँ</string>
+    <string name="add_to_favorites">पसंदीदा में जोड़ें</string>
+    <string name="remove_from_favorites">पसंदीदा से हटाएँ</string>
+    <string name="move_favorite_earlier">पहले ले जाएँ</string>
+    <string name="move_favorite_later">बाद में ले जाएँ</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Graphy दिखाएँ</string>
     <string name="hide_graphy">Graphy छिपाएँ</string>
