@@ -28,6 +28,52 @@ public class Preferences {
         }
     }
 
+    public static final String PREFS_MEASURE_UNIT_LENGTH = "measure_unit_length";
+    public static final String PREFS_MEASURE_UNIT_DISTANCE = "measure_unit_distance";
+    public static final String PREFS_MEASURE_UNIT_AREA = "measure_unit_area";
+    public static final String PREFS_MEASURE_UNIT_VOLUME = "measure_unit_volume";
+    public static final String PREFS_MEASURE_UNIT_ANGLE = "measure_unit_angle";
+    public static final String PREFS_MEASURE_UNIT_SOUND = "measure_unit_sound";
+    public static final String PREFS_MEASURE_KEEP_SCREEN_ON = "measure_keep_screen_on";
+    private static final String PREFS_CALIB_LEVEL_X = "calib_level_offset_x";
+    private static final String PREFS_CALIB_LEVEL_Y = "calib_level_offset_y";
+    private static final String PREFS_CALIB_LEVEL_DATE = "calib_level_date";
+
+    /** Stored unit symbol for one of the PREFS_MEASURE_UNIT_* keys; metric unless the region is imperial. */
+    public String getMeasureUnit(String key) {
+        boolean imperial = java.util.Arrays.asList("US", "GB", "LR", "MM")
+                .contains(java.util.Locale.getDefault().getCountry());
+        String fallback = switch (key) {
+            case PREFS_MEASURE_UNIT_LENGTH -> imperial ? "ft" : "m";
+            case PREFS_MEASURE_UNIT_DISTANCE -> imperial ? "mi" : "km";
+            case PREFS_MEASURE_UNIT_AREA -> imperial ? "ft²" : "m²";
+            case PREFS_MEASURE_UNIT_VOLUME -> imperial ? "ft³" : "m³";
+            case PREFS_MEASURE_UNIT_SOUND -> "dB(A)";
+            default -> "°";
+        };
+        return mPrefs.getString(key, fallback);
+    }
+
+    public void setMeasureUnit(String key, String unit) {
+        mPrefs.edit().putString(key, unit).apply();
+    }
+
+    public boolean isMeasureKeepScreenOn() {
+        return mPrefs.getBoolean(PREFS_MEASURE_KEEP_SCREEN_ON, true);
+    }
+
+    public float getLevelOffsetX() { return mPrefs.getFloat(PREFS_CALIB_LEVEL_X, 0f); }
+
+    public float getLevelOffsetY() { return mPrefs.getFloat(PREFS_CALIB_LEVEL_Y, 0f); }
+
+    /** Epoch milliseconds of the last saved flip test, or 0 if none. */
+    public long getLevelCalibrationDate() { return mPrefs.getLong(PREFS_CALIB_LEVEL_DATE, 0L); }
+
+    public void setLevelCalibration(float offsetX, float offsetY, long date) {
+        mPrefs.edit().putFloat(PREFS_CALIB_LEVEL_X, offsetX).putFloat(PREFS_CALIB_LEVEL_Y, offsetY)
+                .putLong(PREFS_CALIB_LEVEL_DATE, date).apply();
+    }
+
     public static final String PREFS_SELECTED_THEME = "selected_theme";
     public static final String PREFS_THEME_EXPIRY_PREFIX = "theme_expiry_";
     public static final String PREFS_PENDING_REWARDED_THEME = "pending_rewarded_theme";

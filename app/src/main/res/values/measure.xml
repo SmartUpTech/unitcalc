@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="measure_level" type="id" />
+    <item name="measure_inclinometer" type="id" />
+    <item name="measure_protractor" type="id" />
+    <item name="measure_compass" type="id" />
+    <item name="measure_volume" type="id" />
+    <item name="measure_pythagoras" type="id" />
+    <item name="measure_shapes" type="id" />
+    <item name="measure_fractions" type="id" />
+
+    <string name="drawer_section_measure">Measure</string>
+    <string name="measure_tool_level">Bubble level</string>
+    <string name="measure_tool_inclinometer">Inclinometer</string>
+    <string name="measure_tool_protractor">Protractor</string>
+    <string name="measure_tool_compass">Compass</string>
+    <string name="measure_tool_volume">Volume</string>
+    <string name="measure_tool_pythagoras">Pythagoras</string>
+    <string name="measure_tool_shapes">Shapes</string>
+    <string name="measure_tool_fractions">Fractions</string>
+    <string name="measure_help">How to use</string>
+    <string name="measure_reset">Reset</string>
+    <string name="measure_saved">Saved to history</string>
+</resources>

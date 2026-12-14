@@ -29,6 +29,14 @@ public final class CalculatorCatalog {
     public static final String ID_BMI = "bmi_calculator";
     public static final String ID_FUEL_EFFICIENCY = "fuel_efficiency_calculator";
     public static final String ID_PERCENTAGE = "percentage_calculator";
+    public static final String ID_LEVEL = "bubble_level";
+    public static final String ID_INCLINOMETER = "inclinometer";
+    public static final String ID_PROTRACTOR = "protractor";
+    public static final String ID_COMPASS = "compass";
+    public static final String ID_MEASURE_VOLUME = "measure_volume";
+    public static final String ID_PYTHAGORAS = "pythagoras";
+    public static final String ID_SHAPES = "shapes";
+    public static final String ID_FRACTIONS = "fractions";
     private static final String UNIT_PREFIX = "unit:";
 
     public enum Destination {
@@ -50,7 +58,8 @@ public final class CalculatorCatalog {
         RD_CALCULATOR,
         SIP_CALCULATOR,
         RATE_APP,
-        SHARE_APP
+        SHARE_APP,
+        MEASURE_TOOL
     }
 
     public static final class Entry {
@@ -83,7 +92,8 @@ public final class CalculatorCatalog {
                     || destination == Destination.EMI_CALCULATOR
                     || destination == Destination.FD_CALCULATOR
                     || destination == Destination.RD_CALCULATOR
-                    || destination == Destination.SIP_CALCULATOR;
+                    || destination == Destination.SIP_CALCULATOR
+                    || destination == Destination.MEASURE_TOOL;
         }
 
         public boolean isTool() {
@@ -91,7 +101,7 @@ public final class CalculatorCatalog {
                 case BASIC_CALCULATOR, UNIT_CONVERTER, UNIT_CATEGORY, CURRENCY, TIMER,
                         AGE_CALCULATOR, BMI_CALCULATOR, FUEL_EFFICIENCY_CALCULATOR,
                         PERCENTAGE_CALCULATOR, EMI_CALCULATOR, FD_CALCULATOR,
-                        RD_CALCULATOR, SIP_CALCULATOR -> true;
+                        RD_CALCULATOR, SIP_CALCULATOR, MEASURE_TOOL -> true;
                 default -> false;
             };
         }
@@ -192,6 +202,25 @@ public final class CalculatorCatalog {
         // Append after existing menu IDs so stored favorites remain stable.
         SECTIONS.get(0).entries.add(register(entry(ID_PERCENTAGE, R.string.percentage_calculator,
                 R.drawable.ic_percentage, Destination.PERCENTAGE_CALCULATOR, -1)));
+        // Measure tools are appended last for the same reason; General stays the final section.
+        List<Entry> measure = new ArrayList<>();
+        measure.add(register(entry(ID_LEVEL, R.string.measure_tool_level, R.drawable.ic_measure_level,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_INCLINOMETER, R.string.measure_tool_inclinometer, R.drawable.ic_measure_inclinometer,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_PROTRACTOR, R.string.measure_tool_protractor, R.drawable.ic_measure_protractor,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_COMPASS, R.string.measure_tool_compass, R.drawable.ic_measure_compass,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_MEASURE_VOLUME, R.string.measure_tool_volume, R.drawable.ic_measure_volume,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_PYTHAGORAS, R.string.measure_tool_pythagoras, R.drawable.ic_measure_pythagoras,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_SHAPES, R.string.measure_tool_shapes, R.drawable.ic_measure_shapes,
+                Destination.MEASURE_TOOL, -1)));
+        measure.add(register(entry(ID_FRACTIONS, R.string.measure_tool_fractions, R.drawable.ic_measure_fractions,
+                Destination.MEASURE_TOOL, -1)));
+        SECTIONS.add(SECTIONS.size() - 1, new Section(R.string.drawer_section_measure, measure));
     }
 
     private CalculatorCatalog() {
@@ -250,6 +279,11 @@ public final class CalculatorCatalog {
             }
         }
         return null;
+    }
+
+    public static boolean isMeasureId(String id) {
+        Entry entry = BY_ID.get(id);
+        return entry != null && entry.destination == Destination.MEASURE_TOOL;
     }
 
     @NonNull
