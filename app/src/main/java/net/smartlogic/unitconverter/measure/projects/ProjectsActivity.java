@@ -1,5 +1,7 @@
 package net.smartlogic.unitconverter.measure.projects;
 
+import androidx.appcompat.widget.AppCompatCheckBox;
+import androidx.core.widget.CompoundButtonCompat;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
@@ -25,7 +27,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.snackbar.Snackbar;
 
 import net.smartlogic.unitconverter.R;
@@ -295,9 +296,14 @@ public class ProjectsActivity extends MeasurePageActivity {
         sheet.show();
     }
 
-    private MaterialSwitch toggle(int label, boolean checked, java.util.function.Consumer<Boolean> change) {
-        MaterialSwitch view = new MaterialSwitch(this);
+    /** A check box draws correctly under this activity theme; a Material switch does not. */
+    private AppCompatCheckBox toggle(int label, boolean checked, java.util.function.Consumer<Boolean> change) {
+        AppCompatCheckBox view = new AppCompatCheckBox(this);
         view.setText(label);
+        view.setTextColor(ThemeManager.get().primaryContentColor());
+        view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.converter_unit_text_size));
+        CompoundButtonCompat.setButtonTintList(view,
+                ColorStateList.valueOf(ThemeManager.get().accentContentColor()));
         view.setChecked(checked);
         view.setMinHeight(dimen(R.dimen.converter_touch_target));
         view.setOnCheckedChangeListener((button, value) -> change.accept(value));
