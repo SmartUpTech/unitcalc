@@ -812,6 +812,8 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         findViewById(R.id.frame_layout).post(() -> {
             toolReportPending = false;
             if (isFinishing() || isDestroyed()) return;
+            // The converter can change category without changing screen.
+            invalidateOptionsMenu();
             String id = null;
             if (activeFragment instanceof ConverterFragment converter) id = converter.getActiveCatalogId();
             else if (timerVisible) id = CalculatorCatalog.ID_TIMER;
@@ -829,28 +831,27 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         });
     }
 
-    private void refreshActiveCalculatorId() {
-        if (timerVisible) {
-            activeCalculatorId = CalculatorCatalog.ID_TIMER;
-        } else if (activeFragment instanceof MeasureFragment) {
-            activeCalculatorId = AppConst.CURRENT_TAG;
-        } else if (activeFragment instanceof InvestmentCalculatorFragment investment) {
-            activeCalculatorId = InvestmentCalculatorFragment.toolId(investment.kind());
-        } else if (activeFragment instanceof EmiCalculatorFragment) {
-            activeCalculatorId = CalculatorCatalog.ID_EMI;
-        } else if (activeFragment instanceof AgeCalculatorFragment) {
-            activeCalculatorId = CalculatorCatalog.ID_AGE;
-        } else if (activeFragment instanceof BmiCalculatorFragment) {
-            activeCalculatorId = CalculatorCatalog.ID_BMI;
-        } else if (activeFragment instanceof FuelEfficiencyCalculatorFragment) {
-            activeCalculatorId = CalculatorCatalog.ID_FUEL_EFFICIENCY;
-        } else if (activeFragment instanceof PercentageCalculatorFragment) {
-            activeCalculatorId = CalculatorCatalog.ID_PERCENTAGE;
-        } else if (activeFragment instanceof CalculatorFragment) {
-            activeCalculatorId = CalculatorCatalog.ID_BASIC;
-        } else if (activeFragment instanceof ConverterFragment) {
-            activeCalculatorId = ((ConverterFragment) activeFragment).getActiveCatalogId();
+    /** The tool on screen, or null on screens that are not a tool. */
+    @Nullable
+    private String currentToolId() {
+        if (timerVisible) return CalculatorCatalog.ID_TIMER;
+        if (activeFragment instanceof MeasureFragment measure) return measure.toolId();
+        if (activeFragment instanceof InvestmentCalculatorFragment investment) {
+            return InvestmentCalculatorFragment.toolId(investment.kind());
         }
+        if (activeFragment instanceof EmiCalculatorFragment) return CalculatorCatalog.ID_EMI;
+        if (activeFragment instanceof AgeCalculatorFragment) return CalculatorCatalog.ID_AGE;
+        if (activeFragment instanceof BmiCalculatorFragment) return CalculatorCatalog.ID_BMI;
+        if (activeFragment instanceof FuelEfficiencyCalculatorFragment) return CalculatorCatalog.ID_FUEL_EFFICIENCY;
+        if (activeFragment instanceof PercentageCalculatorFragment) return CalculatorCatalog.ID_PERCENTAGE;
+        if (activeFragment instanceof CalculatorFragment) return CalculatorCatalog.ID_BASIC;
+        if (activeFragment instanceof ConverterFragment converter) return converter.getActiveCatalogId();
+        return null;
+    }
+
+    private void refreshActiveCalculatorId() {
+        String current = currentToolId();
+        if (current != null) activeCalculatorId = current;
         if (activeCalculatorId != null) {
             Preferences.getInstance(this).setLastUsedTool(activeCalculatorId.startsWith("unit:")
                     ? CalculatorCatalog.ID_UNIT : activeCalculatorId);
@@ -946,6 +947,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             if (item.getItemId() == R.id.menu_clear_history) item.setEnabled(history && ((HistoryFragment) activeFragment).hasHistory());
             if (item.getIcon() != null) item.getIcon().setTint(ThemeManager.get().primaryContentColor());
         }
+        prepareFavoriteItem(menu);
         // Keep consent controls reachable from the drawer with a History-only app bar.
         MenuItem privacy = navigationView.getMenu().findItem(R.id.menu_games_privacy);
         if (privacy != null) privacy.setVisible(net.smartlogic.unitconverter.helper.AdMobManager
@@ -953,6 +955,51 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         // AppCompat installs the menu presenter after the initial window chrome pass.
         WindowChrome.apply(this);
         return super.onPrepareOptionsMenu(menu);
+    }
+
+    /** The heart of the tool on screen: in the app bar, or in the overflow when the bar is full. */
+    private void prepareFavoriteItem(@NonNull Menu menu) {
+        MenuItem item = menu.findItem(R.id.menu_favorite);
+        if (item == null) return;
+        MenuItem reset = menu.findItem(R.id.menu_bmi_reset);
+        if (reset != null) reset.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        String id = currentToolId();
+        CalculatorCatalog.Entry entry = id == null ? null : CalculatorCatalog.getById(id);
+        boolean eligible = entry != null && entry.isFavoriteEligible();
+        item.setVisible(eligible);
+        if (!eligible) return;
+        boolean favorite = favoritesRepository.isFavorite(entry.id);
+        item.setTitle(favorite ? R.string.remove_from_favorites : R.string.add_to_favorites);
+        item.setIcon(favorite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
+        if (item.getIcon() != null) {
+            item.setIcon(item.getIcon().mutate());
+            item.getIcon().setTint(favorite ? ThemeManager.get().accentContentColor()
+                    : ThemeManager.get().primaryContentColor());
+        }
+        MenuItem save = menu.findItem(R.id.menu_save_to_project);
+        boolean overflow = save != null && save.isVisible();
+        int icons = 0;
+        for (int action : new int[]{R.id.menu_history, R.id.menu_bmi_reset, R.id.menu_measure_help, R.id.menu_settings}) {
+            MenuItem other = menu.findItem(action);
+            if (other != null && other.isVisible()) icons++;
+        }
+        boolean room = titleFits(icons + 1, overflow);
+        item.setShowAsAction(room ? MenuItem.SHOW_AS_ACTION_ALWAYS : MenuItem.SHOW_AS_ACTION_NEVER);
+        // With large text the new overflow button alone can cut the title, so Reset joins the heart.
+        if (!room && reset != null && reset.isVisible() && !titleFits(icons, true)) {
+            reset.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        }
+    }
+
+    /** True when the screen title stays complete beside this many action icons. */
+    private boolean titleFits(int icons, boolean overflow) {
+        android.widget.TextView title = findViewById(R.id.tv_app_bar_brand);
+        if (title == null) return true;
+        float density = getResources().getDisplayMetrics().density;
+        // Navigation button, action icons, overflow button and the bar's own insets.
+        float used = (48 + 48 * icons + (overflow ? 40 : 0) + 16) * density;
+        float titleWidth = title.getPaint().measureText(title.getText().toString());
+        return used + titleWidth <= getResources().getDisplayMetrics().widthPixels;
     }
 
     @Override protected void onStop() {
@@ -1024,9 +1071,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             return true;
         }
         if (id == R.id.menu_favorite) {
-            CalculatorCatalog.Entry entry = CalculatorCatalog.getById(activeCalculatorId);
-            if (entry != null && entry.isFavoriteEligible()) {
-                favoritesRepository.toggleFavorite(activeCalculatorId);
+            String tool = currentToolId();
+            CalculatorCatalog.Entry entry = tool == null ? null : CalculatorCatalog.getById(tool);
+            if (entry != null && entry.isFavoriteEligible()
+                    && favoritesRepository.toggleFromUser(this, entry.id)) {
                 updateFavoriteMenuItem();
             }
             return true;

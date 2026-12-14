@@ -5,6 +5,10 @@
     <string name="nav_play_favourites">Favourites</string>
     <string name="no_favorites">No favourites yet</string>
     <string name="toggle_favorite">Toggle favourite</string>
+    <string name="add_to_favorites">Add to favourites</string>
+    <string name="remove_from_favorites">Remove from favourites</string>
+    <string name="move_favorite_earlier">Move earlier</string>
+    <string name="move_favorite_later">Move later</string>
     <string name="sq_kilometre">Sq Kilometre</string>
     <string name="sq_centimetre">Sq Centimetre</string>
     <string name="sq_decimetre">Sq Decimetre</string>

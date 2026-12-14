@@ -814,6 +814,10 @@
     <string name="games_save_error">Impossibile salvare il risultato. Riprova.</string>
     <string name="explore_search_hint">Cerca calcolatrici</string>
     <string name="toggle_favorite">Aggiungi o rimuovi dai preferiti</string>
+    <string name="add_to_favorites">Aggiungi ai preferiti</string>
+    <string name="remove_from_favorites">Rimuovi dai preferiti</string>
+    <string name="move_favorite_earlier">Sposta prima</string>
+    <string name="move_favorite_later">Sposta dopo</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Mostra Graphy</string>
     <string name="hide_graphy">Nascondi Graphy</string>

@@ -820,6 +820,10 @@
     <string name="games_save_error">Hasil gagal disimpan. Coba lagi.</string>
     <string name="explore_search_hint">Cari kalkulator</string>
     <string name="toggle_favorite">Tambah atau hapus favorit</string>
+    <string name="add_to_favorites">Tambahkan ke favorit</string>
+    <string name="remove_from_favorites">Hapus dari favorit</string>
+    <string name="move_favorite_earlier">Pindahkan ke depan</string>
+    <string name="move_favorite_later">Pindahkan ke belakang</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Tampilkan Graphy</string>
     <string name="hide_graphy">Sembunyikan Graphy</string>

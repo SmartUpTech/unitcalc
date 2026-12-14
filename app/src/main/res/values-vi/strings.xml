@@ -800,6 +800,10 @@
     <string name="games_save_error">Không lưu được kết quả. Hãy thử lại.</string>
     <string name="explore_search_hint">Tìm máy tính</string>
     <string name="toggle_favorite">Thêm hoặc bỏ yêu thích</string>
+    <string name="add_to_favorites">Thêm vào mục yêu thích</string>
+    <string name="remove_from_favorites">Xóa khỏi mục yêu thích</string>
+    <string name="move_favorite_earlier">Chuyển lên trước</string>
+    <string name="move_favorite_later">Chuyển ra sau</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Hiện Graphy</string>
     <string name="hide_graphy">Ẩn Graphy</string>

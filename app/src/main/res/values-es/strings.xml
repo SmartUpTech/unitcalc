@@ -824,6 +824,10 @@
     <string name="games_save_error">No se pudo guardar el resultado. Inténtalo de nuevo.</string>
     <string name="explore_search_hint">Buscar calculadoras</string>
     <string name="toggle_favorite">Añadir o quitar de favoritos</string>
+    <string name="add_to_favorites">Añadir a favoritos</string>
+    <string name="remove_from_favorites">Quitar de favoritos</string>
+    <string name="move_favorite_earlier">Mover antes</string>
+    <string name="move_favorite_later">Mover después</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Mostrar Graphy</string>
     <string name="hide_graphy">Ocultar Graphy</string>

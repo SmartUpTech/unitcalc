@@ -100,4 +100,5 @@
     <dimen name="drawer_item_icon_padding">16dp</dimen>
     <dimen name="explore_tile_height">94dp</dimen>
     <dimen name="explore_tile_gap">4dp</dimen>
+    <dimen name="explore_tile_badge">12dp</dimen>
 </resources>

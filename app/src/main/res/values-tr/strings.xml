@@ -809,6 +809,10 @@
     <string name="games_save_error">Sonucunuz kaydedilemedi. Tekrar deneyin.</string>
     <string name="explore_search_hint">Hesap makinesi ara</string>
     <string name="toggle_favorite">Favorilere ekle veya çıkar</string>
+    <string name="add_to_favorites">Favorilere ekle</string>
+    <string name="remove_from_favorites">Favorilerden çıkar</string>
+    <string name="move_favorite_earlier">Öne taşı</string>
+    <string name="move_favorite_later">Sona taşı</string>
     <string name="clear">AC</string>
     <string name="show_graphy">Graphy’yi göster</string>
     <string name="hide_graphy">Graphy’yi gizle</string>
