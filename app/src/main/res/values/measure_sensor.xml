@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="measure_value_height">64dp</dimen>
+    <dimen name="measure_gauge_line">1.5dp</dimen>
+    <dimen name="measure_gauge_bold">3dp</dimen>
+    <dimen name="measure_gauge_text">16sp</dimen>
+
+    <style name="MeasureStat">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/converter_spacing</item>
+    </style>
+
+    <style name="MeasureStatLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:tag">content_secondary</item>
+        <item name="android:textSize">@dimen/converter_label_text_size</item>
+    </style>
+
+    <style name="MeasureStatValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:tag">content_primary</item>
+        <item name="android:textSize">@dimen/historyResultSize</item>
+    </style>
+
+    <style name="MeasureAction" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">@dimen/converter_touch_target</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/app_text</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:insetTop">@dimen/spacing_0dp</item>
+        <item name="android:insetBottom">@dimen/spacing_0dp</item>
+        <item name="cornerRadius">@dimen/graphy_node_corner_radius</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <string-array name="measure_cardinals" translatable="false">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+
+    <string name="measure_hold">Hold</string>
+    <string name="measure_resume">Resume</string>
+    <string name="measure_held">Held reading</string>
+    <string name="measure_calibrate">Calibrate</string>
+    <string name="measure_record">Record 3 s</string>
+    <string name="measure_save">Save</string>
+    <string name="measure_cancel">Cancel</string>
+    <string name="measure_set_zero">Set zero</string>
+    <string name="measure_zero">Zero</string>
+    <string name="measure_no_value" translatable="false">—</string>
+    <string name="measure_infinity" translatable="false">∞</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Calibrated</string>
+    <string name="measure_uncalibrated">Uncalibrated</string>
+    <string name="measure_no_sensor">This phone has no sensor for this tool</string>
+    <string name="measure_hold_still">Hold still</string>
+    <string name="measure_hold_upright">Hold the phone upright</string>
+    <string name="measure_less_stable">Tilt from level (less stable without a gyroscope)</string>
+    <string name="measure_tilt_from_level">Tilt from level</string>
+    <string name="measure_mode_bubble">Bubble</string>
+    <string name="measure_mode_spirit">Spirit</string>
+    <string name="measure_mode_plumb">Plumb</string>
+    <string name="measure_x_axis">X axis</string>
+    <string name="measure_y_axis">Y axis</string>
+    <string name="measure_x_offset">X offset</string>
+    <string name="measure_y_offset">Y offset</string>
+    <string name="measure_surface_tilt">Surface tilt</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Level calibration</string>
+    <string name="measure_calibration_first">Lay it flat</string>
+    <string name="measure_calibration_second">Turn it 180°</string>
+    <string name="measure_calibration_result">Flip test done</string>
+    <string name="measure_calibration_first_hint">Screen up on a flat surface, then tap Record</string>
+    <string name="measure_calibration_second_hint">Same spot, turned half a circle, then tap Record</string>
+    <string name="measure_calibration_recording">Recording. Keep the phone still.</string>
+    <string name="measure_calibration_honest">Measured on this phone. No fixed accuracy is promised.</string>
+    <string name="measure_mode_degrees">Degrees</string>
+    <string name="measure_mode_percent">Percent</string>
+    <string name="measure_mode_pitch">Pitch</string>
+    <string name="measure_slope_angle">Slope angle</string>
+    <string name="measure_relative_slope">Slope from zero</string>
+    <string name="measure_rise_run">Rise : run</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Roof pitch</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">rise</string>
+    <string name="measure_run">run</string>
+    <string name="measure_mode_absolute">Absolute</string>
+    <string name="measure_mode_relative">Relative</string>
+    <string name="measure_from_gravity">Angle from vertical</string>
+    <string name="measure_from_zero">Angle from zero</string>
+    <string name="measure_reference">Reference</string>
+    <string name="measure_mode_magnetic">Magnetic</string>
+    <string name="measure_mode_true">True</string>
+    <string name="measure_heading">Heading</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Calibrate: move the phone in a figure 8</string>
+    <string name="measure_field">Field</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Accuracy</string>
+    <string name="measure_accuracy_high">High</string>
+    <string name="measure_accuracy_medium">Medium</string>
+    <string name="measure_accuracy_poor">Poor</string>
+    <string name="measure_accuracy_poor_badge">Poor accuracy</string>
+    <string name="measure_declination">Declination</string>
+    <string name="measure_no_location">Location unavailable. Showing magnetic north.</string>
+    <string name="measure_help_level">Lay the phone flat, or hold it upright against a surface. The bubble moves to the high side. Hold freezes and saves the reading. Calibrate runs a flip test that removes the sensor offset.</string>
+    <string name="measure_help_inclinometer">Lay the phone on the slope, or hold it upright and line an edge up with the slope (up to 45°). Set zero measures from a reference. Hold freezes and saves.</string>
+    <string name="measure_help_protractor">Hold the phone upright and rotate it. Absolute measures from vertical. Zero sets a reference for a relative angle. Hold freezes and saves.</string>
+    <string name="measure_help_compass">Hold the phone flat. Keep away from metal and magnets. True north needs your approximate location.</string>
+</resources>

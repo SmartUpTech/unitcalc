@@ -5,6 +5,10 @@ import androidx.annotation.NonNull;
 
 import net.smartlogic.unitconverter.R;
 import net.smartlogic.unitconverter.measure.common.ComingSoonFragment;
+import net.smartlogic.unitconverter.measure.compass.CompassFragment;
+import net.smartlogic.unitconverter.measure.incl.InclinometerFragment;
+import net.smartlogic.unitconverter.measure.level.LevelFragment;
+import net.smartlogic.unitconverter.measure.protractor.ProtractorFragment;
 import net.smartlogic.unitconverter.measure.common.MeasureFragment;
 import net.smartlogic.unitconverter.model.CalculatorCatalog;
 
@@ -42,6 +46,10 @@ public final class MeasureTools {
 
     /** Add one case per tool here; MainActivity needs no other change. */
     @NonNull public static MeasureFragment create(int viewId) {
+        if (viewId == R.id.measure_level) return new LevelFragment();
+        if (viewId == R.id.measure_inclinometer) return new InclinometerFragment();
+        if (viewId == R.id.measure_protractor) return new ProtractorFragment();
+        if (viewId == R.id.measure_compass) return new CompassFragment();
         return ComingSoonFragment.create(idFor(viewId));
     }
 }
