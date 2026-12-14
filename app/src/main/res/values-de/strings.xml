@@ -1331,4 +1331,6 @@
     <string name="finance_download_chart">Diagramm herunterladen</string>
     <string name="finance_close">Schließen</string>
     <string name="finance_assumptions">Annahmen</string>
+    <string name="explore_favorites_hint">Suche ein Werkzeug und tippe auf das Herz, um es hier hinzuzufügen.</string>
+    <string name="explore_favorites_full">Maximal %1$d Favoriten. Entferne zuerst einen.</string>
 </resources>

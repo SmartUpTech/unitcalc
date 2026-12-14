@@ -16,7 +16,7 @@ before that hash. The landing page is the same document without a hash; the web
 Back action navigates there. Changing the centralized entry hash requires no
 changes to Activities, Fragments, or bridge classes.
 
-The bottom bar is Calculate, Convert, Explore, Favourites, Play. Existing
+The bottom bar is Calculate, Convert, Explore, Play (favourites are at the top of Explore). Existing
 fragments retain the existing add/hide/show behavior and state. History remains
 available through its existing CalculatorCatalog drawer and Explore entries.
 Its destination ID is retained as a resource, and resume/restoration handles it

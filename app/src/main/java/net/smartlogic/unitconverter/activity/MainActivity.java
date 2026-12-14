@@ -46,6 +46,10 @@ import net.smartlogic.unitconverter.theme.WindowChrome;
 import net.smartlogic.unitconverter.calculator.tools.timer.TimerFragment;
 import net.smartlogic.unitconverter.calculator.tools.age.AgeCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.bmi.BmiCalculatorFragment;
+import net.smartlogic.unitconverter.measure.MeasureTools;
+import net.smartlogic.unitconverter.measure.common.MeasureFragment;
+import net.smartlogic.unitconverter.measure.guide.GuideActivity;
+import net.smartlogic.unitconverter.measure.guide.GuideContent;
 import net.smartlogic.unitconverter.calculator.finance.emi.EmiCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.fuel.FuelEfficiencyCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.percentage.PercentageCalculatorFragment;
@@ -97,6 +101,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (activeFragment instanceof HistoryFragment) { closeHistory(); return; }
+                if (activeFragment instanceof MeasureFragment) { closeMeasure(); return; }
                 if (activeFragment instanceof AgeCalculatorFragment) { closeAge(); return; }
                 if (activeFragment instanceof InvestmentCalculatorFragment) { closeInvestment(); return; }
                 if (activeFragment instanceof EmiCalculatorFragment) { closeEmi(); return; }
@@ -128,6 +133,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             if (menuButton != null) {
                 menuButton.setOnClickListener(v -> {
                     if (activeFragment instanceof HistoryFragment) closeHistory();
+                    else if (activeFragment instanceof MeasureFragment) closeMeasure();
                     else if (activeFragment instanceof AgeCalculatorFragment) closeAge();
                     else if (activeFragment instanceof InvestmentCalculatorFragment) closeInvestment();
                     else if (activeFragment instanceof EmiCalculatorFragment) closeEmi();
@@ -161,9 +167,12 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         PreferenceManager.setDefaultValues(this, R.xml.root_preferences, true);
         Preferences.getInstance(this).getPreferences().registerOnSharedPreferenceChangeListener(this);
 
+        // Resolved before fragments restore, which records the last used tool.
+        String startupScreen = Preferences.getInstance(this).getStartupTarget();
         if (savedInstanceState == null) {
-            String startupScreen = Preferences.getInstance(this).getStartupScreen();
-            AppConst.CURRENT_TAG = (CalculatorCatalog.ID_UNIT.equals(startupScreen) || CalculatorCatalog.ID_CURRENCY.equals(startupScreen))
+            CalculatorCatalog.Entry startup = CalculatorCatalog.getById(startupScreen);
+            AppConst.CURRENT_TAG = (CalculatorCatalog.ID_UNIT.equals(startupScreen) || CalculatorCatalog.ID_CURRENCY.equals(startupScreen)
+                    || startup != null && startup.destination == CalculatorCatalog.Destination.UNIT_CATEGORY)
                     ? AppConst.TAG_CONVERTER : AppConst.TAG_CALC;
             AppConst.CONVERTER_TAB = CalculatorCatalog.ID_CURRENCY.equals(startupScreen)
                     ? ConverterFragment.TAB_CURRENCY : ConverterFragment.TAB_UNIT;
@@ -177,7 +186,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         if (shouldOpenTimer(getIntent())) {
             showTimerScreen();
         } else if (savedInstanceState == null) {
-            navigateToEntry(CalculatorCatalog.getById(Preferences.getInstance(this).getStartupScreen()));
+            navigateToEntry(CalculatorCatalog.getById(startupScreen));
         }
     }
 
@@ -188,7 +197,12 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         if (shouldOpenTimer(intent)) {
             showTimerScreen();
         }
+        // Applied in onPostResume, when fragment transactions are allowed again.
+        pendingToolId = intent.getStringExtra(EXTRA_OPEN_TOOL);
     }
+
+    public static final String EXTRA_OPEN_TOOL = "open_tool";
+    private String pendingToolId;
 
     public boolean isTimerScreenVisible() { return timerVisible; }
 
@@ -285,6 +299,12 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             case PERCENTAGE_CALCULATOR:
                 selectTab(R.id.percentage_calculator);
                 break;
+            case MEASURE_TOOL:
+                selectTab(MeasureTools.viewIdFor(entry.id));
+                break;
+            case MEASURE_PROJECTS:
+                startActivity(net.smartlogic.unitconverter.measure.projects.ProjectsActivity.list(this));
+                break;
             case RATE_APP:
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.url_app_link))));
                 break;
@@ -316,6 +336,13 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
 
         final CalculatorCatalog.Entry targetEntry = entry;
         switch (targetEntry.destination) {
+            case MEASURE_TOOL:
+                int measureId = MeasureTools.viewIdFor(targetEntry.id);
+                selectTab(measureId);
+                findViewById(R.id.frame_layout).post(() -> {
+                    if (tabFragments.get(measureId) instanceof MeasureFragment measure) measure.restoreFromHistory(item);
+                });
+                break;
             case FD_CALCULATOR:
             case RD_CALCULATOR:
             case SIP_CALCULATOR:
@@ -452,6 +479,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         registerRestoredFragment(R.id.fd_calculator, CalculatorCatalog.ID_FD);
         registerRestoredFragment(R.id.rd_calculator, CalculatorCatalog.ID_RD);
         registerRestoredFragment(R.id.sip_calculator, CalculatorCatalog.ID_SIP);
+        for (int measureId : MeasureTools.viewIds()) registerRestoredFragment(measureId, MeasureTools.idFor(measureId));
         registerRestoredFragment(R.id.explore, AppConst.TAG_EXPLORE);
         registerRestoredFragment(R.id.favorites, AppConst.TAG_FAVORITES);
         registerRestoredFragment(R.id.play, GamesConfig.TAG);
@@ -492,7 +520,8 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             int restoredId = resolveMenuIdForTag(AppConst.CURRENT_TAG);
             if (restoredId == R.id.history || restoredId == R.id.age_calculator || restoredId == R.id.bmi_calculator
                     || restoredId == R.id.fuel_efficiency_calculator || restoredId == R.id.percentage_calculator
-                    || restoredId == R.id.emi_calculator || isInvestmentId(restoredId)) selectTab(restoredId);
+                    || restoredId == R.id.emi_calculator || isInvestmentId(restoredId)
+                    || MeasureTools.isMeasure(restoredId)) selectTab(restoredId);
             else bottomNavigationView.setSelectedItemId(restoredId);
         }
     }
@@ -568,7 +597,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     private static boolean isDetailDestination(int id) {
         return id == R.id.history || id == R.id.age_calculator || id == R.id.bmi_calculator
                 || id == R.id.fuel_efficiency_calculator || id == R.id.percentage_calculator
-                || id == R.id.emi_calculator || isInvestmentId(id);
+                || id == R.id.emi_calculator || isInvestmentId(id) || MeasureTools.isMeasure(id);
     }
 
     private void returnToPreviousTool() {
@@ -605,6 +634,13 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         updateFavoriteMenuItem();
     }
 
+    private void closeMeasure() {
+        if (activeFragment instanceof MeasureFragment measure && measure.handleBack()) return;
+        returnToPreviousTool();
+        refreshActiveCalculatorId();
+        updateFavoriteMenuItem();
+    }
+
     private void updateHistoryChrome(boolean history) {
         boolean age = activeFragment instanceof AgeCalculatorFragment;
         boolean bmi = activeFragment instanceof BmiCalculatorFragment;
@@ -612,7 +648,8 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         boolean percentage = activeFragment instanceof PercentageCalculatorFragment;
         boolean emi = activeFragment instanceof EmiCalculatorFragment;
         boolean investment = activeFragment instanceof InvestmentCalculatorFragment;
-        boolean secondary = history || age || bmi || fuel || percentage || emi || investment;
+        boolean secondary = history || age || bmi || fuel || percentage || emi || investment
+                || activeFragment instanceof MeasureFragment;
         if (bottomNavigationView != null) {
             bottomNavigationView.setVisibility(history ? View.GONE : View.VISIBLE);
             MenuItem selected = bottomNavigationView.getMenu().findItem(resolveMenuIdForTag(AppConst.CURRENT_TAG));
@@ -624,7 +661,11 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                 : percentage ? R.string.percentage_calculator
                 : fuel ? R.string.fuel_efficiency_calculator
                 : bmi ? R.string.bmi_calculator : age ? R.string.age_calculator
-                : history ? R.string.nav_history : R.string.app_bar_brand);
+                : history ? R.string.nav_history : activeFragment instanceof ExploreFragment ? R.string.nav_explore
+                : R.string.app_bar_brand);
+        if (title != null && activeFragment instanceof MeasureFragment measure) {
+            title.setText(CalculatorCatalog.titleForId(this, measure.toolId()));
+        }
         if (navigation != null) {
             navigation.setImageResource(secondary ? R.drawable.ic_settings_back : R.drawable.ic_menu);
             navigation.setContentDescription(getString(secondary ? R.string.history_back : R.string.nav_open_drawer));
@@ -635,6 +676,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
 
     @NonNull
     private Fragment createFragmentFor(int itemId) {
+        if (MeasureTools.isMeasure(itemId)) return MeasureTools.create(itemId);
         if (itemId == R.id.fd_calculator) return InvestmentCalculatorFragment.create(InvestmentInputs.Kind.FD);
         if (itemId == R.id.rd_calculator) return InvestmentCalculatorFragment.create(InvestmentInputs.Kind.RD);
         if (itemId == R.id.sip_calculator) return InvestmentCalculatorFragment.create(InvestmentInputs.Kind.SIP);
@@ -663,6 +705,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     }
 
     private void updateCurrentTag(int itemId) {
+        if (MeasureTools.isMeasure(itemId)) { AppConst.CURRENT_TAG = MeasureTools.idFor(itemId); return; }
         if (isInvestmentId(itemId)) { AppConst.CURRENT_TAG = fragmentTagFor(itemId); return; }
         if (itemId == R.id.emi_calculator) { AppConst.CURRENT_TAG = AppConst.TAG_EMI; return; }
         if (itemId == R.id.bmi_calculator) { AppConst.CURRENT_TAG = AppConst.TAG_BMI; return; }
@@ -687,6 +730,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     }
 
     private int resolveMenuIdForTag(@NonNull String tag) {
+        if (MeasureTools.viewIdFor(tag) != 0) return MeasureTools.viewIdFor(tag);
         if (CalculatorCatalog.ID_FD.equals(tag)) return R.id.fd_calculator;
         if (CalculatorCatalog.ID_RD.equals(tag)) return R.id.rd_calculator;
         if (CalculatorCatalog.ID_SIP.equals(tag)) return R.id.sip_calculator;
@@ -716,6 +760,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
 
     @NonNull
     private String fragmentTagFor(int itemId) {
+        if (MeasureTools.isMeasure(itemId)) return MeasureTools.idFor(itemId);
         if (itemId == R.id.fd_calculator) return CalculatorCatalog.ID_FD;
         if (itemId == R.id.rd_calculator) return CalculatorCatalog.ID_RD;
         if (itemId == R.id.sip_calculator) return CalculatorCatalog.ID_SIP;
@@ -770,6 +815,8 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     private void refreshActiveCalculatorId() {
         if (timerVisible) {
             activeCalculatorId = CalculatorCatalog.ID_TIMER;
+        } else if (activeFragment instanceof MeasureFragment) {
+            activeCalculatorId = AppConst.CURRENT_TAG;
         } else if (activeFragment instanceof InvestmentCalculatorFragment investment) {
             activeCalculatorId = InvestmentCalculatorFragment.toolId(investment.kind());
         } else if (activeFragment instanceof EmiCalculatorFragment) {
@@ -786,6 +833,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             activeCalculatorId = CalculatorCatalog.ID_BASIC;
         } else if (activeFragment instanceof ConverterFragment) {
             activeCalculatorId = ((ConverterFragment) activeFragment).getActiveCatalogId();
+        }
+        if (activeCalculatorId != null) {
+            Preferences.getInstance(this).setLastUsedTool(activeCalculatorId.startsWith("unit:")
+                    ? CalculatorCatalog.ID_UNIT : activeCalculatorId);
         }
     }
 
@@ -867,6 +918,14 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                     item.setTitle(R.string.bmi_reset);
                 }
             }
+            if (activeFragment instanceof MeasureFragment measure) {
+                if (item.getItemId() == R.id.menu_bmi_reset) {
+                    item.setVisible(true);
+                    item.setTitle(R.string.measure_reset);
+                }
+                if (item.getItemId() == R.id.menu_measure_help) item.setVisible(measure.helpRes() != 0);
+                if (item.getItemId() == R.id.menu_save_to_project) item.setVisible(true);
+            }
             if (item.getItemId() == R.id.menu_clear_history) item.setEnabled(history && ((HistoryFragment) activeFragment).hasHistory());
             if (item.getIcon() != null) item.getIcon().setTint(ThemeManager.get().primaryContentColor());
         }
@@ -914,6 +973,25 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         }
         if (id == R.id.menu_bmi_reset && activeFragment instanceof PercentageCalculatorFragment percentage) {
             percentage.reset();
+            return true;
+        }
+        if (id == R.id.menu_save_to_project && activeFragment instanceof MeasureFragment measure) {
+            measure.saveToProject();
+            return true;
+        }
+        if (id == R.id.menu_bmi_reset && activeFragment instanceof MeasureFragment measure) {
+            measure.reset();
+            return true;
+        }
+        if (id == R.id.menu_measure_help && activeFragment instanceof MeasureFragment measure) {
+            if (GuideContent.indexOf(measure.toolId()) >= 0) {
+                startActivity(GuideActivity.forTool(this, measure.toolId()));
+                return true;
+            }
+            var dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.measure_help).setMessage(measure.helpRes())
+                    .setPositiveButton(android.R.string.ok, null).show();
+            ThemeApplier.applyDialog(dialog);
             return true;
         }
         if (id == R.id.menu_clear_history && activeFragment instanceof HistoryFragment history) {
@@ -968,8 +1046,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         if (!timerVisible) {
             if (currentId == R.id.history || currentId == R.id.age_calculator || currentId == R.id.bmi_calculator
                     || currentId == R.id.fuel_efficiency_calculator || currentId == R.id.percentage_calculator
-                    || currentId == R.id.emi_calculator || isInvestmentId(currentId)) {
-                if (currentId == R.id.history && !(activeFragment instanceof HistoryFragment)
+                    || currentId == R.id.emi_calculator || isInvestmentId(currentId)
+                    || MeasureTools.isMeasure(currentId)) {
+                if (MeasureTools.isMeasure(currentId) && !(activeFragment instanceof MeasureFragment)
+                        || currentId == R.id.history && !(activeFragment instanceof HistoryFragment)
                         || currentId == R.id.age_calculator && !(activeFragment instanceof AgeCalculatorFragment)
                         || currentId == R.id.bmi_calculator && !(activeFragment instanceof BmiCalculatorFragment)
                         || currentId == R.id.fuel_efficiency_calculator
@@ -985,6 +1065,11 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         refreshActiveCalculatorId();
         updateFavoriteMenuItem();
         super.onPostResume();
+        if (pendingToolId != null) {
+            CalculatorCatalog.Entry pending = CalculatorCatalog.getById(pendingToolId);
+            pendingToolId = null;
+            if (pending != null) navigateToEntry(pending);
+        }
     }
 
     @Override protected void onSaveInstanceState(@NonNull Bundle outState) {

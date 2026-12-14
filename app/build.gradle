@@ -47,7 +47,14 @@ android {
     // Every offered translation must be available for offline language switching.
     bundle { language { enableSplit = false } }
 
-    testOptions { unitTests.includeAndroidResources = true }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        // Robolectric runs every theme and screen size; the 512 MB default runs out of memory.
+        unitTests.all {
+            maxHeapSize = "3g"
+            forkEvery = 10
+        }
+    }
 
     buildFeatures {
         buildConfig = true

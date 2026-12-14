@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_section_measure">माप</string>
+    <string name="measure_tool_level">बबल लेवल</string>
+    <string name="measure_tool_inclinometer">इनक्लिनोमीटर</string>
+    <string name="measure_tool_protractor">चाँदा</string>
+    <string name="measure_tool_compass">कंपास</string>
+    <string name="measure_tool_volume">आयतन</string>
+    <string name="measure_tool_pythagoras">पाइथागोरस</string>
+    <string name="measure_tool_shapes">आकृतियाँ</string>
+    <string name="measure_tool_fractions">भिन्न</string>
+    <string name="measure_tool_sound">साउंड मीटर</string>
+    <string name="measure_help">उपयोग का तरीका</string>
+    <string name="measure_reset">रीसेट</string>
+    <string name="measure_saved">इतिहास में सहेजा गया</string>
+    <string name="fraction_help">सबसे नज़दीकी इंच भिन्न पाने के लिए दशमलव लिखें, या दशमलव पाने के लिए भिन्न लिखें। स्पेस कुंजी पूरे इंच को भिन्न से अलग करती है।</string>
+    <string name="fraction_decimal">दशमलव</string>
+    <string name="fraction_fraction">भिन्न</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● सटीक · कोई राउंडिंग त्रुटि नहीं</string>
+    <string name="fraction_error">● राउंडिंग त्रुटि %1$s in</string>
+    <string name="fraction_invalid">कोई भिन्न लिखें, जैसे 3 5/16</string>
+    <string name="fraction_zero">हर शून्य नहीं हो सकता</string>
+    <string name="fraction_mm">मिलीमीटर</string>
+    <string name="fraction_cm">सेंटीमीटर</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">इंच = अंश ÷ हर</string>
+    <string name="guide_title">गाइड</string>
+    <string name="guide_open">%1$s खोलें</string>
+    <string name="guide_open_all">सभी गाइड खोलें</string>
+    <string name="guide_tips">सटीकता के लिए सुझाव</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>फ़ोन को सतह पर सीधा रखें</item>
+        <item>बुलबुले के ठहरने तक थोड़ा रुकें</item>
+        <item>झुकाव पढ़ें, या स्पिरिट या प्लम्ब पर जाएँ</item>
+        <item>रीडिंग रखने के लिए रोकें पर टैप करें</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>ज़रूरी काम से पहले कैलिब्रेट करें</item>
+        <item>ऑफ़सेट जाँचने के लिए फ़ोन को 180° घुमाएँ</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>फ़ोन को ढलान के साथ टिकाएँ</item>
+        <item>डिग्री, प्रतिशत या पिच चुनें</item>
+        <item>किसी दूसरी सतह से मापने के लिए शून्य सेट करें पर टैप करें</item>
+        <item>रीडिंग रखने के लिए रोकें पर टैप करें</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>फ़ोन को झुकाने वाले मोटे कवर हटाएँ</item>
+        <item>पढ़ते समय फ़ोन को स्थिर रखें</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>फ़ोन को सीधा खड़ा करें, एक किनारा वस्तु पर रखें</item>
+        <item>संदर्भ कोण तय करने के लिए शून्य पर टैप करें</item>
+        <item>लक्ष्य कोण तक घुमाएँ</item>
+        <item>रीडिंग रखने के लिए रोकें पर टैप करें</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>फ़ोन को झुकाने वाले मोटे कवर हटाएँ</item>
+        <item>फ़ोन को किनारे से हटाए बिना घुमाएँ</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>फ़ोन को समतल पकड़ें</item>
+        <item>कहा जाए तो फ़ोन को 8 के आकार में घुमाएँ</item>
+        <item>चुंबकीय या वास्तविक उत्तर चुनें</item>
+        <item>दिशा रखने के लिए रोकें पर टैप करें</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>चुंबक और बड़ी धातु की चीज़ों से दूर रहें</item>
+        <item>वास्तविक उत्तर के लिए आपकी अनुमानित लोकेशन चाहिए</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>आकृति चुनें</item>
+        <item>उसके माप लिखें</item>
+        <item>इकाई बदलने के लिए उस पर टैप करें</item>
+        <item>आयतन कैसे बदलता है, देखने के लिए Graphy खोलें</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>क्षमता के लिए अंदर से मापें</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>चुनें कि कौन-सी भुजा निकालनी है</item>
+        <item>बाकी दो भुजाएँ लिखें</item>
+        <item>भुजा, कोण, क्षेत्रफल और परिमाप पढ़ें</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>कर्ण सबसे लंबी भुजा होनी चाहिए</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>वृत्त या त्रिभुज चुनें</item>
+        <item>ज्ञात मान लिखें</item>
+        <item>क्षेत्रफल और परिमाप पढ़ें</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>तीनों भुजाओं से त्रिभुज बन सकना चाहिए</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>सबसे नज़दीकी इंच भिन्न पाने के लिए दशमलव लिखें</item>
+        <item>या दशमलव पाने के लिए भिन्न लिखें</item>
+        <item>इंच और भिन्न के बीच स्पेस कुंजी दबाएँ</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>काटने से पहले राउंडिंग त्रुटि जाँचें</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>पूछे जाने पर माइक्रोफ़ोन की अनुमति दें</item>
+        <item>dB(A), dB(C) या dB(Z) चुनें</item>
+        <item>स्तर, न्यूनतम, औसत और अधिकतम पढ़ें</item>
+        <item>रीडिंग रखने के लिए रोकें पर टैप करें</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>यह अनुमान है, प्रमाणित साउंड मीटर नहीं</item>
+        <item>माइक्रोफ़ोन को न ढकें</item>
+        <item>ऑडियो कभी सहेजा या भेजा नहीं जाता</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>बैंक कार्ड से एक बार कैलिब्रेट करें</item>
+        <item>वस्तु को रूलर के साथ रखें</item>
+        <item>दोनों हैंडल को उसके सिरों तक खींचें</item>
+        <item>लंबाई रखने के लिए लॉक करें पर टैप करें</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>कैलिब्रेशन के बिना मान अनुमानित होते हैं</item>
+        <item>नक्शे पढ़ने के लिए ड्रॉइंग स्केल का उपयोग करें</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>फ़ीट और इंच कुंजियों से लंबाई लिखें</item>
+        <item>जोड़, घटाव, गुणा या भाग चुनें</item>
+        <item>दूसरा मान लिखें</item>
+        <item>बराबर पर टैप करें और परिणाम की इकाई चुनें</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>जोड़ने से पहले हर लंबाई में इकाई लगाएँ</item>
+        <item>इंच के लिए भिन्न की सटीकता चुनें</item>
+    </string-array>
+    <string name="measure_tool_calc">माप कैलकुलेटर</string>
+    <string name="measurecalc_help">फ़ीट और इंच को जोड़ें, घटाएँ, गुणा या भाग करें। फ़ीट के बाद ′ और इंच के बाद ″ लगाएँ। 6½ इंच के लिए 6, स्पेस, 1, /, 2, फिर ″ लिखें।</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">भिन्न रेखा</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">परिणाम: %1$s</string>
+    <string name="measurecalc_fraction">भिन्न 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">मान %1$d</string>
+    <string name="measurecalc_incomplete">व्यंजक पूरा करें</string>
+    <string name="measurecalc_units">जोड़ने से पहले हर लंबाई में ′ या ″ लगाएँ</string>
+    <string name="measurecalc_zero">शून्य से भाग नहीं दिया जा सकता</string>
+    <string name="measurecalc_dimension">इन इकाइयों को मिलाया नहीं जा सकता</string>
+    <string name="projects_title">प्रोजेक्ट</string>
+    <string name="projects_new">नया प्रोजेक्ट</string>
+    <string name="projects_name">प्रोजेक्ट का नाम</string>
+    <string name="projects_search_hint">प्रोजेक्ट खोजें</string>
+    <string name="projects_empty">अभी कोई प्रोजेक्ट नहीं है। नया बनाएँ, या किसी माप टूल में प्रोजेक्ट में सहेजें का उपयोग करें।</string>
+    <string name="projects_no_match">कोई प्रोजेक्ट नहीं मिला</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="one">%d माप</item>
+        <item quantity="other">%d माप</item>
+    </plurals>
+    <string name="project_rename">प्रोजेक्ट का नाम बदलें</string>
+    <string name="project_delete">प्रोजेक्ट मिटाएँ</string>
+    <string name="project_deleted">प्रोजेक्ट मिटाया गया</string>
+    <string name="project_item_delete">%1$s मिटाएँ</string>
+    <string name="project_item_deleted">माप मिटाया गया</string>
+    <string name="project_note">नोट</string>
+    <string name="project_note_hint">नोट जोड़ने के लिए टैप करें</string>
+    <string name="project_measurements">माप</string>
+    <string name="project_no_measurements">अभी कोई माप नहीं है। किसी माप टूल में प्रोजेक्ट में सहेजें का उपयोग करें।</string>
+    <string name="project_item_detail">भरोसा %1$s · %2$s</string>
+    <string name="project_tier_calibrated">कैलिब्रेटेड</string>
+    <string name="project_tier_uncalibrated">बिना कैलिब्रेशन</string>
+    <string name="project_tier_exact">सटीक</string>
+    <string name="project_tier_estimate">अनुमान</string>
+    <string name="project_save">प्रोजेक्ट में सहेजें</string>
+    <string name="project_save_title">%1$s इसमें सहेजें</string>
+    <string name="project_saved">%1$s में सहेजा गया</string>
+    <string name="project_nothing_to_save">पहले कोई रीडिंग रोकें या गणना पूरी करें</string>
+    <string name="project_error">यह नहीं हो सका। फिर कोशिश करें।</string>
+    <string name="export_title">निर्यात और शेयर</string>
+    <string name="export_pdf">PDF सहेजें</string>
+    <string name="export_image">इमेज सहेजें</string>
+    <string name="export_share">PDF शेयर करें</string>
+    <string name="export_notes">नोट शामिल करें</string>
+    <string name="export_accuracy">सटीकता विवरण शामिल करें</string>
+    <string name="export_saved">निर्यात हो गया</string>
+    <string name="export_date">निर्यात: %1$s</string>
+    <string name="pythagoras_help">चुनें कि कौन-सी भुजा निकालनी है, फिर बाकी दो लिखें। कोण, क्षेत्रफल और परिमाप भी मिलेंगे।</string>
+    <string name="pythagoras_find_c">c निकालें</string>
+    <string name="pythagoras_find_a">a निकालें</string>
+    <string name="pythagoras_find_b">b निकालें</string>
+    <string name="pythagoras_side_a">भुजा a</string>
+    <string name="pythagoras_side_b">भुजा b</string>
+    <string name="pythagoras_side_c">कर्ण c</string>
+    <string name="pythagoras_longest">कर्ण सबसे लंबी भुजा होनी चाहिए</string>
+    <string name="pythagoras_area">क्षेत्रफल</string>
+    <string name="pythagoras_perimeter">परिमाप</string>
+    <string name="pythagoras_angles">कोण α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <string name="measure_tool_ruler">रूलर</string>
+    <string name="ruler_help">दोनों हैंडल को वस्तु के सिरों तक खींचें। बैंक कार्ड से एक बार कैलिब्रेट करें: उसकी लंबी भुजा रूलर के साथ रखें, हैंडल उसके किनारों पर लगाएँ और सहेजें।</string>
+    <string name="ruler_actual">रूलर</string>
+    <string name="ruler_scale">ड्रॉइंग स्केल</string>
+    <string name="ruler_scale_value">स्केल %1$s</string>
+    <string name="ruler_lock">लॉक करें</string>
+    <string name="ruler_unlock">अनलॉक करें</string>
+    <string name="ruler_calibrate">कैलिब्रेट करें</string>
+    <string name="ruler_save_card">कार्ड साइज़ सहेजें</string>
+    <string name="ruler_card_steps">हैंडल को बैंक कार्ड के दोनों छोटे किनारों पर लगाएँ</string>
+    <string name="ruler_card_rejected">यह दूरी बैंक कार्ड से मेल नहीं खाती। सहेजा नहीं गया।</string>
+    <string name="ruler_calibrated">● इस स्क्रीन पर कैलिब्रेटेड · 1:1</string>
+    <string name="ruler_uncalibrated">कैलिब्रेटेड नहीं · मान अनुमानित हैं</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <string name="measure_hold">रोकें</string>
+    <string name="measure_resume">जारी रखें</string>
+    <string name="measure_held">रोकी गई रीडिंग</string>
+    <string name="measure_calibrate">कैलिब्रेट करें</string>
+    <string name="measure_record">3 से. रिकॉर्ड करें</string>
+    <string name="measure_save">सहेजें</string>
+    <string name="measure_cancel">रद्द करें</string>
+    <string name="measure_set_zero">शून्य सेट करें</string>
+    <string name="measure_zero">शून्य</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">कैलिब्रेटेड</string>
+    <string name="measure_uncalibrated">कैलिब्रेटेड नहीं</string>
+    <string name="measure_no_sensor">इस फ़ोन में इस टूल का सेंसर नहीं है</string>
+    <string name="measure_hold_still">स्थिर रखें</string>
+    <string name="measure_hold_upright">फ़ोन को सीधा खड़ा रखें</string>
+    <string name="measure_less_stable">समतल से झुकाव (जाइरोस्कोप के बिना कम स्थिर)</string>
+    <string name="measure_tilt_from_level">समतल से झुकाव</string>
+    <string name="measure_mode_bubble">बबल</string>
+    <string name="measure_mode_spirit">स्पिरिट</string>
+    <string name="measure_mode_plumb">प्लम्ब</string>
+    <string name="measure_x_axis">X अक्ष</string>
+    <string name="measure_y_axis">Y अक्ष</string>
+    <string name="measure_x_offset">X ऑफ़सेट</string>
+    <string name="measure_y_offset">Y ऑफ़सेट</string>
+    <string name="measure_surface_tilt">सतह का झुकाव</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">लेवल कैलिब्रेशन</string>
+    <string name="measure_calibration_first">समतल रखें</string>
+    <string name="measure_calibration_second">180° घुमाएँ</string>
+    <string name="measure_calibration_result">फ़्लिप टेस्ट पूरा</string>
+    <string name="measure_calibration_first_hint">समतल सतह पर स्क्रीन ऊपर रखें, फिर रिकॉर्ड करें पर टैप करें</string>
+    <string name="measure_calibration_second_hint">उसी जगह आधा चक्कर घुमाएँ, फिर रिकॉर्ड करें पर टैप करें</string>
+    <string name="measure_calibration_recording">रिकॉर्ड हो रहा है। फ़ोन को स्थिर रखें।</string>
+    <string name="measure_calibration_honest">इसी फ़ोन पर मापा गया। किसी तय सटीकता का वादा नहीं है।</string>
+    <string name="measure_mode_degrees">डिग्री</string>
+    <string name="measure_mode_percent">प्रतिशत</string>
+    <string name="measure_mode_pitch">पिच</string>
+    <string name="measure_slope_angle">ढलान कोण</string>
+    <string name="measure_relative_slope">शून्य से ढलान</string>
+    <string name="measure_rise_run">ऊँचाई : दूरी</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">छत की पिच</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">ऊँचाई</string>
+    <string name="measure_run">दूरी</string>
+    <string name="measure_mode_absolute">निरपेक्ष</string>
+    <string name="measure_mode_relative">सापेक्ष</string>
+    <string name="measure_from_gravity">ऊर्ध्वाधर से कोण</string>
+    <string name="measure_from_zero">शून्य से कोण</string>
+    <string name="measure_reference">संदर्भ</string>
+    <string name="measure_mode_magnetic">चुंबकीय</string>
+    <string name="measure_mode_true">वास्तविक</string>
+    <string name="measure_heading">दिशा</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">कैलिब्रेट करें: फ़ोन को 8 के आकार में घुमाएँ</string>
+    <string name="measure_field">क्षेत्र</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">सटीकता</string>
+    <string name="measure_accuracy_high">उच्च</string>
+    <string name="measure_accuracy_medium">मध्यम</string>
+    <string name="measure_accuracy_poor">कम</string>
+    <string name="measure_accuracy_poor_badge">कम सटीकता</string>
+    <string name="measure_declination">दिक्पात</string>
+    <string name="measure_no_location">लोकेशन उपलब्ध नहीं। चुंबकीय उत्तर दिखाया जा रहा है।</string>
+    <string name="measure_help_level">फ़ोन को सीधा रखें, या किसी सतह के साथ खड़ा पकड़ें। बुलबुला ऊँची तरफ़ जाता है। रोकें रीडिंग को रोककर सहेजता है। कैलिब्रेट करें एक फ़्लिप टेस्ट चलाता है जो सेंसर का ऑफ़सेट हटाता है।</string>
+    <string name="measure_help_inclinometer">फ़ोन को ढलान पर रखें, या खड़ा पकड़कर एक किनारे को ढलान से मिलाएँ (45° तक)। शून्य सेट करें किसी संदर्भ से मापता है। रोकें रीडिंग को रोककर सहेजता है।</string>
+    <string name="measure_help_protractor">फ़ोन को सीधा खड़ा पकड़कर घुमाएँ। निरपेक्ष ऊर्ध्वाधर से मापता है। शून्य सापेक्ष कोण के लिए संदर्भ तय करता है। रोकें रीडिंग को रोककर सहेजता है।</string>
+    <string name="measure_help_compass">फ़ोन को समतल पकड़ें। धातु और चुंबक से दूर रखें। वास्तविक उत्तर के लिए आपकी अनुमानित लोकेशन चाहिए।</string>
+    <string name="measure_sound_fast">तेज़</string>
+    <string name="measure_sound_slow">धीमा</string>
+    <string name="measure_sound_min">न्यूनतम</string>
+    <string name="measure_sound_average">औसत (Leq)</string>
+    <string name="measure_sound_max">अधिकतम</string>
+    <string name="measure_sound_graph">पिछले 60 सेकंड</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">बहुत शांत</string>
+    <string name="measure_sound_calm">शांत कमरा</string>
+    <string name="measure_sound_conversation">सामान्य बातचीत</string>
+    <string name="measure_sound_loud">तेज़ आवाज़</string>
+    <string name="measure_sound_very_loud">बहुत तेज़ आवाज़</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · अधिकतम %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">अनुमान · प्रमाणित साउंड मीटर नहीं</string>
+    <string name="measure_listening">सुन रहा है…</string>
+    <string name="measure_microphone_needed">माइक्रोफ़ोन की अनुमति ज़रूरी है। ऑडियो कभी रिकॉर्ड, सहेजा या भेजा नहीं जाता।</string>
+    <string name="measure_microphone_blocked">माइक्रोफ़ोन की अनुमति बंद है। ऐप सेटिंग में इसे चालू करें।</string>
+    <string name="measure_microphone_busy">माइक्रोफ़ोन व्यस्त या अनुपलब्ध है</string>
+    <string name="measure_allow_microphone">माइक्रोफ़ोन की अनुमति दें</string>
+    <string name="measure_open_settings">सेटिंग खोलें</string>
+    <string name="measure_not_now">अभी नहीं</string>
+    <string name="measure_help_sound">ध्वनि स्तर का अनुमान दिखाता है। फ़ोन के माइक्रोफ़ोन प्रमाणित साउंड लेवल मीटर नहीं होते। A, C और Z आवृत्ति भारांक हैं; तेज़ और धीमा प्रतिक्रिया की गति तय करते हैं। माइक्रोफ़ोन केवल इस स्क्रीन के खुले रहने पर उपयोग होता है और ऑडियो कभी सहेजा या भेजा नहीं जाता।</string>
+    <string name="settings_section_measure">माप</string>
+    <string name="settings_measure_units">मापन इकाइयाँ</string>
+    <string name="settings_measure_units_summary">लंबाई, दूरी, क्षेत्रफल, आयतन, कोण, ध्वनि</string>
+    <string name="settings_measure_units_note">माप टूल में डिफ़ॉल्ट रूप से उपयोग होती हैं। टूल में स्क्रीन पर इकाई बदली जा सकती है।</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">टूल में स्क्रीन चालू रखें</string>
+    <string name="settings_level_calibration">लेवल कैलिब्रेशन</string>
+    <string name="settings_level_calibration_summary">कैलिब्रेट करने के लिए बबल लेवल खोलता है</string>
+    <string name="settings_guide_summary">हर टूल के लिए चरण-दर-चरण मदद</string>
+    <string name="settings_startup_last_used">पिछली बार उपयोग किया टूल</string>
+    <string name="unit_group_length">लंबाई</string>
+    <string name="unit_group_distance">लंबी दूरी</string>
+    <string name="unit_group_area">क्षेत्रफल</string>
+    <string name="unit_group_volume">आयतन</string>
+    <string name="unit_group_angle">कोण</string>
+    <string name="unit_group_sound">ध्वनि</string>
+    <string name="shapes_help">वृत्त: त्रिज्या, व्यास या परिधि लिखें। 3 भुजाएँ: त्रिभुज की भुजाएँ लिखें। आधार, ऊँचाई: दोनों लिखें।</string>
+    <string name="shapes_circle">वृत्त</string>
+    <string name="shapes_radius">त्रिज्या</string>
+    <string name="shapes_diameter">व्यास</string>
+    <string name="shapes_circumference">परिधि</string>
+    <string name="shapes_circumference_short">परिधि</string>
+    <string name="shapes_three_sides">3 भुजाएँ</string>
+    <string name="shapes_base_height">आधार, ऊँचाई</string>
+    <string name="shapes_side_a">भुजा a</string>
+    <string name="shapes_side_b">भुजा b</string>
+    <string name="shapes_side_c">भुजा c</string>
+    <string name="shapes_base">आधार</string>
+    <string name="shapes_height">ऊँचाई</string>
+    <string name="shapes_area">क्षेत्रफल</string>
+    <string name="shapes_perimeter">परिमाप</string>
+    <string name="shapes_angles">कोण</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">इन भुजाओं से त्रिभुज नहीं बन सकता</string>
+    <string name="shapes_formula_circle">क्षेत्रफल = π × त्रिज्या²</string>
+    <string name="shapes_formula_heron">क्षेत्रफल = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">क्षेत्रफल = आधार × ऊँचाई ÷ 2</string>
+    <string name="measure_result">परिणाम</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">शून्य से बड़े मान लिखें</string>
+    <string name="measure_copied">परिणाम कॉपी हुआ</string>
+    <string name="measure_unit">इकाई</string>
+    <string name="measure_unit_of">%1$s की इकाई, %2$s</string>
+    <string name="measure_formula">सूत्र</string>
+    <string name="measure_space">स्पेस</string>
+    <string name="volume_help">आकृति चुनें, फिर उसके माप लिखें। इकाई बदलने के लिए उस पर टैप करें। Graphy दिखाता है कि पहले माप के साथ आयतन कैसे बदलता है।</string>
+    <string name="volume_box">घनाभ</string>
+    <string name="volume_cylinder">बेलन</string>
+    <string name="volume_sphere">गोला</string>
+    <string name="volume_cone">शंकु</string>
+    <string name="volume_length">लंबाई</string>
+    <string name="volume_width">चौड़ाई</string>
+    <string name="volume_height">ऊँचाई</string>
+    <string name="volume_radius">त्रिज्या</string>
+    <string name="volume_caption">आयतन</string>
+    <string name="volume_floor_area">फ़र्श का क्षेत्रफल</string>
+    <string name="volume_wall_area">दीवार का क्षेत्रफल</string>
+    <string name="volume_litres">लीटर</string>
+    <string name="volume_cubic_feet">घन फ़ीट</string>
+    <string name="volume_cubic_metres">घन मीटर</string>
+    <string name="volume_formula_box">लंबाई × चौड़ाई × ऊँचाई</string>
+    <string name="volume_formula_cylinder">π × त्रिज्या² × ऊँचाई</string>
+    <string name="volume_formula_sphere">4/3 × π × त्रिज्या³</string>
+    <string name="volume_formula_cone">π × त्रिज्या² × ऊँचाई ÷ 3</string>
+</resources>

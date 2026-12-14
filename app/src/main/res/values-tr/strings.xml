@@ -1331,4 +1331,6 @@
     <string name="finance_download_chart">Grafiği indir</string>
     <string name="finance_close">Kapat</string>
     <string name="finance_assumptions">Varsayımlar</string>
+    <string name="explore_favorites_hint">Bir araç arayın ve buraya eklemek için kalbe dokunun.</string>
+    <string name="explore_favorites_full">En fazla %1$d favori olabilir. Önce birini kaldırın.</string>
 </resources>

@@ -16,16 +16,99 @@ public class Preferences {
 
     public static final String PREFS_STARTUP_SCREEN = "startup_screen";
 
+    /** Start-up choice meaning "reopen the tool used last"; not a catalog id. */
+    public static final String STARTUP_LAST_USED = "last_used";
+    private static final String PREFS_LAST_USED_TOOL = "last_used_tool";
+
+    public void setLastUsedTool(String id) {
+        if (net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(id)) {
+            mPrefs.edit().putString(PREFS_LAST_USED_TOOL, id).apply();
+        }
+    }
+
+    /** Catalog id to open on launch: the choice itself, or the last used tool it points to. */
+    public String getStartupTarget() {
+        String choice = getStartupScreen();
+        if (!STARTUP_LAST_USED.equals(choice)) return choice;
+        String last = mPrefs.getString(PREFS_LAST_USED_TOOL, null);
+        return last != null && net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(last)
+                ? last : net.smartlogic.unitconverter.model.CalculatorCatalog.ID_BASIC;
+    }
+
+    public void setMeasureKeepScreenOn(boolean on) {
+        mPrefs.edit().putBoolean(PREFS_MEASURE_KEEP_SCREEN_ON, on).apply();
+    }
+
     public String getStartupScreen() {
         Object value = mPrefs.getAll().get(PREFS_STARTUP_SCREEN);
+        if (STARTUP_LAST_USED.equals(value)) return STARTUP_LAST_USED;
         if (value instanceof String && net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId((String) value)) return (String) value;
         return net.smartlogic.unitconverter.model.CalculatorCatalog.ID_BASIC;
     }
 
     public void setStartupScreen(String screen) {
-        if (net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(screen)) {
+        if (STARTUP_LAST_USED.equals(screen) || net.smartlogic.unitconverter.model.CalculatorCatalog.isStartupId(screen)) {
             mPrefs.edit().putString(PREFS_STARTUP_SCREEN, screen).apply();
         }
+    }
+
+    public static final String PREFS_MEASURE_UNIT_LENGTH = "measure_unit_length";
+    public static final String PREFS_MEASURE_UNIT_DISTANCE = "measure_unit_distance";
+    public static final String PREFS_MEASURE_UNIT_AREA = "measure_unit_area";
+    public static final String PREFS_MEASURE_UNIT_VOLUME = "measure_unit_volume";
+    public static final String PREFS_MEASURE_UNIT_ANGLE = "measure_unit_angle";
+    public static final String PREFS_MEASURE_UNIT_SOUND = "measure_unit_sound";
+    public static final String PREFS_MEASURE_KEEP_SCREEN_ON = "measure_keep_screen_on";
+    private static final String PREFS_CALIB_LEVEL_X = "calib_level_offset_x";
+    private static final String PREFS_CALIB_LEVEL_Y = "calib_level_offset_y";
+    private static final String PREFS_CALIB_LEVEL_DATE = "calib_level_date";
+
+    /** Stored unit symbol for one of the PREFS_MEASURE_UNIT_* keys; metric unless the region is imperial. */
+    public String getMeasureUnit(String key) {
+        boolean imperial = java.util.Arrays.asList("US", "GB", "LR", "MM")
+                .contains(java.util.Locale.getDefault().getCountry());
+        String fallback = switch (key) {
+            case PREFS_MEASURE_UNIT_LENGTH -> imperial ? "ft" : "m";
+            case PREFS_MEASURE_UNIT_DISTANCE -> imperial ? "mi" : "km";
+            case PREFS_MEASURE_UNIT_AREA -> imperial ? "ft²" : "m²";
+            case PREFS_MEASURE_UNIT_VOLUME -> imperial ? "ft³" : "m³";
+            case PREFS_MEASURE_UNIT_SOUND -> "dB(A)";
+            default -> "°";
+        };
+        return mPrefs.getString(key, fallback);
+    }
+
+    public void setMeasureUnit(String key, String unit) {
+        mPrefs.edit().putString(key, unit).apply();
+    }
+
+    /** Millimetres per screen pixel from the bank-card calibration, or 0 if never calibrated. */
+    public float getRulerMmPerPixel() { return mPrefs.getFloat("calib_ruler_mm_per_px", 0f); }
+
+    public int getRulerDensity() { return mPrefs.getInt("calib_ruler_density", 0); }
+
+    public void setRulerCalibration(float mmPerPixel, int densityDpi) {
+        mPrefs.edit().putFloat("calib_ruler_mm_per_px", mmPerPixel)
+                .putInt("calib_ruler_density", densityDpi).apply();
+    }
+
+    public boolean isMeasureKeepScreenOn() {
+        return mPrefs.getBoolean(PREFS_MEASURE_KEEP_SCREEN_ON, true);
+    }
+
+    /** Correction in dB against a reference meter; 0 until one is stored. */
+    public float getSoundOffset() { return mPrefs.getFloat("calib_sound_offset_db", 0f); }
+
+    public float getLevelOffsetX() { return mPrefs.getFloat(PREFS_CALIB_LEVEL_X, 0f); }
+
+    public float getLevelOffsetY() { return mPrefs.getFloat(PREFS_CALIB_LEVEL_Y, 0f); }
+
+    /** Epoch milliseconds of the last saved flip test, or 0 if none. */
+    public long getLevelCalibrationDate() { return mPrefs.getLong(PREFS_CALIB_LEVEL_DATE, 0L); }
+
+    public void setLevelCalibration(float offsetX, float offsetY, long date) {
+        mPrefs.edit().putFloat(PREFS_CALIB_LEVEL_X, offsetX).putFloat(PREFS_CALIB_LEVEL_Y, offsetY)
+                .putLong(PREFS_CALIB_LEVEL_DATE, date).apply();
     }
 
     public static final String PREFS_SELECTED_THEME = "selected_theme";

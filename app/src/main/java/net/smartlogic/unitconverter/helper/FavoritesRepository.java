@@ -13,6 +13,8 @@ public final class FavoritesRepository {
 
     private static final String PREFS_NAME = "favorites_prefs";
     private static final String KEY_IDS = "favorite_calculator_ids";
+    /** The Explore grid holds two rows of four. */
+    public static final int MAX_FAVORITES = 8;
 
     private static FavoritesRepository instance;
 
@@ -38,6 +40,15 @@ public final class FavoritesRepository {
 
     public boolean isFavorite(@NonNull String calculatorId) {
         return getFavoriteIds().contains(calculatorId);
+    }
+
+    /** True when another favourite would not fit. Ids of removed tools do not count. */
+    public boolean isFull() {
+        int count = 0;
+        for (String id : getFavoriteIds()) {
+            if (net.smartlogic.unitconverter.model.CalculatorCatalog.getById(id) != null) count++;
+        }
+        return count >= MAX_FAVORITES;
     }
 
     public void setFavorite(@NonNull String calculatorId, boolean favorite) {

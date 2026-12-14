@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="guide_pager" type="id" />
+    <string name="guide_title">Guide</string>
+    <string name="guide_open">Open %1$s</string>
+    <string name="guide_open_all">Open all guides</string>
+    <string name="guide_tips">Tips for accuracy</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+
+    <string-array name="guide_level_steps">
+        <item>Place the phone flat on the surface</item>
+        <item>Wait a moment for the bubble to settle</item>
+        <item>Read the tilt, or switch to Spirit or Plumb</item>
+        <item>Tap Hold to keep the reading</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Calibrate before important jobs</item>
+        <item>Turn the phone 180° to check for offset</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Rest the phone along the slope</item>
+        <item>Choose degrees, percent or pitch</item>
+        <item>Tap Set zero to measure from another surface</item>
+        <item>Tap Hold to keep the reading</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Remove thick cases that tilt the phone</item>
+        <item>Keep the phone still while you read it</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Hold the phone upright with one edge on the object</item>
+        <item>Tap Zero to set a reference angle</item>
+        <item>Turn to the target angle</item>
+        <item>Tap Hold to keep the reading</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Remove thick cases that tilt the phone</item>
+        <item>Turn the phone without moving it away from the edge</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Hold the phone flat</item>
+        <item>If asked, move it in a figure of eight</item>
+        <item>Choose magnetic or true north</item>
+        <item>Tap Hold to keep the heading</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Stay away from magnets and large metal objects</item>
+        <item>True north needs your approximate location</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Pick a shape</item>
+        <item>Type its dimensions</item>
+        <item>Tap a unit to change it</item>
+        <item>Open Graphy to see how the volume changes</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Measure the inside for capacity</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Choose which side to find</item>
+        <item>Type the other two sides</item>
+        <item>Read the side, angles, area and perimeter</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>The hypotenuse must be the longest side</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Choose circle or triangle</item>
+        <item>Type the known values</item>
+        <item>Read the area and perimeter</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Three sides must be able to form a triangle</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>Type a decimal to get the nearest inch fraction</item>
+        <item>Or type a fraction to get the decimal</item>
+        <item>Use the space key between inches and fraction</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Check the rounding error before you cut</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Allow the microphone when asked</item>
+        <item>Pick dB(A), dB(C) or dB(Z)</item>
+        <item>Read the level, minimum, average and maximum</item>
+        <item>Tap Hold to keep the reading</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>This is an estimate, not a certified sound meter</item>
+        <item>Do not cover the microphone</item>
+        <item>Audio is never stored or sent</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Calibrate once with a bank card</item>
+        <item>Lay the object along the ruler</item>
+        <item>Drag the two handles to its ends</item>
+        <item>Tap Lock to keep the length</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Without calibration the values are approximate</item>
+        <item>Use a drawing scale to read plans</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Type a length with the feet and inches keys</item>
+        <item>Choose add, subtract, multiply or divide</item>
+        <item>Type the second value</item>
+        <item>Tap equals and pick the result unit</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Add a unit to each length before adding</item>
+        <item>Choose the fraction precision for inches</item>
+    </string-array>
+</resources>

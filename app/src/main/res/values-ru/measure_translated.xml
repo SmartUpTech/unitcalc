@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- measure.xml -->
+    <string name="drawer_section_measure">Измерения</string>
+    <string name="measure_tool_level">Пузырьковый уровень</string>
+    <string name="measure_tool_inclinometer">Инклинометр</string>
+    <string name="measure_tool_protractor">Транспортир</string>
+    <string name="measure_tool_compass">Компас</string>
+    <string name="measure_tool_volume">Объём</string>
+    <string name="measure_tool_pythagoras">Пифагор</string>
+    <string name="measure_tool_shapes">Фигуры</string>
+    <string name="measure_tool_fractions">Дроби</string>
+    <string name="measure_tool_sound">Шумомер</string>
+    <string name="measure_help">Как пользоваться</string>
+    <string name="measure_reset">Сброс</string>
+    <string name="measure_saved">Сохранено в историю</string>
+    <!-- measure_fraction.xml -->
+    <string name="fraction_help">Введите десятичное число, чтобы получить ближайшую дробь дюйма, или дробь, чтобы получить десятичное число. Клавиша пробела отделяет целые дюймы от дроби.</string>
+    <string name="fraction_decimal">Десятичное</string>
+    <string name="fraction_fraction">Дробь</string>
+    <string name="fraction_in">in</string>
+    <string name="fraction_exact">● Точно · без ошибки округления</string>
+    <string name="fraction_error">● Ошибка округления %1$s in</string>
+    <string name="fraction_invalid">Введите дробь, например 3 5/16</string>
+    <string name="fraction_zero">Знаменатель не может быть нулём</string>
+    <string name="fraction_mm">Миллиметры</string>
+    <string name="fraction_cm">Сантиметры</string>
+    <string name="fraction_mm_value">%1$s mm</string>
+    <string name="fraction_cm_value">%1$s cm</string>
+    <string name="fraction_formula">дюймы = числитель ÷ знаменатель</string>
+    <!-- measure_guide.xml -->
+    <string name="guide_title">Руководство</string>
+    <string name="guide_open">Открыть: %1$s</string>
+    <string name="guide_open_all">Все руководства</string>
+    <string name="guide_tips">Советы по точности</string>
+    <string name="guide_step">%1$d.  %2$s</string>
+    <string name="guide_tip">•  %1$s</string>
+    <string-array name="guide_level_steps">
+        <item>Положите телефон плашмя на поверхность</item>
+        <item>Подождите, пока пузырёк остановится</item>
+        <item>Считайте наклон или выберите «Ватерпас» или «Отвес»</item>
+        <item>Нажмите «Фикс.», чтобы сохранить показание</item>
+    </string-array>
+    <string-array name="guide_level_tips">
+        <item>Откалибруйте перед важной работой</item>
+        <item>Поверните телефон на 180°, чтобы проверить смещение</item>
+    </string-array>
+    <string-array name="guide_inclinometer_steps">
+        <item>Приложите телефон вдоль склона</item>
+        <item>Выберите градусы, проценты или уклон крыши</item>
+        <item>Нажмите «Задать ноль», чтобы мерить от другой поверхности</item>
+        <item>Нажмите «Фикс.», чтобы сохранить показание</item>
+    </string-array>
+    <string-array name="guide_inclinometer_tips">
+        <item>Снимите толстый чехол, наклоняющий телефон</item>
+        <item>Не двигайте телефон во время считывания</item>
+    </string-array>
+    <string-array name="guide_protractor_steps">
+        <item>Держите телефон вертикально, приложив край к предмету</item>
+        <item>Нажмите «Ноль», чтобы задать опорный угол</item>
+        <item>Поверните до нужного угла</item>
+        <item>Нажмите «Фикс.», чтобы сохранить показание</item>
+    </string-array>
+    <string-array name="guide_protractor_tips">
+        <item>Снимите толстый чехол, наклоняющий телефон</item>
+        <item>Поворачивайте телефон, не отрывая от края</item>
+    </string-array>
+    <string-array name="guide_compass_steps">
+        <item>Держите телефон горизонтально</item>
+        <item>Если попросят, опишите им восьмёрку</item>
+        <item>Выберите магнитный или истинный север</item>
+        <item>Нажмите «Фикс.», чтобы сохранить азимут</item>
+    </string-array>
+    <string-array name="guide_compass_tips">
+        <item>Держитесь подальше от магнитов и крупных металлических предметов</item>
+        <item>Для истинного севера нужно примерное местоположение</item>
+    </string-array>
+    <string-array name="guide_volume_steps">
+        <item>Выберите фигуру</item>
+        <item>Введите размеры</item>
+        <item>Нажмите на единицу, чтобы изменить её</item>
+        <item>Откройте Graphy, чтобы увидеть, как меняется объём</item>
+    </string-array>
+    <string-array name="guide_volume_tips">
+        <item>Для вместимости измеряйте изнутри</item>
+    </string-array>
+    <string-array name="guide_pythagoras_steps">
+        <item>Выберите, какую сторону найти</item>
+        <item>Введите две другие стороны</item>
+        <item>Считайте сторону, углы, площадь и периметр</item>
+    </string-array>
+    <string-array name="guide_pythagoras_tips">
+        <item>Гипотенуза должна быть самой длинной стороной</item>
+    </string-array>
+    <string-array name="guide_shapes_steps">
+        <item>Выберите круг или треугольник</item>
+        <item>Введите известные значения</item>
+        <item>Считайте площадь и периметр</item>
+    </string-array>
+    <string-array name="guide_shapes_tips">
+        <item>Из трёх сторон должен получаться треугольник</item>
+    </string-array>
+    <string-array name="guide_fractions_steps">
+        <item>Введите десятичное число, чтобы получить ближайшую дробь дюйма</item>
+        <item>Или введите дробь, чтобы получить десятичное число</item>
+        <item>Отделяйте дюймы от дроби клавишей пробела</item>
+    </string-array>
+    <string-array name="guide_fractions_tips">
+        <item>Перед резкой проверьте ошибку округления</item>
+    </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Разрешите доступ к микрофону по запросу</item>
+        <item>Выберите dB(A), dB(C) или dB(Z)</item>
+        <item>Смотрите уровень, минимум, среднее и максимум</item>
+        <item>Нажмите «Фикс.», чтобы сохранить показание</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>Это оценка, а не сертифицированный шумомер</item>
+        <item>Не закрывайте микрофон</item>
+        <item>Звук не хранится и не передаётся</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Один раз откалибруйте по банковской карте</item>
+        <item>Положите предмет вдоль линейки</item>
+        <item>Перетащите два маркера к его краям</item>
+        <item>Нажмите «Закрепить», чтобы сохранить длину</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Без калибровки значения приблизительные</item>
+        <item>Для чтения планов используйте масштаб чертежа</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Введите длину клавишами футов и дюймов</item>
+        <item>Выберите сложение, вычитание, умножение или деление</item>
+        <item>Введите второе значение</item>
+        <item>Нажмите «равно» и выберите единицу результата</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Перед сложением укажите единицу у каждой длины</item>
+        <item>Выберите точность дроби для дюймов</item>
+    </string-array>
+    <!-- measure_measurecalc.xml -->
+    <string name="measure_tool_calc">Калькулятор размеров</string>
+    <string name="measurecalc_help">Складывайте, вычитайте, умножайте и делите футы и дюймы. Ставьте ′ после футов и ″ после дюймов. Чтобы ввести 6½ дюйма, наберите 6, пробел, 1, /, 2, затем ″.</string>
+    <string name="measurecalc_feet_key">′ ft</string>
+    <string name="measurecalc_inches_key">″ in</string>
+    <string name="measurecalc_fraction_bar">Дробная черта</string>
+    <string name="measurecalc_unit_ft_in">ft-in</string>
+    <string name="measurecalc_unit_in">in</string>
+    <string name="measurecalc_unit_ft">ft</string>
+    <string name="measurecalc_unit_m">m</string>
+    <string name="measurecalc_result_unit">Результат: %1$s</string>
+    <string name="measurecalc_fraction">Дробь 1/%1$d</string>
+    <string name="measurecalc_equivalents">%1$s in · %2$s ft · %3$s m</string>
+    <string name="measurecalc_term">Значение %1$d</string>
+    <string name="measurecalc_incomplete">Завершите выражение</string>
+    <string name="measurecalc_units">Перед сложением укажите ′ или ″ у каждой длины</string>
+    <string name="measurecalc_zero">Деление на ноль невозможно</string>
+    <string name="measurecalc_dimension">Эти единицы нельзя объединить</string>
+    <!-- measure_projects.xml -->
+    <string name="projects_title">Проекты</string>
+    <string name="projects_new">Новый проект</string>
+    <string name="projects_name">Название проекта</string>
+    <string name="projects_search_hint">Поиск проектов</string>
+    <string name="projects_empty">Пока нет проектов. Создайте проект или нажмите «В проект» в измерительном инструменте.</string>
+    <string name="projects_no_match">Проекты не найдены</string>
+    <string name="projects_row_summary">%1$s · %2$s</string>
+    <plurals name="projects_measurements">
+        <item quantity="one">%d измерение</item>
+        <item quantity="few">%d измерения</item>
+        <item quantity="many">%d измерений</item>
+        <item quantity="other">%d измерения</item>
+    </plurals>
+    <string name="project_rename">Переименовать проект</string>
+    <string name="project_delete">Удалить проект</string>
+    <string name="project_deleted">Проект удалён</string>
+    <string name="project_item_delete">Удалить «%1$s»</string>
+    <string name="project_item_deleted">Измерение удалено</string>
+    <string name="project_note">Заметка</string>
+    <string name="project_note_hint">Нажмите, чтобы добавить заметку</string>
+    <string name="project_measurements">Измерения</string>
+    <string name="project_no_measurements">Пока нет измерений. Нажмите «В проект» в измерительном инструменте.</string>
+    <string name="project_item_detail">Достоверность: %1$s · %2$s</string>
+    <string name="project_tier_calibrated">откалибровано</string>
+    <string name="project_tier_uncalibrated">без калибровки</string>
+    <string name="project_tier_exact">точно</string>
+    <string name="project_tier_estimate">оценка</string>
+    <string name="project_save">В проект</string>
+    <string name="project_save_title">Куда сохранить «%1$s»</string>
+    <string name="project_saved">Сохранено в «%1$s»</string>
+    <string name="project_nothing_to_save">Сначала зафиксируйте показание или завершите расчёт</string>
+    <string name="project_error">Не получилось. Повторите попытку.</string>
+    <string name="export_title">Экспорт и отправка</string>
+    <string name="export_pdf">Сохранить PDF</string>
+    <string name="export_image">Сохранить фото</string>
+    <string name="export_share">Отправить PDF</string>
+    <string name="export_notes">Добавить заметки</string>
+    <string name="export_accuracy">Добавить сведения о точности</string>
+    <string name="export_saved">Экспортировано</string>
+    <string name="export_date">Экспортировано %1$s</string>
+    <!-- measure_pythagoras.xml -->
+    <string name="pythagoras_help">Выберите, какую сторону найти, и введите две другие. Углы, площадь и периметр рассчитаются сами.</string>
+    <string name="pythagoras_find_c">Найти c</string>
+    <string name="pythagoras_find_a">Найти a</string>
+    <string name="pythagoras_find_b">Найти b</string>
+    <string name="pythagoras_side_a">Сторона a</string>
+    <string name="pythagoras_side_b">Сторона b</string>
+    <string name="pythagoras_side_c">Гипотенуза c</string>
+    <string name="pythagoras_longest">Гипотенуза должна быть самой длинной стороной</string>
+    <string name="pythagoras_area">Площадь</string>
+    <string name="pythagoras_perimeter">Периметр</string>
+    <string name="pythagoras_angles">Углы α · β</string>
+    <string name="pythagoras_angles_value">%1$s° · %2$s°</string>
+    <string name="pythagoras_formula_c">c = √(a² + b²)</string>
+    <string name="pythagoras_formula_a">a = √(c² − b²)</string>
+    <string name="pythagoras_formula_b">b = √(c² − a²)</string>
+    <!-- measure_ruler.xml -->
+    <string name="measure_tool_ruler">Линейка</string>
+    <string name="ruler_help">Перетащите два маркера к краям предмета. Один раз откалибруйте по банковской карте: положите её длинной стороной вдоль линейки, совместите маркеры с краями и сохраните.</string>
+    <string name="ruler_actual">Линейка</string>
+    <string name="ruler_scale">Масштаб чертежа</string>
+    <string name="ruler_scale_value">Масштаб %1$s</string>
+    <string name="ruler_lock">Закрепить</string>
+    <string name="ruler_unlock">Открепить</string>
+    <string name="ruler_calibrate">Калибровка</string>
+    <string name="ruler_save_card">Сохранить размер карты</string>
+    <string name="ruler_card_steps">Совместите маркеры с двумя короткими краями банковской карты</string>
+    <string name="ruler_card_rejected">Расстояние не соответствует банковской карте. Не сохранено.</string>
+    <string name="ruler_calibrated">● Откалибровано под этот экран · 1:1</string>
+    <string name="ruler_uncalibrated">Без калибровки · значения приблизительные</string>
+    <string name="ruler_inches">%1$s in</string>
+    <string name="ruler_cm">%1$s cm</string>
+    <string name="ruler_metres">%1$s m</string>
+    <string name="ruler_feet">%1$s ft</string>
+    <!-- measure_sensor.xml -->
+    <string name="measure_hold">Фикс.</string>
+    <string name="measure_resume">Далее</string>
+    <string name="measure_held">Зафиксированное показание</string>
+    <string name="measure_calibrate">Калибровка</string>
+    <string name="measure_record">Запись 3 с</string>
+    <string name="measure_save">Сохранить</string>
+    <string name="measure_cancel">Отмена</string>
+    <string name="measure_set_zero">Задать ноль</string>
+    <string name="measure_zero">Ноль</string>
+    <string name="measure_readout_description">%1$s: %2$s</string>
+    <string name="measure_calibrated">Откалибровано</string>
+    <string name="measure_uncalibrated">Без калибровки</string>
+    <string name="measure_no_sensor">В телефоне нет датчика для этого инструмента</string>
+    <string name="measure_hold_still">Не двигайте</string>
+    <string name="measure_hold_upright">Держите телефон вертикально</string>
+    <string name="measure_less_stable">Наклон от уровня (менее стабильно без гироскопа)</string>
+    <string name="measure_tilt_from_level">Наклон от уровня</string>
+    <string name="measure_mode_bubble">Пузырёк</string>
+    <string name="measure_mode_spirit">Ватерпас</string>
+    <string name="measure_mode_plumb">Отвес</string>
+    <string name="measure_x_axis">Ось X</string>
+    <string name="measure_y_axis">Ось Y</string>
+    <string name="measure_x_offset">Смещение X</string>
+    <string name="measure_y_offset">Смещение Y</string>
+    <string name="measure_surface_tilt">Наклон поверхности</string>
+    <string name="measure_level_history">X %1$s · Y %2$s</string>
+    <string name="measure_calibration">Калибровка уровня</string>
+    <string name="measure_calibration_first">Положите ровно</string>
+    <string name="measure_calibration_second">Поверните на 180°</string>
+    <string name="measure_calibration_result">Проверка разворотом готова</string>
+    <string name="measure_calibration_first_hint">Экраном вверх на ровной поверхности, затем нажмите «Запись»</string>
+    <string name="measure_calibration_second_hint">На том же месте, повернув на пол-оборота, нажмите «Запись»</string>
+    <string name="measure_calibration_recording">Идёт запись. Не двигайте телефон.</string>
+    <string name="measure_calibration_honest">Измерено на этом телефоне. Точность не гарантируется.</string>
+    <string name="measure_mode_degrees">Градусы</string>
+    <string name="measure_mode_percent">Проценты</string>
+    <string name="measure_mode_pitch">Уклон</string>
+    <string name="measure_slope_angle">Угол уклона</string>
+    <string name="measure_relative_slope">Уклон от нуля</string>
+    <string name="measure_rise_run">Подъём : пролёт</string>
+    <string name="measure_rise_run_value">1 : %1$s</string>
+    <string name="measure_roof_pitch">Уклон крыши</string>
+    <string name="measure_pitch_value">%1$s / 12</string>
+    <string name="measure_incline_history">%1$s · %2$s</string>
+    <string name="measure_rise">подъём</string>
+    <string name="measure_run">пролёт</string>
+    <string name="measure_mode_absolute">Абсолютный</string>
+    <string name="measure_mode_relative">Относительный</string>
+    <string name="measure_from_gravity">Угол от вертикали</string>
+    <string name="measure_from_zero">Угол от нуля</string>
+    <string name="measure_reference">Опорный угол</string>
+    <string name="measure_mode_magnetic">Магнитный</string>
+    <string name="measure_mode_true">Истинный</string>
+    <string name="measure_heading">Азимут</string>
+    <string name="measure_heading_value">%1$s %2$d°</string>
+    <string name="measure_figure_eight">Калибровка: опишите телефоном восьмёрку</string>
+    <string name="measure_field">Поле</string>
+    <string name="measure_field_value">%1$s µT</string>
+    <string name="measure_accuracy">Точность</string>
+    <string name="measure_accuracy_high">Высокая</string>
+    <string name="measure_accuracy_medium">Средняя</string>
+    <string name="measure_accuracy_poor">Низкая</string>
+    <string name="measure_accuracy_poor_badge">Низкая точность</string>
+    <string name="measure_declination">Склонение</string>
+    <string name="measure_no_location">Местоположение недоступно. Показан магнитный север.</string>
+    <string name="measure_help_level">Положите телефон плашмя или приложите вертикально к поверхности. Пузырёк смещается к более высокой стороне. «Фикс.» фиксирует и сохраняет показание. «Калибровка» запускает проверку разворотом, убирающую смещение датчика.</string>
+    <string name="measure_help_inclinometer">Положите телефон на склон или держите вертикально, совместив край со склоном (до 45°). «Задать ноль» измеряет от опорной поверхности. «Фикс.» фиксирует и сохраняет.</string>
+    <string name="measure_help_protractor">Держите телефон вертикально и поворачивайте. «Абсолютный» измеряет от вертикали. «Ноль» задаёт опорный угол для относительного измерения. «Фикс.» фиксирует и сохраняет.</string>
+    <string name="measure_help_compass">Держите телефон горизонтально, вдали от металла и магнитов. Для истинного севера нужно примерное местоположение.</string>
+    <string name="measure_sound_fast">Быстро</string>
+    <string name="measure_sound_slow">Медленно</string>
+    <string name="measure_sound_min">Мин.</string>
+    <string name="measure_sound_average">Сред. (Leq)</string>
+    <string name="measure_sound_max">Макс.</string>
+    <string name="measure_sound_graph">Последние 60 секунд</string>
+    <string name="measure_sound_caption">%1$s · %2$s · %3$s</string>
+    <string name="measure_sound_quiet">очень тихо</string>
+    <string name="measure_sound_calm">тихая комната</string>
+    <string name="measure_sound_conversation">обычный разговор</string>
+    <string name="measure_sound_loud">громко</string>
+    <string name="measure_sound_very_loud">очень громко</string>
+    <string name="measure_sound_history">%1$s · Leq %2$s · Макс. %3$s</string>
+    <string name="measure_sound_result">%1$s %2$s</string>
+    <string name="measure_sound_estimate">Оценка · не сертифицированный шумомер</string>
+    <string name="measure_listening">Идёт измерение…</string>
+    <string name="measure_microphone_needed">Нужен доступ к микрофону. Звук не записывается, не хранится и не передаётся.</string>
+    <string name="measure_microphone_blocked">Доступ к микрофону отключён. Включите его в настройках приложения.</string>
+    <string name="measure_microphone_busy">Микрофон занят или недоступен</string>
+    <string name="measure_allow_microphone">Разрешить микрофон</string>
+    <string name="measure_open_settings">Открыть настройки</string>
+    <string name="measure_not_now">Не сейчас</string>
+    <string name="measure_help_sound">Показывает примерный уровень звука. Микрофоны телефонов не являются сертифицированными шумомерами. A, C и Z — частотные коррекции; «Быстро» и «Медленно» задают скорость отклика. Микрофон используется, только пока открыт этот экран; звук не хранится и не передаётся.</string>
+    <!-- measure_settings.xml -->
+    <string name="settings_section_measure">Измерения</string>
+    <string name="settings_measure_units">Единицы измерения</string>
+    <string name="settings_measure_units_summary">Длина, расстояние, площадь, объём, угол, звук</string>
+    <string name="settings_measure_units_note">Используются по умолчанию в измерительных инструментах. Единицы можно сменить и на экране инструмента.</string>
+    <string name="settings_measure_units_value">%1$s · %2$s · %3$s</string>
+    <string name="settings_keep_screen_on">Не выключать экран в инструментах</string>
+    <string name="settings_level_calibration">Калибровка уровня</string>
+    <string name="settings_level_calibration_summary">Открывает пузырьковый уровень для калибровки</string>
+    <string name="settings_guide_summary">Пошаговая помощь по каждому инструменту</string>
+    <string name="settings_startup_last_used">Последний инструмент</string>
+    <string name="unit_group_length">Длина</string>
+    <string name="unit_group_distance">Расстояние</string>
+    <string name="unit_group_area">Площадь</string>
+    <string name="unit_group_volume">Объём</string>
+    <string name="unit_group_angle">Угол</string>
+    <string name="unit_group_sound">Звук</string>
+    <!-- measure_shapes.xml -->
+    <string name="shapes_help">Круг: введите радиус, диаметр или длину окружности. 3 стороны: введите стороны треугольника. Основание, высота: введите оба значения.</string>
+    <string name="shapes_circle">Круг</string>
+    <string name="shapes_radius">Радиус</string>
+    <string name="shapes_diameter">Диаметр</string>
+    <string name="shapes_circumference">Длина окружности</string>
+    <string name="shapes_circumference_short">Окружн.</string>
+    <string name="shapes_three_sides">3 стороны</string>
+    <string name="shapes_base_height">Основание, высота</string>
+    <string name="shapes_side_a">Сторона a</string>
+    <string name="shapes_side_b">Сторона b</string>
+    <string name="shapes_side_c">Сторона c</string>
+    <string name="shapes_base">Основание</string>
+    <string name="shapes_height">Высота</string>
+    <string name="shapes_area">Площадь</string>
+    <string name="shapes_perimeter">Периметр</string>
+    <string name="shapes_angles">Углы</string>
+    <string name="shapes_angles_value">%1$s° · %2$s° · %3$s°</string>
+    <string name="shapes_inequality">Из этих сторон нельзя составить треугольник</string>
+    <string name="shapes_formula_circle">площадь = π × радиус²</string>
+    <string name="shapes_formula_heron">площадь = √(s(s − a)(s − b)(s − c))</string>
+    <string name="shapes_formula_base">площадь = основание × высота ÷ 2</string>
+    <!-- measure_software.xml -->
+    <string name="measure_result">Результат</string>
+    <string name="measure_no_result">—</string>
+    <string name="measure_invalid">Введите значения больше нуля</string>
+    <string name="measure_copied">Результат скопирован</string>
+    <string name="measure_unit">Единица</string>
+    <string name="measure_unit_of">Единица: %1$s, %2$s</string>
+    <string name="measure_formula">Формула</string>
+    <string name="measure_space">Пробел</string>
+    <!-- measure_volume.xml -->
+    <string name="volume_help">Выберите фигуру и введите размеры. Нажмите на единицу, чтобы изменить её. Graphy показывает, как объём меняется с первым размером.</string>
+    <string name="volume_box">Короб</string>
+    <string name="volume_cylinder">Цилиндр</string>
+    <string name="volume_sphere">Шар</string>
+    <string name="volume_cone">Конус</string>
+    <string name="volume_length">Длина</string>
+    <string name="volume_width">Ширина</string>
+    <string name="volume_height">Высота</string>
+    <string name="volume_radius">Радиус</string>
+    <string name="volume_caption">Объём</string>
+    <string name="volume_floor_area">Площадь пола</string>
+    <string name="volume_wall_area">Площадь стен</string>
+    <string name="volume_litres">Литры</string>
+    <string name="volume_cubic_feet">Кубические футы</string>
+    <string name="volume_cubic_metres">Кубические метры</string>
+    <string name="volume_formula_box">длина × ширина × высота</string>
+    <string name="volume_formula_cylinder">π × радиус² × высота</string>
+    <string name="volume_formula_sphere">4/3 × π × радиус³</string>
+    <string name="volume_formula_cone">π × радиус² × высота ÷ 3</string>
+</resources>

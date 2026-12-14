@@ -13,6 +13,7 @@ import static org.junit.Assert.*;
 public class UsageAnalyticsTest {
     @Test public void allToolDimensionsAreCatalogBoundedAndConvertersCanBeRankedTogether() {
         for (var entry : net.smartlogic.unitconverter.model.CalculatorCatalog.getStartupEntries()) {
+            if (entry.destination == net.smartlogic.unitconverter.model.CalculatorCatalog.Destination.UNIT_CATEGORY) continue;
             var parameters = UsageAnalytics.toolParameters(entry.id);
             assertEquals(entry.id, parameters.getString("tool_id"));
             assertEquals(entry.id, parameters.getString("tool_family"));

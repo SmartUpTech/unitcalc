@@ -1331,4 +1331,6 @@
     <string name="finance_download_chart">Tải biểu đồ</string>
     <string name="finance_close">Đóng</string>
     <string name="finance_assumptions">Giả định</string>
+    <string name="explore_favorites_hint">Tìm một công cụ và chạm vào trái tim để thêm vào đây.</string>
+    <string name="explore_favorites_full">Bạn chỉ có thể giữ tối đa %1$d mục yêu thích. Hãy bỏ bớt một mục.</string>
 </resources>

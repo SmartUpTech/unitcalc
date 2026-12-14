@@ -138,6 +138,8 @@ public final class ConverterPickerDialogFragment extends DialogFragment {
         searchBox.setEndIconTintList(ColorStateList.valueOf(theme.secondaryContentColor()));
         search = root.findViewById(R.id.converter_picker_search);
         search.setTextColor(theme.primaryContentColor());
+        // TextInputLayout tints the cursor itself, so the colour has to go through it.
+        searchBox.setCursorColor(ColorStateList.valueOf(theme.primaryContentColor()));
         search.setSelectAllOnFocus(false);
         list = root.findViewById(R.id.converter_picker_list);
         TextView empty = root.findViewById(R.id.converter_picker_empty);

@@ -1331,4 +1331,6 @@
     <string name="finance_download_chart">चार्ट डाउनलोड करें</string>
     <string name="finance_close">बंद करें</string>
     <string name="finance_assumptions">मान्यताएँ</string>
+    <string name="explore_favorites_hint">कोई टूल खोजें और यहाँ जोड़ने के लिए दिल पर टैप करें।</string>
+    <string name="explore_favorites_full">आप अधिकतम %1$d पसंदीदा रख सकते हैं। पहले कोई एक हटाएँ।</string>
 </resources>

@@ -1331,4 +1331,6 @@
     <string name="finance_download_chart">Pobierz wykres</string>
     <string name="finance_close">Zamknij</string>
     <string name="finance_assumptions">Założenia</string>
+    <string name="explore_favorites_hint">Wyszukaj narzędzie i dotknij serca, aby je tu dodać.</string>
+    <string name="explore_favorites_full">Możesz mieć maksymalnie %1$d ulubionych. Najpierw usuń jedno.</string>
 </resources>

@@ -30,8 +30,8 @@
 
     <ImageButton
         android:id="@+id/btn_favorite"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="@dimen/converter_touch_target"
+        android:layout_height="@dimen/converter_touch_target"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/toggle_favorite"
         android:padding="@dimen/converter_spacing"
