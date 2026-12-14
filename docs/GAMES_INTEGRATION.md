@@ -84,7 +84,7 @@ serialized off the UI thread. The native bridge validates the current date and
 round and rejects stale/duplicate completions. The website owns catalog-wide
 completion eligibility; Android does not duplicate the hosted catalog.
 
-There are no banner or unsolicited interstitial requests. App-open and rewarded
+There are no banner requests; the only interstitial is one per session on entering a Measure tool. App-open and rewarded
 requests use Google demo units in `BuildConfig.DEBUG`; release uses the app-open
 unit and the owner-provided rewarded unit in `strings.xml`. UMP refreshes from
 MainActivity on launch, all inventory checks `canRequestAds()`, and required
