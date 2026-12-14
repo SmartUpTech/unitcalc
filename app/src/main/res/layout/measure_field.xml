@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/converter_compact_row_spacing"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/measure_field_label"
+        style="@style/ConverterLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="content_secondary" />
+
+    <LinearLayout
+        android:id="@+id/measure_field_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/converter_row_height"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/converter_field_content_inset"
+        android:tag="converter_amount">
+
+        <net.smartlogic.unitconverter.widget.AutoSizeEditText
+            android:id="@+id/measure_field_input"
+            style="@style/ConverterValue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end|center_vertical"
+            android:hint="@string/zero" />
+
+        <TextView
+            android:id="@+id/measure_field_unit"
+            style="@style/ConverterSelectorText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/converter_small_spacing"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minWidth="@dimen/measure_unit_width"
+            android:minHeight="@dimen/measure_compact_field_height"
+            android:tag="content_primary" />
+    </LinearLayout>
+</LinearLayout>

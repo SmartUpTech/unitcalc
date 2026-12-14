@@ -1,5 +1,6 @@
 package net.smartlogic.unitconverter.activity
 
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import net.smartlogic.unitconverter.R
 import net.smartlogic.unitconverter.graphy.compose.theme.GraphyThemeTokens
 import net.smartlogic.unitconverter.helper.Preferences
 import net.smartlogic.unitconverter.measure.guide.GuideActivity
+import net.smartlogic.unitconverter.model.CalculatorCatalog
 
 private val UNIT_GROUPS = listOf(
     Triple(Preferences.PREFS_MEASURE_UNIT_LENGTH, R.string.unit_group_length, R.array.measure_units_length),
@@ -63,6 +65,14 @@ internal fun MeasureSettingsSection(preferences: Preferences, onUnits: () -> Uni
         keepOn = it
         preferences.setMeasureKeepScreenOn(it)
     }
+    SettingsDivider()
+    SettingsRow(stringResource(R.string.settings_level_calibration),
+        summary = stringResource(R.string.settings_level_calibration_summary),
+        onClick = {
+            context.startActivity(Intent(context, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_OPEN_TOOL, CalculatorCatalog.ID_LEVEL)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        })
     SettingsDivider()
     SettingsRow(stringResource(R.string.guide_title), summary = stringResource(R.string.settings_guide_summary),
         onClick = { context.startActivity(GuideActivity.all(context)) })

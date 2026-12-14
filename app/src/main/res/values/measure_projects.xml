@@ -28,6 +28,7 @@
     <string name="project_tier_calibrated">calibrated</string>
     <string name="project_tier_uncalibrated">uncalibrated</string>
     <string name="project_tier_exact">exact</string>
+    <string name="project_tier_estimate">estimate</string>
     <string name="project_save">Save to project</string>
     <string name="project_save_title">Save %1$s to</string>
     <string name="project_saved">Saved to %1$s</string>

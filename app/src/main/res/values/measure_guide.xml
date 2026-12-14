@@ -81,4 +81,35 @@
     <string-array name="guide_fractions_tips">
         <item>Check the rounding error before you cut</item>
     </string-array>
+    <string-array name="guide_sound_steps">
+        <item>Allow the microphone when asked</item>
+        <item>Pick dB(A), dB(C) or dB(Z)</item>
+        <item>Read the level, minimum, average and maximum</item>
+        <item>Tap Hold to keep the reading</item>
+    </string-array>
+    <string-array name="guide_sound_tips">
+        <item>This is an estimate, not a certified sound meter</item>
+        <item>Do not cover the microphone</item>
+        <item>Audio is never stored or sent</item>
+    </string-array>
+    <string-array name="guide_ruler_steps">
+        <item>Calibrate once with a bank card</item>
+        <item>Lay the object along the ruler</item>
+        <item>Drag the two handles to its ends</item>
+        <item>Tap Lock to keep the length</item>
+    </string-array>
+    <string-array name="guide_ruler_tips">
+        <item>Without calibration the values are approximate</item>
+        <item>Use a drawing scale to read plans</item>
+    </string-array>
+    <string-array name="guide_measure_calc_steps">
+        <item>Type a length with the feet and inches keys</item>
+        <item>Choose add, subtract, multiply or divide</item>
+        <item>Type the second value</item>
+        <item>Tap equals and pick the result unit</item>
+    </string-array>
+    <string-array name="guide_measure_calc_tips">
+        <item>Add a unit to each length before adding</item>
+        <item>Choose the fraction precision for inches</item>
+    </string-array>
 </resources>

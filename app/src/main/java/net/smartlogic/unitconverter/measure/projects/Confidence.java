@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 /** Spec confidence tiers, stored as keys so a report never separates a value from how it was obtained. */
 public final class Confidence {
-    static final String CALIBRATED = "calibrated", UNCALIBRATED = "uncalibrated", EXACT = "exact";
+    static final String CALIBRATED = "calibrated", UNCALIBRATED = "uncalibrated", EXACT = "exact", ESTIMATE = "estimate";
     private static final long CALIBRATION_VALID_MS = TimeUnit.DAYS.toMillis(30);
 
     private Confidence() {
@@ -28,6 +28,12 @@ public final class Confidence {
             case CalculatorCatalog.ID_COMPASS -> {
                 return UNCALIBRATED;
             }
+            case CalculatorCatalog.ID_SOUND -> {
+                return Preferences.getInstance(context).getSoundOffset() != 0 ? CALIBRATED : ESTIMATE;
+            }
+            case CalculatorCatalog.ID_RULER -> {
+                return Preferences.getInstance(context).getRulerMmPerPixel() > 0 ? CALIBRATED : UNCALIBRATED;
+            }
             default -> {
                 return EXACT;
             }
@@ -36,6 +42,7 @@ public final class Confidence {
 
     @StringRes static int label(String key) {
         if (CALIBRATED.equals(key)) return R.string.project_tier_calibrated;
+        if (ESTIMATE.equals(key)) return R.string.project_tier_estimate;
         return EXACT.equals(key) ? R.string.project_tier_exact : R.string.project_tier_uncalibrated;
     }
 }

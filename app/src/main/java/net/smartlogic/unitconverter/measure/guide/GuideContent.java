@@ -27,6 +27,9 @@ public final class GuideContent {
             new Entry(CalculatorCatalog.ID_PYTHAGORAS, R.array.guide_pythagoras_steps, R.array.guide_pythagoras_tips),
             new Entry(CalculatorCatalog.ID_SHAPES, R.array.guide_shapes_steps, R.array.guide_shapes_tips),
             new Entry(CalculatorCatalog.ID_FRACTIONS, R.array.guide_fractions_steps, R.array.guide_fractions_tips),
+            new Entry(CalculatorCatalog.ID_SOUND, R.array.guide_sound_steps, R.array.guide_sound_tips),
+            new Entry(CalculatorCatalog.ID_RULER, R.array.guide_ruler_steps, R.array.guide_ruler_tips),
+            new Entry(CalculatorCatalog.ID_MEASURE_CALC, R.array.guide_measure_calc_steps, R.array.guide_measure_calc_tips),
     };
 
     private GuideContent() {
