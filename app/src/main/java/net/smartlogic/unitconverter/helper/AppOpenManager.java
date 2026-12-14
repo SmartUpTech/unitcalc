@@ -31,6 +31,8 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
     private WeakReference<Activity> currentActivity = new WeakReference<>(null);
     private boolean isFirstLaunch = true;
     private boolean preloadStarted = false;
+    private long backgroundedAt;
+    private long lastShownAt;
 
     private static AppOpenManager mInstance;
 
@@ -84,6 +86,7 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
             return;
         }
 
+        if (!AdPolicy.allowRequest(myApplication)) return;
         preloadStarted = true;
         AdRequest adRequest = new AdRequest.Builder(adUnitId).build();
         PreloadConfiguration preloadConfig = new PreloadConfiguration(adRequest);
@@ -114,6 +117,9 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
                 || activity.isDestroyed() || AdMobManager.isGamesAdShowing() || AdMobManager.isThemeAdShowing() || InAppReview.isActive()
                 || !(activity instanceof net.smartlogic.unitconverter.activity.MainActivity mainActivity)
                 || mainActivity.isTimerScreenVisible()
+                || mainActivity.isOpenedFromNotificationOrLink()
+                || mainActivity.isInputActive()
+                || (lastShownAt != 0 && AdPolicy.now() - lastShownAt < AdPolicy.APP_OPEN_MIN_GAP_MS)
                 || AdMobManager.getInstance(myApplication).isConsentUpdating()
                 || !AdMobManager.getInstance(myApplication).canRequestAds()) {
             return;
@@ -170,6 +176,7 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
             }
         });
         isShowingAd = true;
+        lastShownAt = AdPolicy.now();
         try { appOpenAd.show(activity); }
         catch (RuntimeException error) { isShowingAd = false; }
     }
@@ -206,6 +213,11 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
     }
 
     @Override
+    public void onStop(@NonNull LifecycleOwner owner) {
+        backgroundedAt = AdPolicy.now();
+    }
+
+    @Override
     public void onStart(@NonNull LifecycleOwner owner) {
         if (BuildConfig.DEBUG && DEBUG_FLAG) {
             Log.d(TAG, "App Open onStart");
@@ -217,6 +229,7 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
         }
 
         AdMobManager.getInstance(myApplication).onSdkReady(this::startPreload);
+        if (backgroundedAt == 0 || AdPolicy.now() - backgroundedAt < AdPolicy.MIN_BACKGROUND_MS) return;
         showAdIfAvailable();
     }
 }

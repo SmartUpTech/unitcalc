@@ -183,6 +183,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         net.smartlogic.unitconverter.helper.AdMobManager.getInstance(this).prepareGamesAds(this,
                 () -> !isFinishing() && !isDestroyed(), this::invalidateOptionsMenu);
         ThemeApplier.applyNavigation(bottomNavigationView, navigationView);
+        net.smartlogic.unitconverter.helper.InAppUpdate.check(this);
         if (shouldOpenTimer(getIntent())) {
             showTimerScreen();
         } else if (savedInstanceState == null) {
@@ -205,6 +206,21 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     private String pendingToolId;
 
     public boolean isTimerScreenVisible() { return timerVisible; }
+
+    /** True when this launch came from a notification, widget, shortcut or deep link. */
+    public boolean isOpenedFromNotificationOrLink() {
+        Intent intent = getIntent();
+        return intent != null && (intent.getData() != null || intent.getBooleanExtra(EXTRA_OPEN_TIMER, false)
+                || intent.hasExtra(EXTRA_OPEN_TOOL) || !Intent.ACTION_MAIN.equals(intent.getAction()));
+    }
+
+    /** True while the keyboard is up or a dialog/popup holds window focus. */
+    public boolean isInputActive() {
+        androidx.core.view.WindowInsetsCompat insets = androidx.core.view.ViewCompat
+                .getRootWindowInsets(getWindow().getDecorView());
+        return !hasWindowFocus()
+                || (insets != null && insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()));
+    }
 
     private boolean shouldOpenTimer(@Nullable Intent intent) {
         return intent != null && intent.getBooleanExtra(EXTRA_OPEN_TIMER, false);
@@ -301,6 +317,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                 break;
             case MEASURE_TOOL:
                 selectTab(MeasureTools.viewIdFor(entry.id));
+                net.smartlogic.unitconverter.helper.AdMobManager.getInstance(this).maybeShowMeasureAd(this);
                 break;
             case MEASURE_PROJECTS:
                 startActivity(net.smartlogic.unitconverter.measure.projects.ProjectsActivity.list(this));
