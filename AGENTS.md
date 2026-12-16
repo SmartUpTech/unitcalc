@@ -32,7 +32,7 @@ Paths below are relative to docs/. Confirm implementation when a document is sta
 Java/Kotlin paths below are relative to `app/src/main/java/net/smartlogic/unitconverter/`.
 - Basic calculator: `calculator/basic/`.
 - Finance: `calculator/finance/emi/` and `calculator/finance/investment/` (shared FD/RD/SIP implementation).
-- Other tools: `calculator/tools/{age,bmi,fuel,percentage,timer}/`.
+- Other tools: `calculator/tools/{age,bmi,fuel,percentage}/`.
 - Converters: `converter/` with `unit/` and `currency/` implementations.
 - Destination metadata: `model/CalculatorCatalog.java`; navigation: `activity/MainActivity.java`; Preferences UI: `activity/SettingsUi.kt`.
 Use the catalog for tool identities/start-up choices and shared theme/layout owners for visual changes. Confirm package declarations when locating tests; some test directories retain their earlier grouping.
@@ -41,7 +41,7 @@ Use the catalog for tool identities/start-up choices and shared theme/layout own
 Paths below are relative to `app/src/main/java/net/smartlogic/unitconverter/`.
 - Basic calculator -> `calculator/basic/`.
 - Finance -> `calculator/finance/emi/` and `calculator/finance/investment/` (shared FD/RD/SIP implementation).
-- Tools -> `calculator/tools/{age,bmi,fuel,percentage,timer}/`; timer Compose, model, service, notification, alarm and widget code stays inside its tool package.
+- Tools -> `calculator/tools/{age,bmi,fuel,percentage}/`.
 - Converters -> `converter/` (shared host/picker), `converter/unit/`, `converter/currency/`.
 - Shared screens -> `fragment/` (Explore, Favorites, History); entry points -> `activity/`.
 - Shared owners remain `model/`, `helper/`, `utils/`, `widget/`, `theme/`, `graphy/` and `games/`. Reuse these across groups.

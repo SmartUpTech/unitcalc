@@ -89,7 +89,7 @@ requests use Google demo units in `BuildConfig.DEBUG`; release uses the app-open
 unit and the owner-provided rewarded unit in `strings.xml`. UMP refreshes from
 MainActivity on launch, all inventory checks `canRequestAds()`, and required
 privacy choices are available from the main overflow menu. App-open ads are
-excluded while consent/rewarded UI is active or Timer is the current screen.
+excluded while consent/rewarded UI is active.
 Account message configuration, audience classification, mediation and Play
 Console declarations remain external release checks.
 
@@ -172,7 +172,7 @@ across WebView/process recreation. These belong in the shared platform too.
   inspection is not visual verification.
 
 Static regression review confirms calculation/conversion engines, catalog,
-favorite/history repositories, Settings/themes, timer and startup implementations
+favorite/history repositories, Settings/themes and startup implementations
 are unchanged. The integration touches only destination restoration, the requested
 bottom bar, Games resources and Games-specific ad handling. Existing ad methods
 gain only exclusion while a Games ad is open; AppOpen gets the corresponding
@@ -180,7 +180,7 @@ exclusion and a read-only show-state accessor.
 
 Before merging, run the full Android test/lint/debug/release checks in the
 existing configured build environment, then verify Calculate, Convert, Explore,
-Favourites, drawer/Explore History, Settings/theme changes, startup, timer,
+Favourites, drawer/Explore History, Settings/theme changes, startup,
 existing ads, tab return/Back, process recreation, midnight/timezone changes,
 offline/retry, large text/TalkBack, all app palettes and live test ad behavior on
 a device. No device regression or performance measurements are claimed here.

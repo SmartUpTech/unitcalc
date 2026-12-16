@@ -9,6 +9,7 @@ import java.util.List;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class CalculatorCatalogTest {
@@ -34,11 +35,10 @@ public class CalculatorCatalogTest {
         assertEquals(CalculatorCatalog.ID_EMI, sections.get(2).entries.get(0).id);
         assertEquals(R.string.drawer_section_tools, sections.get(3).titleRes);
         assertEquals(CalculatorCatalog.ID_AGE, sections.get(3).entries.get(0).id);
-        assertEquals(4, sections.get(3).entries.size());
+        assertEquals(3, sections.get(3).entries.size());
         assertEquals(CalculatorCatalog.ID_FUEL_EFFICIENCY, sections.get(3).entries.get(2).id);
         assertEquals(CalculatorCatalog.Destination.FUEL_EFFICIENCY_CALCULATOR,
                 sections.get(3).entries.get(2).destination);
-        assertEquals(CalculatorCatalog.ID_TIMER, sections.get(3).entries.get(3).id);
         assertEquals(CalculatorCatalog.ID_BMI, sections.get(3).entries.get(1).id);
         assertEquals(CalculatorCatalog.Destination.BMI_CALCULATOR, sections.get(3).entries.get(1).destination);
         assertEquals(R.string.drawer_section_measure, sections.get(4).titleRes);
@@ -74,11 +74,9 @@ public class CalculatorCatalogTest {
     }
 
     @Test
-    public void timerEntry_isFavoriteEligible() {
-        CalculatorCatalog.Entry entry = CalculatorCatalog.getById(CalculatorCatalog.ID_TIMER);
-        assertNotNull(entry);
-        assertTrue(entry.isFavoriteEligible());
-        assertEquals(CalculatorCatalog.Destination.TIMER, entry.destination);
+    public void removedTimerIdIsNoLongerInTheCatalog() {
+        assertNull(CalculatorCatalog.getById("timer"));
+        assertFalse(CalculatorCatalog.isStartupId("timer"));
     }
 
     @Test
