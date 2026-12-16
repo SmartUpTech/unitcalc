@@ -43,7 +43,6 @@ import net.smartlogic.unitconverter.model.CalculatorCatalog;
 import net.smartlogic.unitconverter.theme.ThemeApplier;
 import net.smartlogic.unitconverter.theme.ThemeManager;
 import net.smartlogic.unitconverter.theme.WindowChrome;
-import net.smartlogic.unitconverter.calculator.tools.timer.TimerFragment;
 import net.smartlogic.unitconverter.calculator.tools.age.AgeCalculatorFragment;
 import net.smartlogic.unitconverter.calculator.tools.bmi.BmiCalculatorFragment;
 import net.smartlogic.unitconverter.measure.MeasureTools;
@@ -58,7 +57,6 @@ import net.smartlogic.unitconverter.calculator.finance.investment.InvestmentInpu
 
 public class MainActivity extends AppCompatActivity implements OnSharedPreferenceChangeListener {
 
-    public static final String EXTRA_OPEN_TIMER = "open_timer";
     private static final long EXIT_BACK_WINDOW_MS = 2000L;
     private long lastExitBackAt = -1L;
     private android.widget.Toast exitToast;
@@ -76,11 +74,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     private boolean initialTabSelected;
     private FavoritesRepository favoritesRepository;
     private String activeCalculatorId = CalculatorCatalog.ID_BASIC;
-    private Fragment timerFragment;
-    private boolean timerVisible;
-    private final OnBackPressedCallback timerBackCallback = new OnBackPressedCallback(false) {
-        @Override public void handleOnBackPressed() { hideTimerScreen(true); }
-    };
     private final OnBackPressedCallback drawerBackCallback = new OnBackPressedCallback(true) {
         @Override public void handleOnBackPressed() { closeNavigationDrawerIfOpen(); }
     };
@@ -97,7 +90,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             if (restoredBackStack != null) toolBackStack.addAll(restoredBackStack);
             lastOpenedTool = savedInstanceState.getString("last_opened_tool");
         }
-        // Root fallback: later drawer, Timer and workspace callbacks keep priority.
+        // Root fallback: later drawer and workspace callbacks keep priority.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (activeFragment instanceof HistoryFragment) { closeHistory(); return; }
@@ -178,15 +171,12 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                     ? ConverterFragment.TAB_CURRENCY : ConverterFragment.TAB_UNIT;
         }
         restoreFragmentsIfNeeded(savedInstanceState);
-        getOnBackPressedDispatcher().addCallback(this, timerBackCallback);
         setUpBottomNavigation();
         net.smartlogic.unitconverter.helper.AdMobManager.getInstance(this).prepareGamesAds(this,
                 () -> !isFinishing() && !isDestroyed(), this::invalidateOptionsMenu);
         ThemeApplier.applyNavigation(bottomNavigationView, navigationView);
         net.smartlogic.unitconverter.helper.InAppUpdate.check(this);
-        if (shouldOpenTimer(getIntent())) {
-            showTimerScreen();
-        } else if (savedInstanceState == null) {
+        if (savedInstanceState == null) {
             navigateToEntry(CalculatorCatalog.getById(startupScreen));
         }
     }
@@ -195,9 +185,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (shouldOpenTimer(intent)) {
-            showTimerScreen();
-        }
         // Applied in onPostResume, when fragment transactions are allowed again.
         pendingToolId = intent.getStringExtra(EXTRA_OPEN_TOOL);
     }
@@ -205,12 +192,10 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     public static final String EXTRA_OPEN_TOOL = "open_tool";
     private String pendingToolId;
 
-    public boolean isTimerScreenVisible() { return timerVisible; }
-
     /** True when this launch came from a notification, widget, shortcut or deep link. */
     public boolean isOpenedFromNotificationOrLink() {
         Intent intent = getIntent();
-        return intent != null && (intent.getData() != null || intent.getBooleanExtra(EXTRA_OPEN_TIMER, false)
+        return intent != null && (intent.getData() != null
                 || intent.hasExtra(EXTRA_OPEN_TOOL) || !Intent.ACTION_MAIN.equals(intent.getAction()));
     }
 
@@ -220,10 +205,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                 .getRootWindowInsets(getWindow().getDecorView());
         return !hasWindowFocus()
                 || (insets != null && insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()));
-    }
-
-    private boolean shouldOpenTimer(@Nullable Intent intent) {
-        return intent != null && intent.getBooleanExtra(EXTRA_OPEN_TIMER, false);
     }
 
     private void setupDrawerMenu() {
@@ -293,9 +274,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
                 break;
             case HISTORY:
                 selectTab(R.id.history);
-                break;
-            case TIMER:
-                showTimerScreen();
                 break;
             case AGE_CALCULATOR:
                 selectTab(R.id.age_calculator);
@@ -500,16 +478,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         registerRestoredFragment(R.id.explore, AppConst.TAG_EXPLORE);
         registerRestoredFragment(R.id.favorites, AppConst.TAG_FAVORITES);
         registerRestoredFragment(R.id.play, GamesConfig.TAG);
-        Fragment restoredTimer = getSupportFragmentManager().findFragmentByTag(AppConst.TAG_TIMER);
-        if (restoredTimer != null) {
-            timerFragment = restoredTimer;
-            timerVisible = !restoredTimer.isHidden();
-            timerBackCallback.setEnabled(timerVisible);
-            if (timerVisible) {
-                activeFragment = restoredTimer;
-                updateHistoryChrome(false);
-            }
-        }
     }
 
     private void registerRestoredFragment(int menuId, String tag) {
@@ -533,7 +501,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
 
         if (!initialTabSelected) {
             initialTabSelected = true;
-            if (timerVisible) return;
             int restoredId = resolveMenuIdForTag(AppConst.CURRENT_TAG);
             if (restoredId == R.id.history || restoredId == R.id.age_calculator || restoredId == R.id.bmi_calculator
                     || restoredId == R.id.fuel_efficiency_calculator || restoredId == R.id.percentage_calculator
@@ -559,12 +526,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         }
         Fragment fragment = tabFragments.get(itemId);
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        if (timerVisible && timerFragment != null) {
-            // Hide Timer and reveal the selected tab in one transaction.
-            transaction.hide(timerFragment);
-            timerVisible = false;
-            timerBackCallback.setEnabled(false);
-        }
 
         if (fragment == null) {
             fragment = createFragmentFor(itemId);
@@ -674,7 +635,7 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         }
         android.widget.TextView title = findViewById(R.id.tv_app_bar_brand);
         ImageButton navigation = findViewById(R.id.btn_nav_menu);
-        if (title != null) title.setText(investment ? InvestmentCalculatorFragment.title(((InvestmentCalculatorFragment) activeFragment).kind()) : timerVisible ? R.string.timer : emi ? R.string.emi_calculator
+        if (title != null) title.setText(investment ? InvestmentCalculatorFragment.title(((InvestmentCalculatorFragment) activeFragment).kind()) : emi ? R.string.emi_calculator
                 : percentage ? R.string.percentage_calculator
                 : fuel ? R.string.fuel_efficiency_calculator
                 : bmi ? R.string.bmi_calculator : age ? R.string.age_calculator
@@ -816,7 +777,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
             invalidateOptionsMenu();
             String id = null;
             if (activeFragment instanceof ConverterFragment converter) id = converter.getActiveCatalogId();
-            else if (timerVisible) id = CalculatorCatalog.ID_TIMER;
             else {
                 String tag = AppConst.CURRENT_TAG;
                 if (AppConst.TAG_CALC.equals(tag)) id = CalculatorCatalog.ID_BASIC;
@@ -834,7 +794,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     /** The tool on screen, or null on screens that are not a tool. */
     @Nullable
     private String currentToolId() {
-        if (timerVisible) return CalculatorCatalog.ID_TIMER;
         if (activeFragment instanceof MeasureFragment measure) return measure.toolId();
         if (activeFragment instanceof InvestmentCalculatorFragment investment) {
             return InvestmentCalculatorFragment.toolId(investment.kind());
@@ -858,58 +817,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         }
     }
 
-    private void showTimerScreen() {
-        lastExitBackAt = -1L;
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        if (timerFragment == null) {
-            timerFragment = getSupportFragmentManager().findFragmentByTag(AppConst.TAG_TIMER);
-        }
-        if (timerFragment == null) {
-            timerFragment = TimerFragment.newInstance();
-            if (activeFragment != null && !timerVisible) {
-                transaction.hide(activeFragment);
-            }
-            transaction.add(R.id.frame_layout, timerFragment, AppConst.TAG_TIMER);
-        } else if (!timerVisible) {
-            if (activeFragment != null) {
-                transaction.hide(activeFragment);
-            }
-            transaction.show(timerFragment);
-        }
-        transaction.commit();
-        timerVisible = true;
-        timerBackCallback.remove();
-        getOnBackPressedDispatcher().addCallback(this, timerBackCallback);
-        timerBackCallback.setEnabled(true);
-        activeFragment = timerFragment;
-        updateHistoryChrome(false);
-        refreshActiveCalculatorId();
-        updateFavoriteMenuItem();
-        onToolDestinationChanged();
-    }
-
-    private void hideTimerScreen(boolean restoreTab) {
-        if (!timerVisible || timerFragment == null) {
-            return;
-        }
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        transaction.hide(timerFragment);
-        if (restoreTab) {
-            Fragment tabFragment = tabFragments.get(resolveMenuIdForTag(AppConst.CURRENT_TAG));
-            if (tabFragment != null) {
-                transaction.show(tabFragment);
-                activeFragment = tabFragment;
-            }
-        }
-        transaction.commit();
-        timerVisible = false;
-        timerBackCallback.setEnabled(false);
-        updateHistoryChrome(activeFragment instanceof HistoryFragment);
-        refreshActiveCalculatorId();
-        updateFavoriteMenuItem();
-        onToolDestinationChanged();
-    }
-
     private void updateFavoriteMenuItem() {
         invalidateOptionsMenu();
     }
@@ -920,7 +827,6 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
         for (int i = 0; i < menu.size(); i++) {
             MenuItem item = menu.getItem(i);
             item.setVisible(!(activeFragment instanceof AgeCalculatorFragment)
-                    && !(activeFragment instanceof TimerFragment)
                     && !(activeFragment instanceof GamesFragment)
                     && item.getItemId() == (history ? R.id.menu_clear_history : R.id.menu_history));
             if (item.getItemId() == R.id.menu_bmi_reset) {
@@ -1106,27 +1012,24 @@ public class MainActivity extends AppCompatActivity implements OnSharedPreferenc
     @Override
     protected void onPostResume() {
         int currentId = resolveMenuIdForTag(AppConst.CURRENT_TAG);
-        // A widget/notification may have opened Timer during onCreate.
-        // Reselecting a tab here would immediately hide that screen.
-        if (!timerVisible) {
-            if (currentId == R.id.history || currentId == R.id.age_calculator || currentId == R.id.bmi_calculator
-                    || currentId == R.id.fuel_efficiency_calculator || currentId == R.id.percentage_calculator
-                    || currentId == R.id.emi_calculator || isInvestmentId(currentId)
-                    || MeasureTools.isMeasure(currentId)) {
-                if (MeasureTools.isMeasure(currentId) && !(activeFragment instanceof MeasureFragment)
-                        || currentId == R.id.history && !(activeFragment instanceof HistoryFragment)
-                        || currentId == R.id.age_calculator && !(activeFragment instanceof AgeCalculatorFragment)
-                        || currentId == R.id.bmi_calculator && !(activeFragment instanceof BmiCalculatorFragment)
-                        || currentId == R.id.fuel_efficiency_calculator
-                                && !(activeFragment instanceof FuelEfficiencyCalculatorFragment)
-                        || currentId == R.id.percentage_calculator
-                                && !(activeFragment instanceof PercentageCalculatorFragment)
-                        || isInvestmentId(currentId) && !(activeFragment instanceof InvestmentCalculatorFragment)
-                        || currentId == R.id.emi_calculator && !(activeFragment instanceof EmiCalculatorFragment)) selectTab(currentId);
-            } else {
-                bottomNavigationView.setSelectedItemId(currentId);
-            }
+        if (currentId == R.id.history || currentId == R.id.age_calculator || currentId == R.id.bmi_calculator
+                || currentId == R.id.fuel_efficiency_calculator || currentId == R.id.percentage_calculator
+                || currentId == R.id.emi_calculator || isInvestmentId(currentId)
+                || MeasureTools.isMeasure(currentId)) {
+            if (MeasureTools.isMeasure(currentId) && !(activeFragment instanceof MeasureFragment)
+                    || currentId == R.id.history && !(activeFragment instanceof HistoryFragment)
+                    || currentId == R.id.age_calculator && !(activeFragment instanceof AgeCalculatorFragment)
+                    || currentId == R.id.bmi_calculator && !(activeFragment instanceof BmiCalculatorFragment)
+                    || currentId == R.id.fuel_efficiency_calculator
+                            && !(activeFragment instanceof FuelEfficiencyCalculatorFragment)
+                    || currentId == R.id.percentage_calculator
+                            && !(activeFragment instanceof PercentageCalculatorFragment)
+                    || isInvestmentId(currentId) && !(activeFragment instanceof InvestmentCalculatorFragment)
+                    || currentId == R.id.emi_calculator && !(activeFragment instanceof EmiCalculatorFragment)) selectTab(currentId);
+        } else {
+            bottomNavigationView.setSelectedItemId(currentId);
         }
+    
         refreshActiveCalculatorId();
         updateFavoriteMenuItem();
         super.onPostResume();

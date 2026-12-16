@@ -22,7 +22,6 @@ public final class CalculatorCatalog {
     public static final String ID_BASIC = CalculationSnapshot.BASIC_CALCULATOR_ID;
     public static final String ID_UNIT = "unit_converter";
     public static final String ID_CURRENCY = "currency";
-    public static final String ID_TIMER = "timer";
     public static final String ID_AGE = "age_calculator";
     public static final String ID_EMI = "emi_calculator";
     public static final String ID_FD = "fd_calculator", ID_RD = "rd_calculator", ID_SIP = "sip_calculator";
@@ -51,7 +50,6 @@ public final class CalculatorCatalog {
         FAVORITES,
         SETTINGS,
         HISTORY,
-        TIMER,
         AGE_CALCULATOR,
         BMI_CALCULATOR,
         FUEL_EFFICIENCY_CALCULATOR,
@@ -95,7 +93,7 @@ public final class CalculatorCatalog {
 
         public boolean isTool() {
             return switch (destination) {
-                case BASIC_CALCULATOR, UNIT_CONVERTER, UNIT_CATEGORY, CURRENCY, TIMER,
+                case BASIC_CALCULATOR, UNIT_CONVERTER, UNIT_CATEGORY, CURRENCY,
                         AGE_CALCULATOR, BMI_CALCULATOR, FUEL_EFFICIENCY_CALCULATOR,
                         PERCENTAGE_CALCULATOR, EMI_CALCULATOR, FD_CALCULATOR,
                         RD_CALCULATOR, SIP_CALCULATOR, MEASURE_TOOL -> true;
@@ -161,11 +159,6 @@ public final class CalculatorCatalog {
                 Destination.CURRENCY, -1)));
         SECTIONS.add(new Section(R.string.drawer_section_converter, converters));
 
-        List<Entry> utilities = new ArrayList<>();
-        utilities.add(register(entry(ID_TIMER, R.string.timer, R.drawable.ic_timer,
-                Destination.TIMER, -1)));
-        // Register once here to preserve existing menu IDs and stored favorites.
-
         List<Entry> general = new ArrayList<>();
         general.add(register(entry("explore", R.string.nav_explore, R.drawable.ic_explore, Destination.EXPLORE, -1)));
         general.add(register(entry("favorites", R.string.nav_favorites, R.drawable.ic_favorite, Destination.FAVORITES, -1)));
@@ -193,7 +186,6 @@ public final class CalculatorCatalog {
         finance.add(register(entry(ID_FD, R.string.fd_calculator, R.drawable.ic_fixed_deposit, Destination.FD_CALCULATOR, -1)));
         finance.add(register(entry(ID_RD, R.string.rd_calculator, R.drawable.ic_recurring_deposit, Destination.RD_CALCULATOR, -1)));
         finance.add(register(entry(ID_SIP, R.string.sip_calculator, R.drawable.ic_sip, Destination.SIP_CALCULATOR, -1)));
-        tools.add(BY_ID.get(ID_TIMER));
         SECTIONS.add(SECTIONS.size() - 1, new Section(R.string.drawer_section_tools, tools));
         SECTIONS.add(2, new Section(R.string.drawer_section_finance, finance));
         // Append after existing menu IDs so stored favorites remain stable.

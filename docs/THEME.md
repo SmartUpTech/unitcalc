@@ -52,7 +52,7 @@ Oswald is the default app font; Appearance → Text Font also offers bundled Rob
 contains the bundled regular (400) and bold (700) weights. Compose uses
 `theme/AppTypography.kt` (`AppFontFamily` and `AppTypography`) with those same
 bundled files. `GraphyTheme` supplies this complete Material type scale to every
-Compose host, including Settings and Timer. Define every text role, not only
+Compose host, including Settings. Define every text role, not only
 body text: app bars use `titleLarge` and dialogs use headline styles. The XML
 theme similarly maps all Material text appearances and sets both framework and
 AppCompat font-family attributes. Keep font sizes/weights semantic. AppearanceTypography owns the shared View/font boundary and Canvas lookup; GraphyTheme resolves the same selected family for Compose. Do not add screen-specific font overrides. See APPEARANCE.md.

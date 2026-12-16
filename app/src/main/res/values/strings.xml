@@ -69,29 +69,6 @@
     <string name="drawer_unit_converter">Unit Converter</string>
     <string name="drawer_section_utilities">Utilities</string>
     <string name="drawer_section_general">General</string>
-    <string name="timer">Timer</string>
-    <string name="timer_recent">Recent Timers</string>
-    <string name="timer_label_hint">Label (optional)</string>
-    <string name="timer_default_label">Focus</string>
-    <string name="timer_hours">hours</string>
-    <string name="timer_min">min</string>
-    <string name="timer_sec">sec</string>
-    <string name="timer_start">Start timer</string>
-    <string name="timer_pause">Pause timer</string>
-    <string name="timer_resume">Resume timer</string>
-    <string name="timer_restart">Restart timer</string>
-    <string name="timer_reset">Reset timer</string>
-    <string name="timer_dismiss">Dismiss alarm</string>
-    <string name="timer_times_up">Time\'s up</string>
-    <string name="timer_replace_title">Replace active timer?</string>
-    <string name="timer_replace_message">Starting this timer will stop the one currently running.</string>
-    <string name="timer_replace_confirm">Replace</string>
-    <string name="timer_notification_channel">Timer</string>
-    <string name="timer_notification_running">%1$s · %2$s remaining</string>
-    <string name="timer_notification_paused">%1$s · paused at %2$s</string>
-    <string name="timer_notification_complete">%1$s finished</string>
-    <string name="timer_widget_description">Calculator+ timer</string>
-    <string name="timer_widget_open">Open timer</string>
     <string name="clear_history">Clear history</string>
     <string name="plus" translatable="false">+</string>
     <string name="minus" translatable="false">-</string>
@@ -589,7 +566,6 @@
     <string name="calculator_percent_key" translatable="false">%</string>
     <string name="calculator_minus_key" translatable="false">-</string>
     <string name="calculator_sign_key" translatable="false">-/+</string>
-    <string name="timer_preview_time" translatable="false">0:00</string>
     <string name="press_back_again_to_exit">Press back again to exit</string>
     <string name="history_reuse_hint">Tap a calculation to reuse it. More options show full values.</string>
     <string name="history_empty_description">Your calculations will appear here after you calculate a result.</string>
@@ -1764,18 +1740,6 @@
     <string name="settings_section_interaction">Interaction</string>
     <string name="settings_navigate_back">Back</string>
 
-    <!-- timer.xml -->
-    <string name="timer_preset_minutes">%1$d min</string>
-    <string name="timer_ends_at">Ends at %1$s</string>
-    <string name="timer_paused">Paused</string>
-    <string name="timer_empty_recents">Your recent timers will appear here.</string>
-    <string name="timer_label_save">Save</string>
-    <string name="timer_action_start">Start</string>
-    <string name="timer_action_pause">Pause</string>
-    <string name="timer_action_resume">Resume</string>
-    <string name="timer_action_reset">Reset</string>
-    <string name="timer_action_restart">Restart</string>
-    <string name="timer_action_dismiss">Dismiss</string>
 
     <!-- tool_layout.xml -->
     <string name="tool_more_space">More screen space needed. Expand the window or rotate your device. Your input is kept.</string>

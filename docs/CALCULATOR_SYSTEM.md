@@ -177,7 +177,7 @@ the live [Frankfurter API](https://frankfurter.dev/).
 
 ## Fuel cost calculator
 
-`fuel_efficiency_calculator` lives under Tools beside Age, BMI, and Timer. `FuelEfficiencyCalculator` uses length conversion, `convertFuelValue`, and EMI-style currency rounding for trip cost and cost per passenger. See FUEL_EFFICIENCY_CALCULATOR.md.
+`fuel_efficiency_calculator` lives under Tools beside Age and BMI. `FuelEfficiencyCalculator` uses length conversion, `convertFuelValue`, and EMI-style currency rounding for trip cost and cost per passenger. See FUEL_EFFICIENCY_CALCULATOR.md.
 
 ## Percentage Calculator
 

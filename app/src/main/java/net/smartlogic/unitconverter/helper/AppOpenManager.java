@@ -116,7 +116,6 @@ public class AppOpenManager implements ActivityLifecycleCallbacks, DefaultLifecy
         if (!AdMobManager.getInstance(myApplication).isInitialized() || isShowingAd || activity == null || activity.isFinishing()
                 || activity.isDestroyed() || AdMobManager.isGamesAdShowing() || AdMobManager.isThemeAdShowing() || InAppReview.isActive()
                 || !(activity instanceof net.smartlogic.unitconverter.activity.MainActivity mainActivity)
-                || mainActivity.isTimerScreenVisible()
                 || mainActivity.isOpenedFromNotificationOrLink()
                 || mainActivity.isInputActive()
                 || (lastShownAt != 0 && AdPolicy.now() - lastShownAt < AdPolicy.APP_OPEN_MIN_GAP_MS)

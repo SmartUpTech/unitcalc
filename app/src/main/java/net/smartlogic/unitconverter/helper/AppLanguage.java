@@ -37,6 +37,5 @@ public final class AppLanguage {
         Preferences preferences = Preferences.getInstance(context);
         new RegionSuggestion(preferences.getPreferences()).changed(selected, preferences.getRegionalProfile().region);
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(selected.tag));
-        net.smartlogic.unitconverter.calculator.tools.timer.TimerEngine.refreshLanguageIfActive();
     }
 }

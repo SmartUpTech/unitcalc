@@ -13,7 +13,7 @@ Before release, update the published privacy policy and Play Data safety for the
 | Event | Dimension | Intended use |
 | --- | --- | --- |
 | screen_view | screen_name | Native tab navigation frequency |
-| tool_opened | tool_id, tool_family | Visible calculator/converter activation, including startup, bottom navigation, drawer, Explore/Favorites, history returns and Timer intents |
+| tool_opened | tool_id, tool_family | Visible calculator/converter activation, including startup, bottom navigation, drawer, Explore/Favorites, history returns intents |
 | calculation_saved | tool_id | Accepted history writes per tool; excludes history previews |
 | theme_selected | theme_id | Explicit successful theme selections |
 | theme_active | theme_id | Current theme on MainActivity resume and analytics opt-in |
@@ -36,7 +36,7 @@ Register event-scoped custom dimensions for these fields. Compare event count an
 
 ## Useful next measures
 
-Theme exposure duration; favourite additions/removals; timer starts/completions; rate cache age buckets and provider failure categories; picker empty-result counts; optional reward offer/load/earned/save outcomes; accessibility/font-scale buckets. Add bounded dimensions at authoritative completion points, not on recomposition or every keystroke. Do not infer ad reward or review success from dialog closure. Theme-active events measure resume distribution rather than time spent.
+Theme exposure duration; favourite additions/removals; rate cache age buckets and provider failure categories; picker empty-result counts; optional reward offer/load/earned/save outcomes; accessibility/font-scale buckets. Add bounded dimensions at authoritative completion points, not on recomposition or every keystroke. Do not infer ad reward or review success from dialog closure. Theme-active events measure resume distribution rather than time spent.
 
 ## Validation
 
