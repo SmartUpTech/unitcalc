@@ -17,7 +17,6 @@ public class AppConst {
     public static final String TAG_EXPLORE = "explore";
     public static final String TAG_FAVORITES = "favorites";
     public static final String TAG_HISTORY = "history";
-    public static final String TAG_TIMER = "timer";
     public static final String TAG_AGE = "age_calculator";
     public static final String TAG_EMI = "emi_calculator";
     public static final String TAG_BMI = "bmi_calculator";

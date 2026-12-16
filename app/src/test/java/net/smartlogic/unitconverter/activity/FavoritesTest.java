@@ -54,16 +54,25 @@ public class FavoritesTest {
         return ids;
     }
 
+    @Test public void favouriteSavedForTheRemovedTimerIsIgnored() {
+        repository.setFavorite(CalculatorCatalog.ID_BASIC, true);
+        var saved = new java.util.HashSet<>(repository.getFavoriteIds());
+        saved.add("timer");
+        app.getSharedPreferences("favorites_prefs", android.content.Context.MODE_PRIVATE).edit()
+                .putStringSet("favorite_calculator_ids", saved).commit();
+        assertEquals(Arrays.asList(CalculatorCatalog.ID_BASIC), ids());
+    }
+
     @Test public void newFavoritesGoLastAndTheArrangementIsKept() {
-        repository.setFavorite(CalculatorCatalog.ID_TIMER, true);
+        repository.setFavorite(CalculatorCatalog.ID_AGE, true);
         repository.setFavorite(CalculatorCatalog.ID_BASIC, true);
         repository.setFavorite(CalculatorCatalog.ID_BMI, true);
-        assertEquals(Arrays.asList(CalculatorCatalog.ID_TIMER, CalculatorCatalog.ID_BASIC, CalculatorCatalog.ID_BMI), ids());
-        repository.setOrder(Arrays.asList(CalculatorCatalog.ID_BMI, CalculatorCatalog.ID_TIMER));
-        assertEquals(Arrays.asList(CalculatorCatalog.ID_BMI, CalculatorCatalog.ID_TIMER, CalculatorCatalog.ID_BASIC), ids());
-        repository.setFavorite(CalculatorCatalog.ID_TIMER, false);
-        repository.setFavorite(CalculatorCatalog.ID_TIMER, true);
-        assertEquals(Arrays.asList(CalculatorCatalog.ID_BMI, CalculatorCatalog.ID_BASIC, CalculatorCatalog.ID_TIMER), ids());
+        assertEquals(Arrays.asList(CalculatorCatalog.ID_AGE, CalculatorCatalog.ID_BASIC, CalculatorCatalog.ID_BMI), ids());
+        repository.setOrder(Arrays.asList(CalculatorCatalog.ID_BMI, CalculatorCatalog.ID_AGE));
+        assertEquals(Arrays.asList(CalculatorCatalog.ID_BMI, CalculatorCatalog.ID_AGE, CalculatorCatalog.ID_BASIC), ids());
+        repository.setFavorite(CalculatorCatalog.ID_AGE, false);
+        repository.setFavorite(CalculatorCatalog.ID_AGE, true);
+        assertEquals(Arrays.asList(CalculatorCatalog.ID_BMI, CalculatorCatalog.ID_BASIC, CalculatorCatalog.ID_AGE), ids());
     }
 
     @Test public void everyToolScreenOffersTheHeart() {

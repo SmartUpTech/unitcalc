@@ -39,16 +39,12 @@ public class ToolNavigationTest {
                         || entry.id.equals(CalculatorCatalog.ID_CURRENCY)
                         || entry.destination == CalculatorCatalog.Destination.UNIT_CATEGORY) continue;
                 open(activity, CalculatorCatalog.ID_UNIT); open(activity, entry.id);
-                if (entry.id.equals(CalculatorCatalog.ID_TIMER)) assertTrue(activity.isTimerScreenVisible());
-                else assertEquals(entry.id, AppConst.CURRENT_TAG);
+                assertEquals(entry.id, AppConst.CURRENT_TAG);
                 activity.onPostResume(); settle(); back(activity);
                 assertEquals(entry.id, AppConst.TAG_CONVERTER, AppConst.CURRENT_TAG);
-                assertFalse(activity.isTimerScreenVisible());
-                if (entry.id.equals(CalculatorCatalog.ID_TIMER)) continue; // Timer retains its drawer menu.
                 open(activity, entry.id);
                 activity.findViewById(net.smartlogic.unitconverter.R.id.btn_nav_menu).performClick(); settle();
                 assertEquals(entry.id, AppConst.TAG_CONVERTER, AppConst.CURRENT_TAG);
-                assertFalse(activity.isTimerScreenVisible());
             }
         } finally { controller.pause().stop().destroy(); }
     }
@@ -72,7 +68,7 @@ public class ToolNavigationTest {
         } finally { controller.pause().stop().destroy(); }
     }
 
-    @Test public void allStartupToolsLaunchAndSavedScreenAndExplicitTimerTakePriority() {
+    @Test public void allStartupToolsLaunchAndSavedScreenTakePriority() {
         reset();
         var prefs = Preferences.getInstance(RuntimeEnvironment.getApplication());
         for (var entry : CalculatorCatalog.getStartupEntries()) {
@@ -80,8 +76,7 @@ public class ToolNavigationTest {
             var controller = Robolectric.buildActivity(MainActivity.class).setup().visible();
             try {
                 settle(); var activity = controller.get();
-                if (entry.id.equals(CalculatorCatalog.ID_TIMER)) assertTrue(activity.isTimerScreenVisible());
-                else assertEquals(entry.id, expectedTag(entry.id), AppConst.CURRENT_TAG);
+                assertEquals(entry.id, expectedTag(entry.id), AppConst.CURRENT_TAG);
                 if (entry.destination == CalculatorCatalog.Destination.UNIT_CATEGORY) {
                     var converter = (net.smartlogic.unitconverter.converter.ConverterFragment)
                             activity.getSupportFragmentManager().findFragmentByTag(AppConst.TAG_CONVERTER);
@@ -93,12 +88,10 @@ public class ToolNavigationTest {
                 assertEquals(CalculatorCatalog.ID_BMI, AppConst.CURRENT_TAG);
             } finally { controller.pause().stop().destroy(); }
         }
-        var intent = new Intent(RuntimeEnvironment.getApplication(), MainActivity.class)
-                .putExtra(MainActivity.EXTRA_OPEN_TIMER, true);
-        var controller = Robolectric.buildActivity(MainActivity.class, intent).setup().visible();
-        try { settle(); assertTrue(controller.get().isTimerScreenVisible());
-            controller.recreate(); settle(); assertTrue(controller.get().isTimerScreenVisible());
-        } finally { controller.pause().stop().destroy(); }
+        // A startup choice left over from the removed Timer falls back to the basic calculator.
+        prefs.getPreferences().edit().putString(Preferences.PREFS_STARTUP_SCREEN, "timer").commit();
+        var controller = Robolectric.buildActivity(MainActivity.class).setup().visible();
+        try { settle(); assertEquals(AppConst.TAG_CALC, AppConst.CURRENT_TAG);
     }
     private String expectedTag(String id) {
         if (id.equals(CalculatorCatalog.ID_BASIC)) return AppConst.TAG_CALC;
