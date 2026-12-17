@@ -43,3 +43,10 @@ google-services.json
 
 docs/reviews/
 state/
+
+screenshots/
+play-screenshots/
+promo-video/
+
+.cursor/
+.claude/
