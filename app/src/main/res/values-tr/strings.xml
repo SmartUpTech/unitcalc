@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Varsayımlar</string>
     <string name="explore_favorites_hint">Bir araç arayın ve buraya eklemek için kalbe dokunun.</string>
     <string name="explore_favorites_full">En fazla %1$d favori olabilir. Önce birini kaldırın.</string>
+    <string name="share_result_footer">%1$s ile hesaplandı. Google Play\'den ücretsiz edinin:</string>
 </resources>

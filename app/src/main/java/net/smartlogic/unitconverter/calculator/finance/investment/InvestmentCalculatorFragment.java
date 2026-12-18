@@ -593,7 +593,8 @@ public final class InvestmentCalculatorFragment extends Fragment implements Fina
         summary.append("\n").append(getString(sip ? R.string.investment_sip_notice : result.inputs().kind() == InvestmentInputs.Kind.RD
                 ? R.string.investment_rd_notice : result.inputs().periodic() ? R.string.investment_periodic_notice : R.string.investment_estimate));
         try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, summary.toString()), getString(R.string.emi_share))); }
+                .putExtra(Intent.EXTRA_TEXT, net.smartlogic.unitconverter.helper.ShareHelper.withAppLink(requireContext(),
+                        summary.toString(), net.smartlogic.unitconverter.helper.ShareHelper.SURFACE_INVESTMENT)), getString(R.string.emi_share))); }
         catch (ActivityNotFoundException unavailable) { toast(R.string.emi_share_error); }
     }
     private void line(StringBuilder summary, int label, String value) {

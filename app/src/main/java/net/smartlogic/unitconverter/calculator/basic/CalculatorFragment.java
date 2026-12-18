@@ -776,7 +776,10 @@ public class CalculatorFragment extends Fragment implements View.OnClickListener
         ClipboardManager clipboard = (ClipboardManager) requireActivity().getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(getString(R.string.brand_name), textToCopy);
         clipboard.setPrimaryClip(clip);
-        showToast(getString(R.string.toast_copied));
+        Snackbar.make(mCoordinatorLayout, getString(R.string.toast_copied), Snackbar.LENGTH_LONG)
+                .setAction(R.string.share, v -> net.smartlogic.unitconverter.helper.ShareHelper.shareResult(
+                        requireContext(), textToCopy, net.smartlogic.unitconverter.helper.ShareHelper.SURFACE_CALCULATOR))
+                .show();
     }
 
     private void showToast(String message) {

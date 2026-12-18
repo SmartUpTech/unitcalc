@@ -39,6 +39,7 @@ import net.smartlogic.unitconverter.helper.Preferences;
 import net.smartlogic.unitconverter.helper.IdleHistoryRecorder;
 import net.smartlogic.unitconverter.model.CalculatorCatalog;
 import net.smartlogic.unitconverter.helper.InteractionFeedbackManager;
+import net.smartlogic.unitconverter.helper.ShareHelper;
 import net.smartlogic.unitconverter.model.Conversion;
 import net.smartlogic.unitconverter.model.Unit;
 import net.smartlogic.unitconverter.theme.ThemeApplier;
@@ -200,6 +201,13 @@ public class UnitConverterFragment extends Fragment implements OnClickListener, 
         sb.show();
     }
 
+    private void showCopiedWithShare(String result) {
+        Snackbar sb = Snackbar.make(mCoordinatorLayout, R.string.toast_copied_positive, Snackbar.LENGTH_LONG);
+        sb.getView().setBackgroundResource(R.color.alwaysDarkText);
+        sb.setAction(R.string.share, v -> ShareHelper.shareResult(requireContext(), result, ShareHelper.SURFACE_UNIT));
+        sb.show();
+    }
+
     @Override
     public boolean onLongClick(View view) {
 
@@ -276,7 +284,7 @@ public class UnitConverterFragment extends Fragment implements OnClickListener, 
                     String result = getString(R.string.conversion_copy_format, inputValue.getText().toString(), context.getString(selectedConversion.getUnits().get(fromUnit.getSelectedItemPosition()).getLabelResource()), outputValue.getText().toString(), context.getString(selectedConversion.getUnits().get(toUnit.getSelectedItemPosition()).getLabelResource()));
                     ClipData clip = ClipData.newPlainText(getString(R.string.brand_name), result);
                     clipboard.setPrimaryClip(clip);
-                    showToast(R.string.toast_copied_positive);
+                    showCopiedWithShare(result);
                 } else {
                     showToast(R.string.toast_copied_negative);
                 }

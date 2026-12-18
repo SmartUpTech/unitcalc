@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Hypothèses</string>
     <string name="explore_favorites_hint">Recherchez un outil et touchez le cœur pour l\'ajouter ici.</string>
     <string name="explore_favorites_full">Vous pouvez garder %1$d favoris. Retirez-en un d\'abord.</string>
+    <string name="share_result_footer">Calculé avec %1$s. Disponible gratuitement sur Google Play :</string>
 </resources>

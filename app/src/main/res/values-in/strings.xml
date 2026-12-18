@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Asumsi</string>
     <string name="explore_favorites_hint">Cari alat lalu ketuk hati untuk menambahkannya di sini.</string>
     <string name="explore_favorites_full">Maksimal %1$d favorit. Hapus satu dulu.</string>
+    <string name="share_result_footer">Dihitung dengan %1$s. Dapatkan gratis di Google Play:</string>
 </resources>
