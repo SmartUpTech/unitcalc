@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Aannames</string>
     <string name="explore_favorites_hint">Zoek een tool en tik op het hart om die hier toe te voegen.</string>
     <string name="explore_favorites_full">Maximaal %1$d favorieten. Verwijder er eerst een.</string>
+    <string name="share_result_footer">Berekend met %1$s. Gratis op Google Play:</string>
 </resources>

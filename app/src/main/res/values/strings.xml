@@ -1801,4 +1801,5 @@
     <string name="finance_chart_png" translatable="false">PNG</string>
     <string name="explore_favorites_hint">Search for a tool and tap the heart to add it here.</string>
     <string name="explore_favorites_full">You can keep up to %1$d favorites. Remove one first.</string>
+    <string name="share_result_footer">Calculated with %1$s. Get it free on Google Play:</string>
 </resources>

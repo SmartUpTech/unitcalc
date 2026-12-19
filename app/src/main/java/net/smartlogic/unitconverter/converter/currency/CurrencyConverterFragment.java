@@ -33,6 +33,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.snackbar.Snackbar;
+
 import net.smartlogic.unitconverter.R;
 import net.smartlogic.unitconverter.converter.ConverterFragment;
 import net.smartlogic.unitconverter.converter.ConverterPickerDialogFragment;
@@ -41,6 +43,7 @@ import net.smartlogic.unitconverter.app.AppConst;
 import net.smartlogic.unitconverter.graphy.integration.ConversionGraphAdapter;
 import net.smartlogic.unitconverter.graphy.model.GraphyOutput;
 import net.smartlogic.unitconverter.helper.HttpHandler;
+import net.smartlogic.unitconverter.helper.ShareHelper;
 import net.smartlogic.unitconverter.helper.IdleHistoryRecorder;
 import net.smartlogic.unitconverter.model.CalculatorCatalog;
 import net.smartlogic.unitconverter.helper.CurrencyRateStore;
@@ -228,7 +231,13 @@ public class CurrencyConverterFragment extends Fragment implements OnClickListen
 
             try {
                 copyToClipboard(shareBody);
-                Toast.makeText(context, R.string.toast_result_copied, Toast.LENGTH_SHORT).show();
+                Snackbar copied = Snackbar.make(view, R.string.toast_result_copied, Snackbar.LENGTH_LONG);
+                net.smartlogic.unitconverter.theme.CalculatorTheme theme = net.smartlogic.unitconverter.theme.ThemeManager.get();
+                copied.setBackgroundTint(theme.background());
+                copied.setTextColor(theme.primaryContentColor());
+                copied.setActionTextColor(theme.accentContentColor());
+                copied.setAction(R.string.share, v -> ShareHelper.shareResult(requireContext(), shareBody, ShareHelper.SURFACE_CURRENCY));
+                copied.show();
             } catch (Exception e) {
                 Toast.makeText(context, R.string.toast_unable_to_copy, Toast.LENGTH_SHORT).show();
             }

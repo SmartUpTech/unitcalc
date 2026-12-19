@@ -173,7 +173,8 @@ public final class AgeCalculatorFragment extends Fragment {
     private void share() {
         if (result == null) return;
         Intent intent = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, new AgeFormatter(requireContext()).share(result));
+                .putExtra(Intent.EXTRA_TEXT, net.smartlogic.unitconverter.helper.ShareHelper.withAppLink(requireContext(),
+                        new AgeFormatter(requireContext()).share(result), net.smartlogic.unitconverter.helper.ShareHelper.SURFACE_AGE));
         try { startActivity(Intent.createChooser(intent, getString(R.string.share))); }
         catch (ActivityNotFoundException e) { Toast.makeText(requireContext(), R.string.age_share_unavailable, Toast.LENGTH_LONG).show(); }
     }

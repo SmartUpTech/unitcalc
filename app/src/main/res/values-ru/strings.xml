@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Допущения</string>
     <string name="explore_favorites_hint">Найдите инструмент и нажмите на сердце, чтобы добавить его сюда.</string>
     <string name="explore_favorites_full">Не более %1$d избранных. Сначала удалите один.</string>
+    <string name="share_result_footer">Рассчитано в %1$s. Бесплатно в Google Play:</string>
 </resources>

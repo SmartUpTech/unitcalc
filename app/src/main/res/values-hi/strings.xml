@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">मान्यताएँ</string>
     <string name="explore_favorites_hint">कोई टूल खोजें और यहाँ जोड़ने के लिए दिल पर टैप करें।</string>
     <string name="explore_favorites_full">आप अधिकतम %1$d पसंदीदा रख सकते हैं। पहले कोई एक हटाएँ।</string>
+    <string name="share_result_footer">%1$s से गणना की गई। Google Play पर मुफ़्त पाएँ:</string>
 </resources>

@@ -640,6 +640,8 @@ public final class EmiCalculatorFragment extends Fragment implements FinanceInsi
         if (resultA == null) { toast(R.string.emi_invalid); return; }
         EmiFormatter f = new EmiFormatter(requireContext()); String text = f.summary(resultA);
         if (screen.equals("compare") && resultB != null) text = getString(R.string.emi_loan_a) + "\n" + text + "\n\n" + getString(R.string.emi_loan_b) + "\n" + f.summary(resultB);
+        text = net.smartlogic.unitconverter.helper.ShareHelper.withAppLink(requireContext(), text,
+                net.smartlogic.unitconverter.helper.ShareHelper.SURFACE_EMI);
         try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), getString(R.string.emi_share))); }
         catch (ActivityNotFoundException e) { toast(R.string.emi_share_error); }
     }

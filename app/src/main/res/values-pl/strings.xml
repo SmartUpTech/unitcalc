@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Założenia</string>
     <string name="explore_favorites_hint">Wyszukaj narzędzie i dotknij serca, aby je tu dodać.</string>
     <string name="explore_favorites_full">Możesz mieć maksymalnie %1$d ulubionych. Najpierw usuń jedno.</string>
+    <string name="share_result_footer">Obliczono w %1$s. Pobierz za darmo w Google Play:</string>
 </resources>

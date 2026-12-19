@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Giả định</string>
     <string name="explore_favorites_hint">Tìm một công cụ và chạm vào trái tim để thêm vào đây.</string>
     <string name="explore_favorites_full">Bạn chỉ có thể giữ tối đa %1$d mục yêu thích. Hãy bỏ bớt một mục.</string>
+    <string name="share_result_footer">Tính bằng %1$s. Tải miễn phí trên Google Play:</string>
 </resources>

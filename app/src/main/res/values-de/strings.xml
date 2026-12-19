@@ -1303,4 +1303,5 @@
     <string name="finance_assumptions">Annahmen</string>
     <string name="explore_favorites_hint">Suche ein Werkzeug und tippe auf das Herz, um es hier hinzuzufügen.</string>
     <string name="explore_favorites_full">Maximal %1$d Favoriten. Entferne zuerst einen.</string>
+    <string name="share_result_footer">Berechnet mit %1$s. Kostenlos bei Google Play:</string>
 </resources>
